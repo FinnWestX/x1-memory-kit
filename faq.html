@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+<link rel="apple-touch-icon" href="/fwx-logo-256.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequently asked questions - FWX SimAviation</title>
+<meta name="description" content="FAQ for the FWX SimAviation helicopter mods 2.2.2 for Microsoft Flight Simulator 2024: packages, compatibility, installation, updates, downloads and support.">
+<style>
+:root {
+  --bg: #05050a;
+  --bg-alt: #0a0f1f;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.1);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #0ea5e9;
+  --brand-2: #0284c7;
+  --accent: #7dd3fc;
+  --ok: #22c55e;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.t-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(5,5,10,0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+}
+.t-nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+}
+.t-nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #fff; font-size: 15px; }
+.t-nav-logo {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #05050a;
+  border: 2px solid var(--brand);
+  padding: 4px;
+  box-shadow: 0 0 0 1px rgba(14,165,233,0.5), 0 8px 24px -6px rgba(14,165,233,0.55);
+}
+.t-nav-cta {
+  padding: 10px 18px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  color: #fff; font-weight: 700; font-size: 13px;
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 8px 24px -6px rgba(14,165,233,0.5);
+}
+
+main {
+  max-width: 860px; margin: 0 auto;
+  padding: 60px 20px 80px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 900; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.1;
+  margin-bottom: 14px;
+}
+h1 .accent {
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede {
+  font-size: 17px; color: var(--text-dim);
+  margin-bottom: 44px; max-width: 620px;
+}
+
+.faq-group { margin-bottom: 40px; }
+.faq-group h2 {
+  font-size: 14px; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--accent); margin-bottom: 16px; font-weight: 700;
+}
+
+details.faq-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0;
+  margin-bottom: 10px;
+  transition: background 0.2s ease;
+  overflow: hidden;
+}
+details.faq-item[open] { background: rgba(14,165,233,0.05); border-color: rgba(14,165,233,0.3); }
+summary {
+  padding: 18px 22px;
+  font-size: 16px; font-weight: 600; color: #fff;
+  cursor: pointer;
+  list-style: none;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+";
+  font-size: 22px; font-weight: 300;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+details[open] summary::after { content: "−"; }
+.faq-body {
+  padding: 0 22px 22px;
+  color: var(--text-dim);
+  font-size: 15px; line-height: 1.7;
+}
+.faq-body p { margin-bottom: 10px; }
+.faq-body p:last-child { margin-bottom: 0; }
+.faq-body code {
+  background: rgba(255,255,255,0.06);
+  padding: 2px 6px; border-radius: 4px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.faq-body strong { color: #fff; }
+
+.back-cta {
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.back-cta h3 { color: #fff; font-size: 22px; margin-bottom: 10px; }
+.back-cta p { color: var(--text-dim); margin-bottom: 20px; }
+.back-cta .btn {
+  display: inline-block; padding: 14px 28px; border-radius: 12px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  color: #fff; font-weight: 800; font-size: 15px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.t-footer {
+  padding: 40px 20px 30px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 13px; color: var(--text-muted);
+}
+.t-footer a { color: var(--text-dim); margin: 0 10px; }
+
+/* ===== FOOTER, einheitlich 01.10.2026. Feste Farben, damit die Fussleiste
+   in beiden Design-Systemen der Seite identisch aussieht. ===== */
+.t-footer {
+  padding: 60px 20px 40px;
+  background: #05050a;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 13px; color: #64748b;
+  text-align: left;
+}
+.t-footer-grid {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.t-footer-col { display: flex; flex-direction: column; gap: 6px; }
+.t-footer-head {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: #7dd3fc; font-weight: 700;
+  margin-bottom: 10px;
+}
+.t-footer-col a {
+  color: #94a3b8; font-size: 14px;
+  padding: 3px 0; margin: 0;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.t-footer-col a:hover { color: #fff; }
+.t-footer-bottom {
+  max-width: 1080px; margin: 40px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  color: #64748b;
+}
+.t-footer > div[style] a { color: #64748b; }
+
+/* ===== MARKENBLOCK KOPFZEILE, einheitlich 01.10.2026. Werte 1:1 aus der
+   Vorschauseite uebernommen, Farbe fest, damit es in beiden Design-Systemen
+   identisch aussieht. ===== */
+.nav-word { display: flex; flex-direction: column; line-height: 1; }
+.nav-fwx { font-size: 28px; font-weight: 900; letter-spacing: 3px; color: #fff; }
+.nav-sim { font-size: 13px; font-weight: 600; letter-spacing: 4px; color: #0ea5e9; margin-top: 4px; }
+.t-nav-logo, .fwx-brand-logo {
+  width: 60px; height: 60px; padding: 0; border: 0;
+  background: transparent; flex: 0 0 auto;
+  box-shadow: 0 0 18px -2px rgba(14,165,233,0.55);
+}
+.fwx-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+@media (max-width: 600px) {
+  .nav-fwx { font-size: 20px; letter-spacing: 2px; }
+  .nav-sim { font-size: 10px; letter-spacing: 2.4px; margin-top: 3px; }
+  .t-nav-logo, .fwx-brand-logo { width: 42px; height: 42px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which simulator do the mods work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Microsoft Flight Simulator 2024 only, Microsoft Store and Steam edition. The installer finds both automatically. MSFS 2020 is not supported."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which helicopters are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flight Dynamics works with every helicopter. Factory profiles tuned in flight exist for nine types (Cabri, R66, EC135, H125, H225, Bell 407, UH-1H, CH-47D, S-64F); other helicopters start from a general base profile. Tandem-rotor helicopters such as the Chinook are supported. Rotor Shadow supports seven types: Airbus EC135, Airbus H125, Airbus H225, Guimbal Cabri G2, Robinson R66, Sikorsky S-64 Skycrane, Boeing CH-47D Chinook. Rotor Haptic works with every helicopter. The EC135 Turbine Sound works on the EC135 that comes with Microsoft Flight Simulator 2024. EC135 or H135 models from other developers are not supported, and every other aircraft sounds exactly as before."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What hardware do I need for Rotor Haptic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A tactile transducer on its own audio output that Windows lists as an audio device. You choose this output in the Haptic tab of the FWX Control Center, so your headphones or speakers stay untouched. Without such a device Rotor Haptic has no effect. The EC135 Turbine Sound works with any audio setup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on Mac or Xbox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Our mods require Windows. Xbox cannot install third-party Community add-ons, so they are PC-only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which package contains what?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There are seven packages with four products: Flight Dynamics, Rotor Shadow, Rotor Haptic and EC135 Turbine Sound. FWX Helicopter All-in-One Bundle: all four products. FWX Heli Flight Dynamics & Rotor Effects: Flight Dynamics, Rotor Shadow, Rotor Haptic. FWX EC135 Sound & Haptic Bundle: EC135 Turbine Sound, Rotor Haptic. FWX Helicopter Flight Dynamics, FWX Helicopter Rotor Shadow Mod, FWX Helicopter Rotor Haptic Mod, FWX EC135 Turbine Sound Enhancement Mod: one product each. Packages with Flight Dynamics also include the manual as a PDF in English and German. The full overview is in the installation guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I set everything up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the FWX Control Center, the panel you open from the toolbar inside the simulator. Each product has its own tab. The help tab “?” contains a step-by-step guide with pictures and the full manual."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Close the simulator and run the installer (.exe). There is one installer for all packages; it recognises which products your package contains and finds your Microsoft Store or Steam installation automatically. If the simulator is still running, the installer asks you to close it first. Step by step: installation guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I update to version 2.2.2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download the current installer and run it; it replaces the installed files. Profiles saved with earlier versions can no longer be used and are removed during the update. All helicopters start with the new FWX factory profiles; press Save to create your own profile again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I uninstall?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Close the simulator and remove the FWX entry in the Windows settings under installed apps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Windows warn about the installer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The installer is not digitally signed. Click More info and then Run anyway."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get the files after buying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bought on our website: after payment you receive an email with the link to our download portal. There you enter the email address of your purchase and your order number. You can download up to 6 times per purchase, and the portal always delivers the current version. Bought on SimMarket: you download from your SimMarket account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I get free updates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, updates are free for existing customers. Download the current version the same way as your purchase. What is new is listed in the changelog."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is your refund policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "30-day technical refund. If the product does not work on your setup or does not match the demo, email support@fwx-simaviation.com within 30 days with your order number. We will investigate and issue a full refund for confirmed technical issues. Refunds are processed manually to ensure fair handling. Formally, German law removes the statutory right of withdrawal for digital content once the download link is provided. Our technical refund policy is a voluntary goodwill measure in addition to that."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I also buy on SimMarket?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The packages and updates are the same. SimMarket buyers download from their SimMarket account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I reach you for support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Email: support@fwx-simaviation.com. Response time is usually under 24 hours (German time zone)."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+
+
+<nav class="t-nav">
+  <div class="t-nav-inner">
+    <a href="./" class="t-nav-brand">
+      <img src="/fwx-logo.svg" alt="FWX SimAviation" class="t-nav-logo">
+      <span class="nav-word"><span class="nav-fwx">FWX</span><span class="nav-sim">SimAviation</span></span>
+    </a>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="de/faq.html" style="color:var(--text-dim);font-size:13px;font-weight:600;">DE</a>
+      <a href="./#overview" class="t-nav-cta">See pricing</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <h1>Frequently asked <span class="accent">questions</span>.</h1>
+  <p class="lede">Short answers about the FWX SimAviation helicopter mods, version 2.2.2. If something is missing, email us at <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</p>
+
+  <section class="faq-group">
+    <h2>Compatibility &amp; requirements</h2>
+
+    <details class="faq-item" id="faq-msfs-version">
+      <summary>Which simulator do the mods work with?</summary>
+      <div class="faq-body">
+        <p><strong>Microsoft Flight Simulator 2024 only</strong>, Microsoft Store and Steam edition. The installer finds both automatically. MSFS 2020 is not supported.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-helicopters">
+      <summary>Which helicopters are supported?</summary>
+      <div class="faq-body">
+        <p><strong>Flight Dynamics</strong> works with every helicopter. Factory profiles tuned in flight exist for nine types (Cabri, R66, EC135, H125, H225, Bell 407, UH-1H, CH-47D, S-64F); other helicopters start from a general base profile. Tandem-rotor helicopters such as the Chinook are supported.</p><p><strong>Rotor Shadow</strong> supports seven types: Airbus EC135, Airbus H125, Airbus H225, Guimbal Cabri G2, Robinson R66, Sikorsky S-64 Skycrane, Boeing CH-47D Chinook.</p><p><strong>Rotor Haptic</strong> works with every helicopter.</p><p>The <strong>EC135 Turbine Sound</strong> works on the EC135 that comes with Microsoft Flight Simulator 2024. EC135 or H135 models from other developers are not supported, and every other aircraft sounds exactly as before.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-haptic-hardware">
+      <summary>What hardware do I need for Rotor Haptic?</summary>
+      <div class="faq-body">
+        <p>A <strong>tactile transducer</strong> on its own audio output that Windows lists as an audio device. You choose this output in the Haptic tab of the FWX Control Center, so your headphones or speakers stay untouched. Without such a device Rotor Haptic has no effect.</p><p>The EC135 Turbine Sound works with any audio setup.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-mac">
+      <summary>Does it work on Mac or Xbox?</summary>
+      <div class="faq-body">
+        <p>No. Our mods require Windows. Xbox cannot install third-party Community add-ons, so they are PC-only.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="faq-group">
+    <h2>Packages</h2>
+
+    <details class="faq-item" id="faq-packages">
+      <summary>Which package contains what?</summary>
+      <div class="faq-body">
+        <p>There are seven packages with four products: Flight Dynamics, Rotor Shadow, Rotor Haptic and EC135 Turbine Sound.</p><ul style="padding-left:18px;"><li><strong>FWX Helicopter All-in-One Bundle:</strong> all four products.</li><li><strong>FWX Heli Flight Dynamics &amp; Rotor Effects:</strong> Flight Dynamics, Rotor Shadow, Rotor Haptic.</li><li><strong>FWX EC135 Sound &amp; Haptic Bundle:</strong> EC135 Turbine Sound, Rotor Haptic.</li><li><strong>FWX Helicopter Flight Dynamics</strong>, <strong>FWX Helicopter Rotor Shadow Mod</strong>, <strong>FWX Helicopter Rotor Haptic Mod</strong>, <strong>FWX EC135 Turbine Sound Enhancement Mod:</strong> one product each.</li></ul><p>Packages with Flight Dynamics also include the manual as a PDF in English and German. The full overview is in the <a href="install.html#packages">installation guide</a>.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-control-center">
+      <summary>Where do I set everything up?</summary>
+      <div class="faq-body">
+        <p>In the <strong>FWX Control Center</strong>, the panel you open from the toolbar inside the simulator. Each product has its own tab. The help tab &ldquo;?&rdquo; contains a step-by-step guide with pictures and the full manual.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="faq-group">
+    <h2>Installation &amp; updates</h2>
+
+    <details class="faq-item" id="faq-how-install">
+      <summary>How do I install?</summary>
+      <div class="faq-body">
+        <p>Close the simulator and run the installer (.exe). There is one installer for all packages; it recognises which products your package contains and finds your Microsoft Store or Steam installation automatically. If the simulator is still running, the installer asks you to close it first.</p><p>Step by step: <a href="install.html">installation guide</a>.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-update">
+      <summary>How do I update to version 2.2.2?</summary>
+      <div class="faq-body">
+        <p>Download the current installer and run it; it replaces the installed files. Profiles saved with earlier versions can no longer be used and are removed during the update. All helicopters start with the new FWX factory profiles; press <em>Save</em> to create your own profile again.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-uninstall">
+      <summary>How do I uninstall?</summary>
+      <div class="faq-body">
+        <p>Close the simulator and remove the FWX entry in the Windows settings under installed apps.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-smartscreen">
+      <summary>Why does Windows warn about the installer?</summary>
+      <div class="faq-body">
+        <p>The installer is not digitally signed. Click <em>More info</em> and then <em>Run anyway</em>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="faq-group">
+    <h2>Download, updates &amp; support</h2>
+
+    <details class="faq-item" id="faq-how-delivered">
+      <summary>How do I get the files after buying?</summary>
+      <div class="faq-body">
+        <p><strong>Bought on our website:</strong> after payment you receive an email with the link to our <a href="https://fwx-simaviation.com/download.html">download portal</a>. There you enter the email address of your purchase and your order number. You can download up to 6 times per purchase, and the portal always delivers the current version.</p><p><strong>Bought on SimMarket:</strong> you download from your SimMarket account.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-download-stuck">
+      <summary>My download stalls at the end and never finishes. What can I do?</summary>
+      <div class="faq-body">
+        <p>With large files, some browsers do not finish the download properly even though the file has already been fully transferred. The progress bar then sits at the end without any error message.</p><p>Have a look in your downloads folder: the file is usually there with an extra extension such as <code>.part</code> or <code>.crdownload</code>. Remove that extra extension so the file name ends in <code>.exe</code> again. You can then run it as normal.</p><p>If that does not help, download the file into a different folder, for example straight to <code>C:\Temp</code>. On a work computer, try once over your private network.</p><p>If you have any further questions, email us at <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-updates">
+      <summary>Do I get free updates?</summary>
+      <div class="faq-body">
+        <p>Yes, updates are free for existing customers. Download the current version the same way as your purchase. What is new is listed in the <a href="changelog.html">changelog</a>.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-refund">
+      <summary>What is your refund policy?</summary>
+      <div class="faq-body">
+        <p><strong>30-day technical refund.</strong> If the product does not work on your setup or does not match the demo, email support@fwx-simaviation.com within 30 days with your order number. We will investigate and issue a full refund for confirmed technical issues. Refunds are processed manually to ensure fair handling.</p><p>Formally, German law removes the statutory right of withdrawal for digital content once the download link is provided. Our technical refund policy is a voluntary goodwill measure in addition to that.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-simmarket">
+      <summary>Can I also buy on SimMarket?</summary>
+      <div class="faq-body">
+        <p>Yes. The packages and updates are the same. SimMarket buyers download from their SimMarket account.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-contact">
+      <summary>How do I reach you for support?</summary>
+      <div class="faq-body">
+        <p>Email: <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>. Response time is usually under 24 hours (German time zone).</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="back-cta">
+    <h3>Which package is right for you?</h3>
+    <p>See all seven packages and what they contain.</p>
+    <a href="./#overview" class="btn">See all packages &rarr;</a>
+  </section>
+
+</main>
+
+<footer class="t-footer">
+  <div class="t-footer-grid">
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Product info</div>
+      <a href="/faq.html">FAQ</a>
+      <a href="/install.html">Installation guide</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/download.html">Download / re-download</a>
+      <a href="/contact.html">Contact &amp; support</a>
+      <a href="/promo/">Promo</a>
+    </div>
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket store</a>
+    </div>
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Press</div>
+      <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: three new mods</a>
+      <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: three new mods</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135 sound</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135 sound</a>
+    </div>
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Legal</div>
+      <a href="/">Main site</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Privacy</a>
+      <a href="/agb.html">Terms</a>
+      <a href="/widerruf.html">Cancellation</a>
+      <a href="/support.html" style="color:#cbd5e1;">Support us &#9749;</a>
+    </div>
+
+  </div>
+  <div style="text-align:center;color:#64748b;font-size:12px;margin:20px 0 10px;">EU dispute resolution: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" style="color:#64748b;">ec.europa.eu/consumers/odr</a>. We are not obliged to participate in dispute resolution proceedings before a consumer arbitration board.</div>
+  <div style="text-align:center;color:#64748b;font-size:11px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto;">EC135 is a trademark of Airbus Helicopters. Microsoft Flight Simulator 2024 is a trademark of Microsoft Corporation. Asobo Studio is a trademark of its respective owner. All other product and company names are trademarks of their respective owners. FWX SimAviation is an independent third-party developer and is not affiliated with, endorsed by, or sponsored by any of these companies.</div>
+  <div class="t-footer-bottom">&copy; 2026 FWX SimAviation</div>
+</footer>
+
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");document.head.appendChild(s);}</script>
+</body>
+</html>

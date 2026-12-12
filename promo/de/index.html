@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vorstellung unserer FWX-Hubschrauber-Mods: Heli Flight Dynamics und Rotor Shadow 2.2.0 - FWX SimAviation</title>
+<meta name="description" content="Vorstellung unserer Hubschrauber-Mods für Microsoft Flight Simulator 2024: Heli Flight Dynamics und Rotor Shadow 2.2.0 im Video an acht Hubschraubertypen.">
+<link rel="canonical" href="https://fwx-simaviation.com/promo/de/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FWX SimAviation">
+<meta property="og:title" content="Vorstellung unserer FWX-Hubschrauber-Mods: Heli Flight Dynamics und Rotor Shadow 2.2.0 - FWX SimAviation">
+<meta property="og:description" content="Vorstellung unserer Hubschrauber-Mods für Microsoft Flight Simulator 2024: Heli Flight Dynamics und Rotor Shadow 2.2.0 im Video an acht Hubschraubertypen.">
+<meta property="og:url" content="https://fwx-simaviation.com/promo/de/">
+<meta property="og:image" content="https://fwx-simaviation.com/og-image.png">
+<link rel="icon" href="/fwx-logo.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/fwx-logo-256.png">
+<style>
+:root {
+  --bg: #05050a;
+  --bg-alt: #0a0f1f;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.1);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #0ea5e9;
+  --brand-2: #0284c7;
+  --accent: #7dd3fc;
+  --ok: #22c55e;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img, svg { max-width: 100%; display: block; }
+.t-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(5,5,10,0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+}
+.t-nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+}
+.t-nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #fff; font-size: 15px; }
+.t-nav-logo {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #05050a;
+  border: 2px solid var(--brand);
+  padding: 4px;
+  box-shadow: 0 0 0 1px rgba(14,165,233,0.5), 0 8px 24px -6px rgba(14,165,233,0.55);
+}
+.t-nav-cta {
+  padding: 10px 18px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  color: #fff; font-weight: 700; font-size: 13px;
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 8px 24px -6px rgba(14,165,233,0.5);
+}
+.t-hero {
+  min-height: calc(100vh - 56px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 20px 40px;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(14,165,233,0.18), transparent 55%),
+    var(--bg);
+  overflow: hidden;
+}
+.t-hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: url('../../hero-bg.webp') center top / 100% auto no-repeat;
+  opacity: 0.66;
+  pointer-events: none;
+}
+.t-hero-inner {
+  position: relative; z-index: 2;
+  max-width: 960px; width: 100%; text-align: center;
+}
+.t-headline {
+  font-size: clamp(38px, 6.5vw, 72px);
+  line-height: 1.02;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+.t-sub {
+  font-size: clamp(16px, 1.7vw, 19px);
+  color: var(--text-dim);
+  max-width: 620px;
+  margin: 0 auto 30px;
+  line-height: 1.55;
+}
+.t-sub strong { color: #fff; font-weight: 700; }
+.t-section {
+  padding: 90px 20px 70px;
+  background: linear-gradient(180deg, var(--bg), var(--bg-alt));
+  border-top: 1px solid var(--border);
+}
+.t-section-head { text-align: center; max-width: 680px; margin: 0 auto 50px; }
+.t-section-head h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900; color: #fff;
+  margin-bottom: 12px; letter-spacing: -0.02em;
+}
+.t-section-head p { color: var(--text-dim); font-size: 16px; }
+.t-footer {
+  padding: 60px 20px 40px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--text-muted);
+}
+.t-footer-grid {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.t-footer-col { display: flex; flex-direction: column; gap: 6px; }
+.t-footer-head {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700;
+  margin-bottom: 10px;
+}
+.t-footer-col a {
+  color: var(--text-dim); font-size: 14px;
+  padding: 3px 0;
+  transition: color 0.15s ease;
+}
+.t-footer-col a:hover { color: #fff; }
+.t-footer-bottom {
+  max-width: 1080px; margin: 40px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-muted);
+}
+@media (max-width: 720px) {
+.t-hero { padding-bottom: 120px; }
+.t-headline { font-size: 40px; }
+.t-footer { padding-bottom: 120px; }
+}
+@media (max-width: 500px) {
+.t-headline { font-size: 36px; line-height: 1.05; }
+}
+</style>
+
+<style>
+.panel-grid { display:grid; grid-template-columns:1fr; gap:18px; margin:16px auto 0; max-width:1080px; align-items:start; }
+.panel-grid figure { margin:0; }
+.panel-grid img {
+  display:block; width:100%; height:auto; object-fit:contain; margin:0 auto;
+                  border:1px solid var(--border); border-radius:12px; background:var(--bg-alt);
+}
+.panel-grid figcaption { margin-top:8px; font-size:13px; color:var(--text-muted); line-height:1.5; text-align:center; }
+.panel-landscape { margin-top:26px; }
+@media (min-width:700px) {
+.panel-grid.panel-portrait, .panel-grid.panel-landscape { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:1000px) {
+.panel-grid.panel-portrait, .panel-grid.panel-landscape { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+.f-list { list-style:none; margin-top:12px; }
+.f-list li {
+  padding:7px 0 7px 22px; position:relative; color:var(--text-dim); font-size:14px;
+             border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.f-list li:before { content:"\2022"; position:absolute; left:6px; color:var(--brand); font-weight:700; }
+</style>
+<style>
+.t-hero { min-height: auto; padding: 66px 20px 52px; }
+.t-hero::before { opacity: 0.42; }
+.pg-lead { color: var(--text-dim); font-size: 16px; line-height: 1.65; max-width: 780px; margin: 0 auto; }
+.vid-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px 22px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+.vid-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+.vid-grid { grid-template-columns: repeat(3, 1fr); }
+.vid-grid > .uh1-right { grid-column: 3; }
+}
+.vid-item { margin: 0; min-width: 0; }
+.vid-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.vid-frame iframe {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: 0; display: block;
+}
+.vid-item figcaption {
+  margin-top: 9px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 0.2px;
+}
+.vid-solo { max-width: 700px; margin: 0 auto; }
+.vid-solo figcaption { text-align: center; }
+@media (max-width:600px){ .pg-band { font-size:16px !important; } }
+
+/* ===== MARKENBLOCK KOPFZEILE, einheitlich 01.10.2026. Werte 1:1 aus der
+   Vorschauseite uebernommen, Farbe fest, damit es in beiden Design-Systemen
+   identisch aussieht. ===== */
+.nav-word { display: flex; flex-direction: column; line-height: 1; }
+.nav-fwx { font-size: 28px; font-weight: 900; letter-spacing: 3px; color: #fff; }
+.nav-sim { font-size: 13px; font-weight: 600; letter-spacing: 4px; color: #0ea5e9; margin-top: 4px; }
+.t-nav-logo, .fwx-brand-logo {
+  width: 60px; height: 60px; padding: 0; border: 0;
+  background: transparent; flex: 0 0 auto;
+  box-shadow: 0 0 18px -2px rgba(14,165,233,0.55);
+}
+.fwx-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+@media (max-width: 600px) {
+  .nav-fwx { font-size: 20px; letter-spacing: 2px; }
+  .nav-sim { font-size: 10px; letter-spacing: 2.4px; margin-top: 3px; }
+  .t-nav-logo, .fwx-brand-logo { width: 42px; height: 42px; }
+}
+</style>
+
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");document.head.appendChild(s);}</script>
+</head>
+
+<body>
+<div class="pg-band" style="background:#0a0f1f;border-bottom:1px solid rgba(14,165,233,0.35);color:#7dd3fc;text-align:center;font-size:25px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:8px 16px;overflow-wrap:anywhere;">Vorstellung unserer FWX-Hubschrauber-Mods &middot; Version 2.2.0</div>
+<nav class="t-nav">
+  <div class="t-nav-inner">
+    <a href="../../" class="t-nav-brand">
+      <img src="/fwx-logo.svg" alt="FWX SimAviation" class="t-nav-logo">
+      <span class="nav-word"><span class="nav-fwx">FWX</span><span class="nav-sim">SimAviation</span></span>
+    </a>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="../" style="color:var(--text-dim);font-size:13px;font-weight:600;">EN</a>
+      <a href="#kontakt" class="t-nav-cta">Kontakt</a>
+    </div>
+  </div>
+</nav>
+
+<header class="t-hero">
+  <div class="t-hero-inner">
+    <h1 class="t-headline">Heli Flight Dynamics und Rotor Shadow</h1>
+    <p class="t-sub">Version 2.2.0 für Microsoft Flight Simulator 2024 – im Video an acht Hubschraubertypen</p>
+    <p class="pg-lead">Heli Flight Dynamics behält das Flugmodell des Microsoft Flight Simulator 2024 und ergänzt es um zusätzliche Bewegungen im Schwebe- und Vorwärtsflug, die sich getrennt einstellen lassen. Im Schwebeflug wandert die Maschine leicht und muss aktiv gehalten werden; wie stark, stellen Sie im Bedienfeld ein.</p>
+    <p class="pg-lead" style="margin-top:14px;">Rotor Shadow zeigt den Rotorschatten auch dann, wenn der Simulator ihn ab einer bestimmten Rotordrehzahl nicht mehr darstellt – passend zur aktuellen Rotordrehzahl und mit der Maschine geneigt.</p>
+    <p class="pg-lead" style="margin-top:14px;">Beide Mods laufen als Begleitprogramme neben dem Simulator und starten automatisch; eingestellt wird alles im Bedienfeld im Simulator.</p>
+  </div>
+</header>
+
+<section class="t-section">
+  <div class="t-section-head"><h2>Auf dieser Seite</h2></div>
+  <ul class="f-list" style="max-width:780px;margin:0 auto;">
+    <li><a href="#videos" style="color:var(--accent);">Videos: jedes Video zeigt den Flug ohne und mit Mod</a></li>
+    <li><a href="#bilder" style="color:var(--accent);">Bilder des Bedienfelds FWX Control Center im Simulator</a></li>
+    <li><a href="#schatten" style="color:var(--accent);">Rotor Shadow: die sieben unterstützten Hubschraubertypen</a></li>
+    <li><a href="#beschreibung" style="color:var(--accent);">Produktbeschreibung, Änderungsliste und Video-Playlists</a></li>
+    <li><a href="#bundle" style="color:var(--accent);">FWX Helicopter All-in-One Bundle</a></li>
+  </ul>
+</section>
+
+<section class="t-section" id="videos">
+  <div class="t-section-head">
+    <h2>Videos: Flight Dynamics ohne und mit Mod</h2>
+    <p>Acht Hubschraubertypen, je ein Video. In jedem Video wird dieselbe Platzrunde zweimal geflogen: erst ohne Heli Flight Dynamics, dann mit. Darunter derselbe Vergleich beim Guimbal Cabri G2 auf geteiltem Bild.</p>
+  </div>
+
+  <div class="vid-grid">
+    <figure class="vid-item">
+      <div class="vid-frame"><iframe src="https://www.youtube.com/embed/WrP_715I8ZU" title="Airbus H125, Flugdynamik" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <figcaption>Airbus H125</figcaption>
+    </figure>
+    <figure class="vid-item">
+      <div class="vid-frame"><iframe src="https://www.youtube.com/embed/DVwShPgwW3E" title="Airbus EC135, Flugdynamik" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <figcaption>Airbus EC135</figcaption>
+    </figure>
+    <figure class="vid-item">
+      <div class="vid-frame"><iframe src="https://www.youtube.com/embed/74lokrjXWqE" title="Airbus H225, Flugdynamik" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <figcaption>Airbus H225</figcaption>
+    </figure>
+    <figure class="vid-item">
+      <div class="vid-frame"><iframe src="https://www.youtube.com/embed/UwzaC_V4XLc" title="Guimbal Cabri G2, Flugdynamik" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <figcaption>Guimbal Cabri G2</figcaption>
+    </figure>
+    <figure class="vid-item">
+      <div class="vid-frame"><iframe src="https://www.youtube.com/embed/Wyff4SbHDy0" title="Robinson R66, Flugdynamik" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <figcaption>Robinson R66</figcaption>
+    </figure>
+    <figure class="vid-item">
+      <div class="vid-frame"><iframe src="https://www.youtube.com/embed/a6BGM2qqmQU" title="Sikorsky S-64F Skycrane, Flugdynamik" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <figcaption>Sikorsky S-64F Skycrane</figcaption>
+    </figure>
+    <figure class="vid-item">
+      <div class="vid-frame"><iframe src="https://www.youtube.com/embed/dL6QBUNJjm8" title="Boeing CH-47D Chinook, Flugdynamik" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <figcaption>Boeing CH-47D Chinook</figcaption>
+    </figure>
+    <figure class="vid-item uh1-right">
+      <div class="vid-frame"><iframe src="https://www.youtube.com/embed/97bNbxhP2kQ" title="Bell UH-1H, Flugdynamik" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <figcaption>Bell UH-1H</figcaption>
+    </figure>
+  </div>
+
+  <h3 style="text-align:center;font-size:18px;color:#fff;margin:40px 0 6px;">Vergleich auf geteiltem Bild</h3>
+  <p style="text-align:center;color:var(--text-dim);font-size:14px;max-width:640px;margin:0 auto 18px;">Noch einmal der Guimbal Cabri G2, diesmal beide Durchgänge gleichzeitig: links ohne, rechts mit Mod.</p>
+  <figure class="vid-item vid-solo">
+    <div class="vid-frame"><iframe src="https://www.youtube.com/embed/izJxLWfht98" title="Guimbal Cabri G2, Vergleich auf geteiltem Bild" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <figcaption>Guimbal Cabri G2, Vergleich auf geteiltem Bild</figcaption>
+  </figure>
+  <p style="text-align:center;margin-top:18px;font-size:14px;"><a href="https://www.youtube.com/playlist?list=PLZRmJ-cAHUkQ" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">Alle Flight-Dynamics-Videos als Playlist auf YouTube</a></p>
+</section>
+
+<section class="t-section" id="bilder">
+  <div class="t-section-head">
+    <h2>Bilder: Bedienfeld FWX Control Center</h2>
+    <p>Screenshots des Bedienfelds im Simulator. Alles wird dort eingestellt, während der Flug weiterläuft.</p>
+  </div>
+  <div class="panel-grid panel-portrait">
+    <figure><img src="../../assets/panel/overview.jpg" alt="Bedienfeld im Simulator, Übersicht über alle Einstellungen" width="683" height="972" loading="lazy"><figcaption>Übersicht: alle Bereiche des Bedienfelds auf einen Blick</figcaption></figure>
+    <figure><img src="../../assets/panel/hover.png" alt="Bereich des Bedienfelds für das Verhalten im Schwebeflug" width="641" height="1116" loading="lazy"><figcaption>Schwebeflug: wie stark die Maschine wandert und wie schnell sie reagiert</figcaption></figure>
+    <figure><img src="../../assets/panel/motion.png" alt="Bereich des Bedienfelds für die Bewegung im Vorwärtsflug" width="640" height="1118" loading="lazy"><figcaption>Bewegung im Vorwärtsflug, nach Achsen getrennt</figcaption></figure>
+  </div>
+  <div class="panel-grid panel-landscape">
+    <figure><img src="../../assets/panel/rotor.jpg" alt="Bereich des Bedienfelds für den Rotorschatten" width="644" height="406" loading="lazy"><figcaption>Rotorschatten, je Hubschraubertyp zuschaltbar</figcaption></figure>
+    <figure><img src="../../assets/panel/strength.jpg" alt="Bereich des Bedienfelds für die Gesamtstärke der Flugdynamik" width="649" height="349" loading="lazy"><figcaption>Gesamtstärke der Flugdynamik</figcaption></figure>
+    <figure><img src="../../assets/panel/profile.jpg" alt="Bereich des Bedienfelds für das Profil des geladenen Hubschraubertyps" width="652" height="322" loading="lazy"><figcaption>Profil des gerade geladenen Hubschraubertyps</figcaption></figure>
+  </div>
+</section>
+
+<section class="t-section" id="schatten">
+  <div class="t-section-head">
+    <h2>Rotor Shadow: sieben unterstützte Hubschraubertypen</h2>
+    <p>Rotor Shadow zeigt den Rotorschatten passend zur aktuellen Rotordrehzahl und mit der Maschine geneigt. Im Bedienfeld ist er je Hubschraubertyp zuschaltbar. Unterstützt werden:</p>
+  </div>
+  <ul class="f-list" style="max-width:780px;margin:0 auto;">
+    <li>Airbus EC135</li>
+    <li>Airbus H125</li>
+    <li>Airbus H225</li>
+    <li>Guimbal Cabri G2</li>
+    <li>Robinson R66</li>
+    <li>Sikorsky S-64 Skycrane</li>
+    <li>Boeing CH-47D Chinook</li>
+  </ul>
+  <figure class="vid-item vid-solo" style="margin-top:26px;">
+    <div class="vid-frame"><iframe src="https://www.youtube.com/embed/P2jadJNTvOY" title="Rotorschatten auf sieben Hubschraubertypen" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <figcaption>Rotor Shadow auf den sieben Hubschraubertypen</figcaption>
+  </figure>
+  <p style="text-align:center;margin-top:18px;font-size:14px;"><a href="https://www.youtube.com/playlist?list=PLaOwqUonleUQ" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">Alle Rotor-Shadow-Videos als Playlist auf YouTube</a></p>
+</section>
+
+<section class="t-section" id="beschreibung">
+  <div class="t-section-head">
+    <h2>Produktbeschreibung</h2>
+
+  </div>
+  <h3 style="text-align:center;font-size:18px;color:#fff;margin:40px 0 6px;">Heli Flight Dynamics</h3>
+  <p style="text-align:center;color:var(--text-dim);font-size:14px;max-width:640px;margin:0 auto 18px;">Schwebeflug und Vorwärtsflug („Flight in motion“) werden getrennt eingestellt. Der Regler „Speed gain“ verstärkt die Anströmungseffekte mit zunehmender Geschwindigkeit, der Bodeneffekt ist eine Einstellung im Abschnitt Hover.</p>
+  <p style="text-align:center;color:var(--text-dim);font-size:14px;max-width:640px;margin:0 auto 18px;">Die Effektstärke passt sich automatisch an Größe und Massenverteilung jedes Hubschraubers an; Tandem-Hubschrauber wie der Chinook werden unterstützt. Hubschrauber ohne eigenes Werksprofil starten mit einem allgemeinen Grundprofil.</p>
+  <p style="text-align:center;color:var(--text-dim);font-size:14px;max-width:640px;margin:0 auto 18px;">Alles wird im Bedienfeld FWX Control Center im Simulator eingestellt, während der Flug weiterläuft. Änderungen wirken sofort. Mit Save legen Sie sie als eigenes Profil je Hubschraubertyp ab; das FWX-Werksprofil bleibt unverändert.</p>
+  <p style="text-align:center;color:var(--text-dim);font-size:14px;max-width:640px;margin:0 auto 18px;">Alle Regler nutzen eine Skala von 0–100. Rote Markierungen zeigen den gespeicherten Wert, und jeder Regler hat einen eigenen Reset-Knopf.</p>
+  <p style="text-align:center;color:var(--text-dim);font-size:14px;max-width:640px;margin:0 auto 18px;">Der Hilfe-Reiter „?“ enthält eine bebilderte Schritt-für-Schritt-Anleitung und das vollständige Handbuch. Vier Textgrößen stehen zur Wahl, darunter eine große Stufe für VR.</p>
+  <h3 style="text-align:center;font-size:18px;color:#fff;margin:40px 0 6px;">Rotor Shadow</h3>
+  <p style="text-align:center;color:var(--text-dim);font-size:14px;max-width:640px;margin:0 auto 18px;">Zeigt den Rotorschatten auch dann, wenn der Simulator ihn ab einer bestimmten Rotordrehzahl nicht mehr darstellt – passend zur aktuellen Rotordrehzahl und mit der Maschine geneigt; für die sieben oben genannten Hubschraubertypen, je Typ zuschaltbar.</p>
+  <h3 style="text-align:center;font-size:18px;color:#fff;margin:40px 0 6px;">Weitere Informationen</h3>
+  <ul class="f-list" style="max-width:780px;margin:0 auto;">
+    <li><a href="../../de/changelog.html" style="color:var(--accent);font-weight:700;">Änderungsliste (Changelog) mit allen Neuerungen der Version 2.2.0</a></li>
+    <li><a href="https://www.youtube.com/playlist?list=PLZRmJ-cAHUkQ" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">Playlist Flight Dynamics auf YouTube</a></li>
+    <li><a href="https://www.youtube.com/playlist?list=PLaOwqUonleUQ" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">Playlist Rotor Shadow auf YouTube</a></li>
+    <li><a href="https://www.youtube.com/playlist?list=PLfoW4pDR8Y6k" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">Playlist Turbine Sound auf YouTube</a></li>
+  </ul>
+</section>
+
+<section class="t-section" id="bundle">
+  <div class="t-section-head">
+    <h2>FWX Helicopter All-in-One Bundle</h2>
+    <p>Alles in einem Paket: Das FWX Helicopter All-in-One Bundle vereint Heli Flight Dynamics, Rotor Shadow, Rotor Haptic und den EC135 Turbine Sound Enhancement Mod. Ein einziger Installer richtet alles ein, alle Mods starten automatisch mit dem Simulator. Bedient wird alles zentral im FWX Control Center im Simulator: jedes Produkt mit eigenem Reiter, dazu ein gemeinsamer Hilfe-Reiter mit Anleitung und Handbuch. Einmal installieren – alles an einem Ort einstellen.</p>
+  </div>
+
+  <h3 style="text-align:center;font-size:18px;color:#fff;margin:40px 0 6px;">Rotor Haptic</h3>
+  <p style="text-align:center;color:var(--text-dim);font-size:14px;max-width:640px;margin:0 auto 18px;">Arbeitet mit allen Hubschraubern, nicht nur mit der EC135. Die Stärke wird im Bedienfeld eingestellt; der Haptic-Reiter zeigt die Blattzahl des aktuellen Hubschraubers.</p>
+
+  <h3 style="text-align:center;font-size:18px;color:#fff;margin:40px 0 6px;">EC135 Turbine Sound Enhancement Mod</h3>
+  <p style="text-align:center;color:var(--text-dim);font-size:14px;max-width:640px;margin:0 auto 18px;">Für die EC135. Das Audiogerät wird im Bedienfeld nach Namen gewählt. Das Video zeigt Klang und Rotorschatten an der EC135, erst vorher, dann nachher.</p>
+  <figure class="vid-item vid-solo">
+    <div class="vid-frame"><iframe src="https://www.youtube.com/embed/iFIKjhCXaDs" title="EC135, vorher und nachher: Klang und Rotorschatten" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <figcaption>EC135, vorher und nachher: Klang und Rotorschatten</figcaption>
+  </figure>
+  <p style="text-align:center;margin-top:18px;font-size:14px;"><a href="https://www.youtube.com/playlist?list=PLfoW4pDR8Y6k" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">Alle Turbine-Sound-Videos als Playlist auf YouTube</a></p>
+</section>
+
+<section class="t-section">
+  <div class="t-section-head">
+    <h2>Installation und Voraussetzungen</h2>
+  </div>
+  <ul class="f-list" style="max-width:780px;margin:0 auto;">
+    <li>Microsoft Flight Simulator 2024, aus dem Microsoft Store oder von Steam; ein einheitlicher Installer für beide.</li>
+    <li>Der Installer prüft vor dem Start, ob der Simulator geschlossen ist. Die Deinstallation ist auch über die Windows-Einstellungen möglich.</li>
+    <li>Flight Dynamics arbeitet nur mit Hubschraubern. Das Handbuch liegt zusätzlich als PDF auf Englisch und Deutsch bei.</li>
+  </ul>
+</section>
+
+<section class="t-section">
+  <div class="t-section-head">
+    <h2>Vielen Dank für Ihr Interesse</h2>
+    <p>Vielen Dank, dass Sie sich die Zeit genommen haben, unsere Mods anzusehen.</p>
+    <p style="margin-top:10px;">Wenn Sie Fragen haben oder weitere Videos, Bilder oder Informationen benötigen, schreiben Sie uns einfach – wir melden uns gern.</p>
+  </div>
+</section>
+
+<section class="t-section" id="kontakt">
+  <div class="t-section-head"><h2>Kontakt</h2></div>
+  <p style="color:var(--text-dim);text-align:center;">Fragen zur Vorführung oder zu Material:<br>
+  <a href="mailto:support@fwx-simaviation.com" style="color:var(--accent);font-weight:700;">support@fwx-simaviation.com</a></p>
+</section>
+
+<footer class="t-footer">
+  <div class="t-footer-grid">
+    <div class="t-footer-col">
+      <div class="t-footer-head">Produktinfos</div>
+      <a href="../../de/faq.html">FAQ</a>
+      <a href="../../de/install.html">Installationsanleitung</a>
+      <a href="../../de/changelog.html">Änderungen</a>
+      <a href="../../de/contact.html">Kontakt &amp; Support</a>
+    </div>
+    <div class="t-footer-col">
+      <div class="t-footer-head">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="t-footer-col">
+      <div class="t-footer-head">Rechtliches</div>
+      <a href="../../de/">Hauptseite</a>
+      <a href="../../impressum.html">Impressum</a>
+      <a href="../../datenschutz.html">Datenschutz</a>
+      <a href="../../agb.html">AGB</a>
+      <a href="../../widerruf.html">Widerruf</a>
+    </div>
+  </div>
+  <div style="text-align:center;color:var(--text-muted);font-size:11px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto;">
+    EC135 ist eine Marke von Airbus Helicopters. Microsoft Flight Simulator 2024 ist eine Marke der Microsoft Corporation. Asobo Studio ist eine Marke des jeweiligen Inhabers. Alle weiteren Produkt- und Firmennamen sind Marken ihrer jeweiligen Inhaber. FWX SimAviation ist ein unabhängiger Drittanbieter und steht in keiner Verbindung zu diesen Unternehmen und wird von ihnen nicht unterstützt oder gesponsert.
+  </div>
+  <div class="t-footer-bottom">© 2026 FWX SimAviation</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>FWX SimAviation - Support</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+ :root{--bg:#12161b;--k:#1b2027;--r:#2a323c;--t:#e8edf2;--d:#9fb0c0;--b:#2d6cdf}
+ *{box-sizing:border-box}
+ body{font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--t);margin:0;padding:24px;line-height:1.55}
+ .k{max-width:760px;margin:0 auto}
+ .kopf{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+ .kopf b{font-size:17px;letter-spacing:.5px}
+ .kasten{background:var(--k);border:1px solid var(--r);border-radius:10px;padding:22px;margin-bottom:18px}
+ h1{font-size:21px;margin:0 0 6px}
+ h2{font-size:16px;margin:0 0 12px;color:#cfdae4}
+ p{margin:0 0 12px}
+ .d{color:var(--d);font-size:14px}
+ a.btn,button{display:inline-block;background:var(--b);color:#fff;border:0;border-radius:6px;padding:11px 18px;font-size:15px;cursor:pointer;text-decoration:none}
+ button[disabled]{background:#3a4654;cursor:default}
+ .z{border:1px dashed var(--r);border-radius:8px;padding:12px;margin:8px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ .z b{min-width:72px;color:var(--d);font-weight:normal;font-size:14px}
+ .s{flex:1;min-width:180px;font-size:14px;color:#cfdae4}
+ .ok{color:#4fd07a}.err{color:#ff7a7a}
+ progress{width:150px;height:10px}
+ .en{font-size:12.5px;color:#7d8d9c;border-top:1px solid var(--r);margin-top:14px;padding-top:12px}
+ .fuss{text-align:center;color:#6c7b8a;font-size:12.5px;margin-top:8px}
+ input[type=file]{color:var(--d);font-size:14px}
+</style></head><body><div class="k">
+
+<div class="kopf"><b>FWX SIMAVIATION</b><span class="d">Support</span></div>
+
+<div class="kasten">
+ <h1>Ihre persoenliche Support-Seite</h1>
+ <p class="d">Diese Seite ist nur fuer Sie bestimmt und nicht oeffentlich auffindbar.
+ Alles, was Sie brauchen, finden Sie hier in zwei Schritten.</p>
+</div>
+
+<div class="kasten">
+ <h2>Schritt 1 &ndash; Messprogramm herunterladen</h2>
+ <p>Laden Sie die Datei herunter, entpacken Sie sie und starten Sie das Programm,
+ wie in unserer E-Mail beschrieben.</p>
+ <p id="dl">Einen Moment, die Seite wird vorbereitet &hellip;</p>
+</div>
+
+<div class="kasten">
+ <h2>Schritt 2 &ndash; Ihre Ergebnisse an uns senden</h2>
+ <p>Waehlen Sie die ZIP-Dateien aus, die das Programm erzeugt hat, und senden Sie sie ab.
+ Mehr ist nicht zu tun.</p>
+ <p><input type="file" id="f" multiple> <button id="b" disabled>Absenden</button></p>
+ <div id="l"></div>
+ <p class="d" id="hinweis">Hoechstens 6 Dateien, je bis 2 GB. Die Uebertragung ist verschluesselt,
+ und nur wir koennen die Dateien lesen. Wenn alle Zeilen gruen sind, ist alles bei uns angekommen &ndash;
+ wir werden automatisch benachrichtigt. Schreiben Sie uns gern in Ihrer Antwort kurz, welche Datei welche ist.</p>
+ <div class="en"><b>English:</b> Step 1 &ndash; download the measuring tool. Step 2 &ndash; choose the ZIP files it
+ created and press &bdquo;Absenden&ldquo; (send). Up to 6 files, 2 GB each. Green lines mean we have received
+ them; we are notified automatically. Nothing else to do.</div>
+</div>
+
+<div class="fuss">FWX SimAviation &middot; support@fwx-simaviation.com</div>
+</div>
+<script>
+(function () {
+  var MAX = 2 * 1024 * 1024 * 1024;
+  var dl = document.getElementById("dl"), l = document.getElementById("l");
+  var knopf = document.getElementById("b"), auswahl = document.getElementById("f");
+  var ZUGANG = null;
+
+  function fehlt(text) {
+    dl.innerHTML = '<span class="err">' + text + '</span>';
+    document.getElementById("hinweis").innerHTML =
+      '<span class="err">Bitte verwenden Sie den vollstaendigen Link aus unserer E-Mail. ' +
+      'Falls Sie ihn nicht mehr haben, antworten Sie einfach auf unsere E-Mail.</span>';
+  }
+  var h = (location.hash || "").replace(/^#/, "");
+  if (!h) { fehlt("Dieser Link ist nicht vollstaendig."); return; }
+  var adr;
+  try {
+    var s = h.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    adr = atob(s);
+  } catch (e) { fehlt("Dieser Link ist nicht lesbar."); return; }
+
+  var x = new XMLHttpRequest();
+  x.open("GET", adr, true);
+  x.onload = function () {
+    if (x.status < 200 || x.status >= 300) { fehlt("Dieser Link ist abgelaufen."); return; }
+    try { ZUGANG = JSON.parse(x.responseText); } catch (e) { fehlt("Dieser Link ist nicht lesbar."); return; }
+    var mb = (ZUGANG.download.bytes / 1048576).toFixed(1);
+    dl.innerHTML = '<a class="btn" href="' + ZUGANG.download.url + '">' + ZUGANG.download.name +
+                   ' herunterladen</a> <span class="d">(' + mb + ' MB)</span>';
+    knopf.disabled = false;
+  };
+  x.onerror = function () { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); };
+  x.send();
+
+  function zeile(n, name) {
+    var d = document.createElement("div"); d.className = "z";
+    d.innerHTML = '<b>Datei ' + n + '</b><span class="s" id="s' + n + '"></span>' +
+                  '<progress id="p' + n + '" value="0" max="100"></progress>';
+    l.appendChild(d);
+    document.getElementById("s" + n).textContent = name;
+  }
+  function sende(datei, url, nr) {
+    var r = new XMLHttpRequest();
+    var s = document.getElementById("s" + nr), p = document.getElementById("p" + nr);
+    r.open("PUT", url, true);
+    r.upload.onprogress = function (e) { if (e.lengthComputable) p.value = Math.round(e.loaded * 100 / e.total); };
+    r.onload = function () {
+      if (r.status >= 200 && r.status < 300) {
+        s.className = "s ok"; s.textContent = datei.name + " – angekommen"; p.value = 100;
+      } else {
+        s.className = "s err"; s.textContent = datei.name + " – nicht angekommen (" + r.status + "). Bitte nochmals versuchen.";
+      }
+    };
+    r.onerror = function () {
+      s.className = "s err"; s.textContent = datei.name + " – Verbindung abgebrochen. Bitte nochmals versuchen.";
+    };
+    r.send(datei);
+  }
+  knopf.onclick = function () {
+    if (!ZUGANG) return;
+    var f = auswahl.files;
+    if (!f.length) { alert("Bitte zuerst Dateien auswaehlen."); return; }
+    if (f.length > ZUGANG.uploads.length) { alert("Hoechstens " + ZUGANG.uploads.length + " Dateien."); return; }
+    for (var i = 0; i < f.length; i++) {
+      if (f[i].size > MAX) { alert("Die Datei " + f[i].name + " ist groesser als 2 GB. Bitte teilen Sie sie auf."); return; }
+    }
+    knopf.disabled = true; auswahl.disabled = true; l.innerHTML = "";
+    for (var j = 0; j < f.length; j++) zeile(j + 1, f[j].name);
+    for (var k = 0; k < f.length; k++) sende(f[k], ZUGANG.uploads[k].url, k + 1);
+  };
+})();
+</script></body></html>

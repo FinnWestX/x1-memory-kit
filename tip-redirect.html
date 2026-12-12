@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+    <link rel="apple-touch-icon" href="/fwx-logo-256.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to Stripe - FWX SimAviation</title>
+    <meta name="description" content="Redirect confirmation to Stripe for voluntary contribution.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://fwx-simaviation.com/tip-redirect.html">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root { --accent: #0ea5e9; --gold: #ffcc33; --gold-2: #ff7a1a; }
+        .redirect-box { max-width: 640px; margin: 80px auto 40px; padding: 40px 32px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,204,51,0.35); }
+        .redirect-box h1 { font-size: 1.6rem; margin-bottom: 20px; color: #fff; }
+        .redirect-box p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 14px; }
+        .redirect-box strong { color: #fff; }
+        .btn-row { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+        .btn-primary { display: inline-block; padding: 14px 28px; border-radius: 999px; background: linear-gradient(135deg, #ffcc33, #ff7a1a); color: #000; font-weight: 700; text-decoration: none; font-size: 1rem; border: none; cursor: pointer; }
+        .btn-secondary { display: inline-block; padding: 14px 28px; border-radius: 999px; background: transparent; color: #cbd5e1; font-weight: 600; text-decoration: none; font-size: 1rem; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
+        .btn-primary:hover { opacity: 0.9; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.05); }
+        .amount-display { text-align: center; font-size: 1.8rem; font-weight: 700; color: var(--gold); margin: 12px 0 24px; }
+        .de { display: none; }
+        html[lang="de"] .en { display: none; }
+        html[lang="de"] .de { display: block; }
+        html[lang="de"] .de-inline { display: inline; }
+        .lang-toggle { display: flex; gap: 4px; background: var(--bg-card); padding: 4px; border-radius: 8px; border: 1px solid var(--border); align-items: center; margin-left: 14px; }
+        .lang-toggle button { background: none; border: none; color: var(--text-secondary); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
+        .lang-toggle button.active { background: var(--accent); color: #fff; }
+    
+/* ===== FOOTER, einheitlich 01.10.2026. Feste Farben, damit die Fussleiste
+   in beiden Design-Systemen der Seite identisch aussieht. ===== */
+.t-footer {
+  padding: 60px 20px 40px;
+  background: #05050a;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 13px; color: #64748b;
+  text-align: left;
+}
+.t-footer-grid {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.t-footer-col { display: flex; flex-direction: column; gap: 6px; }
+.t-footer-head {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: #7dd3fc; font-weight: 700;
+  margin-bottom: 10px;
+}
+.t-footer-col a {
+  color: #94a3b8; font-size: 14px;
+  padding: 3px 0; margin: 0;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.t-footer-col a:hover { color: #fff; }
+.t-footer-bottom {
+  max-width: 1080px; margin: 40px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  color: #64748b;
+}
+.t-footer > div[style] a { color: #64748b; }
+
+/* ===== MARKENBLOCK KOPFZEILE, einheitlich 01.10.2026. Werte 1:1 aus der
+   Vorschauseite uebernommen, Farbe fest, damit es in beiden Design-Systemen
+   identisch aussieht. ===== */
+.nav-word { display: flex; flex-direction: column; line-height: 1; }
+.nav-fwx { font-size: 28px; font-weight: 900; letter-spacing: 3px; color: #fff; }
+.nav-sim { font-size: 13px; font-weight: 600; letter-spacing: 4px; color: #0ea5e9; margin-top: 4px; }
+.t-nav-logo, .fwx-brand-logo {
+  width: 60px; height: 60px; padding: 0; border: 0;
+  background: transparent; flex: 0 0 auto;
+  box-shadow: 0 0 18px -2px rgba(14,165,233,0.55);
+}
+.fwx-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+@media (max-width: 600px) {
+  .nav-fwx { font-size: 20px; letter-spacing: 2px; }
+  .nav-sim { font-size: 10px; letter-spacing: 2.4px; margin-top: 3px; }
+  .t-nav-logo, .fwx-brand-logo { width: 42px; height: 42px; }
+}
+</style>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="/" class="nav-logo fwx-brand">
+                <img src="/fwx-logo.svg" alt="FWX SimAviation" class="fwx-brand-logo">
+                <span class="nav-word"><span class="nav-fwx">FWX</span><span class="nav-sim">SimAviation</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="support.html" class="en">Back</a>
+                <a href="support.html" class="de">Zur&uuml;ck</a>
+                <span class="lang-toggle">
+                    <button class="active" onclick="setLang('en')">EN</button>
+                    <button onclick="setLang('de')">DE</button>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="redirect-box">
+        <h1 class="en">Leaving fwx-simaviation.com</h1>
+        <h1 class="de">Du verl&auml;sst fwx-simaviation.com</h1>
+
+        <div class="amount-display" id="amount-display">&euro; ?</div>
+
+        <p class="en"><strong>You are about to be redirected to Stripe</strong> (Stripe Payments Europe Ltd., 1 Grand Canal Street Lower, Dublin 2, Ireland), an independent payment processor and data controller.</p>
+        <p class="de"><strong>Du wirst gleich zu Stripe weitergeleitet</strong> (Stripe Payments Europe Ltd., 1 Grand Canal Street Lower, Dublin 2, Irland), einem unabh&auml;ngigen Zahlungsdienstleister und eigenst&auml;ndigen Verantwortlichen.</p>
+
+        <p class="en">When you continue, your IP address, browser metadata, and the amount you selected will be transmitted to Stripe. Stripe processes this data under its own privacy policy: <a href="https://stripe.com/privacy" target="_blank" rel="noopener" style="color:#7dd3fc;">stripe.com/privacy</a>. Legal basis: Art. 6(1)(b) GDPR (performance of the voluntary payment agreement pursuant to &sect; 516 BGB).</p>
+        <p class="de">Beim Fortfahren werden deine IP-Adresse, Browser-Metadaten und der ausgew&auml;hlte Betrag an Stripe &uuml;bermittelt. Stripe verarbeitet diese Daten nach eigener Datenschutzerkl&auml;rung: <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener" style="color:#7dd3fc;">stripe.com/de/privacy</a>. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Durchf&uuml;hrung der freiwilligen Zuwendung gem&auml;&szlig; &sect; 516 BGB).</p>
+
+        <p class="en">This is a voluntary contribution without consideration. Not a tax-deductible donation. No invoice, no right of withdrawal, no refund. Maximum 100 EUR per transaction.</p>
+        <p class="de">Es handelt sich um eine freiwillige Zahlung ohne Gegenleistung. Keine steuerlich abzugsf&auml;hige Spende. Keine Rechnung, kein Widerrufsrecht, keine R&uuml;ckerstattung. Maximal 100 EUR pro Transaktion.</p>
+
+        <div class="btn-row">
+            <a href="#" id="continue-btn" class="btn-primary">
+                <span class="en">Continue to Stripe &rarr;</span>
+                <span class="de">Weiter zu Stripe &rarr;</span>
+            </a>
+            <a href="support.html" class="btn-secondary">
+                <span class="en">Cancel</span>
+                <span class="de">Abbrechen</span>
+            </a>
+        </div>
+    </div>
+
+    <footer class="t-footer">
+  <div class="t-footer-grid">
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Product info</div>
+      <a href="/faq.html">FAQ</a>
+      <a href="/install.html">Installation guide</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/download.html">Download / re-download</a>
+      <a href="/contact.html">Contact &amp; support</a>
+      <a href="/promo/">Promo</a>
+    </div>
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket store</a>
+    </div>
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Press</div>
+      <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: three new mods</a>
+      <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: three new mods</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135 sound</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135 sound</a>
+    </div>
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Legal</div>
+      <a href="/">Main site</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Privacy</a>
+      <a href="/agb.html">Terms</a>
+      <a href="/widerruf.html">Cancellation</a>
+      <a href="/support.html" style="color:#cbd5e1;">Support us &#9749;</a>
+    </div>
+
+  </div>
+  <div style="text-align:center;color:#64748b;font-size:12px;margin:20px 0 10px;">EU dispute resolution: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" style="color:#64748b;">ec.europa.eu/consumers/odr</a>. We are not obliged to participate in dispute resolution proceedings before a consumer arbitration board.</div>
+  <div style="text-align:center;color:#64748b;font-size:11px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto;">EC135 is a trademark of Airbus Helicopters. Microsoft Flight Simulator 2024 is a trademark of Microsoft Corporation. Asobo Studio is a trademark of its respective owner. All other product and company names are trademarks of their respective owners. FWX SimAviation is an independent third-party developer and is not affiliated with, endorsed by, or sponsored by any of these companies.</div>
+  <div class="t-footer-bottom">&copy; 2026 FWX SimAviation</div>
+</footer>
+
+    <script>
+        (function(){
+            var params = new URLSearchParams(window.location.search);
+            var amount = params.get('amount');
+            var stripeBase = "https://buy.stripe.com/fZu28l6FEg3O5s1b3a2Nq07";
+            var targetUrl = stripeBase;
+            var display = document.getElementById('amount-display');
+            if (amount && /^\d+$/.test(amount)) {
+                var a = parseInt(amount, 10);
+                if (a > 10000) a = 10000;
+                if (a < 100) a = 100;
+                targetUrl = stripeBase + "?prefilled_amount=" + a;
+                display.textContent = "\u20AC " + (a/100).toFixed(2);
+            } else {
+                display.textContent = "\u20AC ?";
+            }
+            document.getElementById('continue-btn').href = targetUrl;
+        })();
+        function setLang(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            localStorage.setItem('fwx-lang', lang);
+        }
+        (function(){ var saved = localStorage.getItem('fwx-lang'); if (saved === 'de') { document.documentElement.lang = 'de'; document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active')); document.querySelectorAll('.lang-toggle button')[1].classList.add('active'); } })();
+    </script>
+</body>
+</html>

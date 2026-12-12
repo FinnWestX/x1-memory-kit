@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+    <link rel="apple-touch-icon" href="/fwx-logo-256.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support us - FWX SimAviation</title>
+    <meta name="description" content="Support us with a voluntary contribution to FWX SimAviation. No strings attached.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://fwx-simaviation.com/support.html">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root { --accent: #0ea5e9; --accent-light: #38bdf8; --accent-glow: rgba(14, 165, 233, 0.3); --gold: #ffcc33; --gold-2: #ff7a1a; }
+        .lang-toggle { display: flex; gap: 4px; background: var(--bg-card); padding: 4px; border-radius: 8px; border: 1px solid var(--border); align-items: center; margin-left: 14px; }
+        .lang-toggle button { background: none; border: none; color: var(--text-secondary); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
+        .lang-toggle button.active { background: var(--accent); color: #fff; }
+        .de { display: none; }
+        html[lang="de"] .en { display: none; }
+        html[lang="de"] .de { display: block; }
+
+        .support-hero { max-width: 760px; margin: 80px auto 40px; padding: 0 20px; text-align: center; }
+        .support-hero h1 { font-size: 2.4rem; margin-bottom: 16px; }
+        .support-hero .lead { color: #cbd5e1; font-size: 1.05rem; line-height: 1.6; margin-bottom: 8px; }
+        .support-hero .sub { color: #94a3b8; font-size: 0.95rem; line-height: 1.6; }
+
+        .tip-grid { max-width: 760px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+        .tip-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 22px 16px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,204,51,0.35); color: #fff; text-decoration: none; font-weight: 700; transition: transform 0.15s, border-color 0.15s, background 0.15s; min-height: 96px; }
+        .tip-btn:hover { transform: translateY(-2px); border-color: var(--gold); background: rgba(255,204,51,0.08); }
+        .tip-btn .tip-amount { font-size: 1.5rem; }
+        .tip-btn .tip-label { font-size: 0.8rem; color: #94a3b8; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
+        .tip-btn.primary { background: linear-gradient(135deg, rgba(255,204,51,0.18), rgba(255,122,26,0.12)); border-color: var(--gold); }
+        .tip-btn.custom { background: rgba(255,255,255,0.02); border-style: dashed; }
+
+        .tip-disclaimer { max-width: 680px; margin: 32px auto 0; padding: 20px 24px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #94a3b8; font-size: 0.9rem; line-height: 1.6; text-align: center; }
+        .tip-disclaimer strong { color: #cbd5e1; }
+
+        .quick-links { max-width: 760px; margin: 32px auto 80px; padding: 0 20px; text-align: center; font-size: 0.85rem; color: #64748b; }
+        .quick-links a { color: #7dd3fc; text-decoration: none; margin: 0 8px; }
+        .quick-links a:hover { text-decoration: underline; }
+
+        @media (max-width: 520px) {
+            .support-hero h1 { font-size: 1.8rem; }
+            .tip-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    
+/* ===== FOOTER, einheitlich 01.10.2026. Feste Farben, damit die Fussleiste
+   in beiden Design-Systemen der Seite identisch aussieht. ===== */
+.t-footer {
+  padding: 60px 20px 40px;
+  background: #05050a;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 13px; color: #64748b;
+  text-align: left;
+}
+.t-footer-grid {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.t-footer-col { display: flex; flex-direction: column; gap: 6px; }
+.t-footer-head {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: #7dd3fc; font-weight: 700;
+  margin-bottom: 10px;
+}
+.t-footer-col a {
+  color: #94a3b8; font-size: 14px;
+  padding: 3px 0; margin: 0;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.t-footer-col a:hover { color: #fff; }
+.t-footer-bottom {
+  max-width: 1080px; margin: 40px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  color: #64748b;
+}
+.t-footer > div[style] a { color: #64748b; }
+
+/* ===== MARKENBLOCK KOPFZEILE, einheitlich 01.10.2026. Werte 1:1 aus der
+   Vorschauseite uebernommen, Farbe fest, damit es in beiden Design-Systemen
+   identisch aussieht. ===== */
+.nav-word { display: flex; flex-direction: column; line-height: 1; }
+.nav-fwx { font-size: 28px; font-weight: 900; letter-spacing: 3px; color: #fff; }
+.nav-sim { font-size: 13px; font-weight: 600; letter-spacing: 4px; color: #0ea5e9; margin-top: 4px; }
+.t-nav-logo, .fwx-brand-logo {
+  width: 60px; height: 60px; padding: 0; border: 0;
+  background: transparent; flex: 0 0 auto;
+  box-shadow: 0 0 18px -2px rgba(14,165,233,0.55);
+}
+.fwx-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+@media (max-width: 600px) {
+  .nav-fwx { font-size: 20px; letter-spacing: 2px; }
+  .nav-sim { font-size: 10px; letter-spacing: 2.4px; margin-top: 3px; }
+  .t-nav-logo, .fwx-brand-logo { width: 42px; height: 42px; }
+}
+</style>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="/" class="nav-logo fwx-brand">
+                <img src="/fwx-logo.svg" alt="FWX SimAviation" class="fwx-brand-logo">
+                <span class="nav-word"><span class="nav-fwx">FWX</span><span class="nav-sim">SimAviation</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="en">Back to Home</a>
+                <a href="index.html" class="de">Zur&uuml;ck zur Hauptseite</a>
+                <span class="lang-toggle">
+                    <button class="active" onclick="setLang('en')">EN</button>
+                    <button onclick="setLang('de')">DE</button>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="support-hero">
+        <h1 class="en">Support us</h1>
+        <h1 class="de">Unterst&uuml;tze uns</h1>
+        <p class="lead en">A voluntary contribution without consideration. No product, no service, no perks.</p>
+        <p class="lead de">Eine freiwillige Zahlung ohne Gegenleistung. Keine Ware, keine Leistung, keine Vorteile.</p>
+        <p class="sub en">Free choice of amount. Purely voluntary.</p>
+        <p class="sub de">Betrag frei w&auml;hlbar. Rein freiwillig.</p>
+    </section>
+
+    <div class="tip-grid">
+        <a class="tip-btn" href="tip-redirect.html?amount=300">
+            <span class="tip-amount">&euro; 3</span>
+            <span class="tip-label en">Pay 3 EUR voluntarily</span>
+            <span class="tip-label de">3 EUR freiwillig zahlen</span>
+        </a>
+        <a class="tip-btn primary" href="tip-redirect.html?amount=500">
+            <span class="tip-amount">&euro; 5</span>
+            <span class="tip-label en">Pay 5 EUR voluntarily</span>
+            <span class="tip-label de">5 EUR freiwillig zahlen</span>
+        </a>
+        <a class="tip-btn" href="tip-redirect.html?amount=1000">
+            <span class="tip-amount">&euro; 10</span>
+            <span class="tip-label en">Pay 10 EUR voluntarily</span>
+            <span class="tip-label de">10 EUR freiwillig zahlen</span>
+        </a>
+        <a class="tip-btn custom" href="tip-redirect.html">
+            <span class="tip-amount">&euro; ?</span>
+            <span class="tip-label en">Choose amount</span>
+            <span class="tip-label de">Eigener Betrag</span>
+        </a>
+    </div>
+
+    <div class="tip-disclaimer">
+        <p class="en"><strong>Voluntary</strong> &middot; no consideration &middot; no invoice &middot; no right of withdrawal &middot; no donation receipt. Not a tax-deductible donation in any jurisdiction, including under IRC &sect; 170 (US) or &sect; 10b EStG (DE). FWX SimAviation is a sole proprietorship, not a registered charity. Max 100 EUR per transaction. Payment processed by Stripe Payments Europe Ltd. (Ireland) after confirmation.</p>
+        <p class="de"><strong>Freiwillig</strong> &middot; ohne Gegenleistung &middot; keine Rechnung &middot; kein Widerrufsrecht &middot; keine Spendenquittung. Keine steuerlich abzugsf&auml;hige Spende - weder nach &sect; 10b EStG (DE) noch nach IRC &sect; 170 (US) noch nach anderen Rechtsordnungen. FWX SimAviation ist ein Einzelunternehmen, keine gemeinn&uuml;tzige Organisation. Max. 100 EUR pro Transaktion. Zahlungsabwicklung &uuml;ber Stripe Payments Europe Ltd. (Irland) nach Best&auml;tigung.</p>
+    </div>
+
+    <div class="quick-links">
+        <span class="en">Legal:</span><span class="de">Rechtliches:</span>
+        <a href="agb.html#freiwillige-zahlungen"><span class="en">Terms &sect;11</span><span class="de">AGB &sect;11</span></a>
+        <a href="datenschutz.html#tip"><span class="en">Privacy 12</span><span class="de">Datenschutz 12</span></a>
+        <a href="impressum.html#tip"><span class="en">Legal Notice</span><span class="de">Impressum</span></a>
+    </div>
+
+    <footer class="t-footer">
+  <div class="t-footer-grid">
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Product info</div>
+      <a href="/faq.html">FAQ</a>
+      <a href="/install.html">Installation guide</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/download.html">Download / re-download</a>
+      <a href="/contact.html">Contact &amp; support</a>
+      <a href="/promo/">Promo</a>
+    </div>
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket store</a>
+    </div>
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Press</div>
+      <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: three new mods</a>
+      <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: three new mods</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135 sound</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135 sound</a>
+    </div>
+
+    <div class="t-footer-col">
+      <div class="t-footer-head">Legal</div>
+      <a href="/">Main site</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Privacy</a>
+      <a href="/agb.html">Terms</a>
+      <a href="/widerruf.html">Cancellation</a>
+      <a href="/support.html" style="color:#cbd5e1;">Support us &#9749;</a>
+    </div>
+
+  </div>
+  <div style="text-align:center;color:#64748b;font-size:12px;margin:20px 0 10px;">EU dispute resolution: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" style="color:#64748b;">ec.europa.eu/consumers/odr</a>. We are not obliged to participate in dispute resolution proceedings before a consumer arbitration board.</div>
+  <div style="text-align:center;color:#64748b;font-size:11px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto;">EC135 is a trademark of Airbus Helicopters. Microsoft Flight Simulator 2024 is a trademark of Microsoft Corporation. Asobo Studio is a trademark of its respective owner. All other product and company names are trademarks of their respective owners. FWX SimAviation is an independent third-party developer and is not affiliated with, endorsed by, or sponsored by any of these companies.</div>
+  <div class="t-footer-bottom">&copy; 2026 FWX SimAviation</div>
+</footer>
+
+    <script>
+        function setLang(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            localStorage.setItem('fwx-lang', lang);
+        }
+        (function(){ var saved = localStorage.getItem('fwx-lang'); if (saved === 'de') { document.documentElement.lang = 'de'; document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active')); document.querySelectorAll('.lang-toggle button')[1].classList.add('active'); } })();
+    </script>
+</body>
+</html>
