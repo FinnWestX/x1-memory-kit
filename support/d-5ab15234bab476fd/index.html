@@ -71,29 +71,66 @@
     dl.innerHTML = '<span class="err">' + text + '</span>';
     document.getElementById("hinweis").innerHTML =
       '<span class="err">Bitte verwenden Sie den vollstaendigen Link aus unserer E-Mail. ' +
-      'Falls Sie ihn nicht mehr haben, antworten Sie einfach auf unsere E-Mail.</span>';
+      'Am sichersten ist es, die ganze Adresse zu kopieren und in die Adresszeile einzufuegen. ' +
+      'Falls Sie den Link nicht mehr haben, antworten Sie einfach auf unsere E-Mail.</span>';
   }
-  var h = (location.hash || "").replace(/^#/, "");
-  if (!h) { fehlt("Dieser Link ist nicht vollstaendig."); return; }
-  var adr;
-  try {
-    var s = h.replace(/-/g, "+").replace(/_/g, "/");
+  function b64url(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
     while (s.length % 4) s += "=";
-    adr = atob(s);
-  } catch (e) { fehlt("Dieser Link ist nicht lesbar."); return; }
-
-  var x = new XMLHttpRequest();
-  x.open("GET", adr, true);
-  x.onload = function () {
-    if (x.status < 200 || x.status >= 300) { fehlt("Dieser Link ist abgelaufen."); return; }
-    try { ZUGANG = JSON.parse(x.responseText); } catch (e) { fehlt("Dieser Link ist nicht lesbar."); return; }
-    var mb = (ZUGANG.download.bytes / 1048576).toFixed(1);
-    dl.innerHTML = '<a class="btn" href="' + ZUGANG.download.url + '">' + ZUGANG.download.name +
+    var roh = atob(s), a = new Uint8Array(roh.length);
+    for (var i = 0; i < roh.length; i++) a[i] = roh.charCodeAt(i);
+    return a;
+  }
+  function fertig(z) {
+    ZUGANG = z;
+    var mb = (z.download.bytes / 1048576).toFixed(1);
+    dl.innerHTML = '<a class="btn" href="' + z.download.datei + '" download>' + z.download.name +
                    ' herunterladen</a> <span class="d">(' + mb + ' MB)</span>';
     knopf.disabled = false;
-  };
-  x.onerror = function () { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); };
-  x.send();
+  }
+
+  var h = (location.hash || "").replace(/^#/, "").trim();
+  if (!h) { fehlt("Dieser Link ist nicht vollstaendig."); return; }
+
+  if (h.length <= 40) {
+    // Kurzer Link: im Fragment steht nur der Schluessel, die Angaben liegen verschluesselt daneben.
+    if (!window.crypto || !window.crypto.subtle) {
+      fehlt("Ihr Browser ist zu alt fuer diese Seite. Bitte oeffnen Sie den Link in Chrome, Edge oder Firefox.");
+      return;
+    }
+    var k;
+    try { k = b64url(h); } catch (e) { fehlt("Dieser Link ist nicht lesbar."); return; }
+    if (k.length !== 16) { fehlt("Dieser Link ist unvollstaendig. Bitte die ganze Adresse verwenden."); return; }
+    var x = new XMLHttpRequest();
+    x.open("GET", "z.txt", true);
+    x.onload = function () {
+      if (x.status < 200 || x.status >= 300) { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); return; }
+      var roh;
+      try { roh = b64url(x.responseText.trim()); } catch (e) { fehlt("Die Seite konnte Ihre Daten nicht lesen."); return; }
+      window.crypto.subtle.importKey("raw", k, "AES-GCM", false, ["decrypt"]).then(function (ck) {
+        return window.crypto.subtle.decrypt({ name: "AES-GCM", iv: roh.slice(0, 12) }, ck, roh.slice(12));
+      }).then(function (klar) {
+        var txt = new TextDecoder().decode(klar);
+        fertig(JSON.parse(txt));
+      }).catch(function () {
+        fehlt("Dieser Link ist unvollstaendig oder nicht mehr gueltig. Bitte die ganze Adresse aus unserer E-Mail verwenden.");
+      });
+    };
+    x.onerror = function () { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); };
+    x.send();
+  } else {
+    // Alter langer Link: im Fragment steht die Abrufadresse selbst.
+    var adr;
+    try { adr = new TextDecoder().decode(b64url(h)); } catch (e) { fehlt("Dieser Link ist nicht lesbar."); return; }
+    var y = new XMLHttpRequest();
+    y.open("GET", adr, true);
+    y.onload = function () {
+      if (y.status < 200 || y.status >= 300) { fehlt("Dieser Link ist abgelaufen."); return; }
+      try { fertig(JSON.parse(y.responseText)); } catch (e) { fehlt("Dieser Link ist nicht lesbar."); }
+    };
+    y.onerror = function () { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); };
+    y.send();
+  }
 
   function zeile(n, name) {
     var d = document.createElement("div"); d.className = "z";
@@ -109,13 +146,13 @@
     r.upload.onprogress = function (e) { if (e.lengthComputable) p.value = Math.round(e.loaded * 100 / e.total); };
     r.onload = function () {
       if (r.status >= 200 && r.status < 300) {
-        s.className = "s ok"; s.textContent = datei.name + " – angekommen"; p.value = 100;
+        s.className = "s ok"; s.textContent = datei.name + " \u2013 angekommen"; p.value = 100;
       } else {
-        s.className = "s err"; s.textContent = datei.name + " – nicht angekommen (" + r.status + "). Bitte nochmals versuchen.";
+        s.className = "s err"; s.textContent = datei.name + " \u2013 nicht angekommen (" + r.status + "). Bitte nochmals versuchen.";
       }
     };
     r.onerror = function () {
-      s.className = "s err"; s.textContent = datei.name + " – Verbindung abgebrochen. Bitte nochmals versuchen.";
+      s.className = "s err"; s.textContent = datei.name + " \u2013 Verbindung abgebrochen. Bitte nochmals versuchen.";
     };
     r.send(datei);
   }
@@ -129,7 +166,7 @@
     }
     knopf.disabled = true; auswahl.disabled = true; l.innerHTML = "";
     for (var j = 0; j < f.length; j++) zeile(j + 1, f[j].name);
-    for (var k = 0; k < f.length; k++) sende(f[k], ZUGANG.uploads[k].url, k + 1);
+    for (var k2 = 0; k2 < f.length; k2++) sende(f[k2], ZUGANG.uploads[k2].url, k2 + 1);
   };
 })();
 </script></body></html>
