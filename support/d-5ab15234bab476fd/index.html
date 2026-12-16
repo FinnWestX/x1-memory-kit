@@ -27,6 +27,9 @@
  .en{font-size:12.5px;color:#7d8d9c;border-top:1px solid var(--r);margin-top:14px;padding-top:12px}
  .fuss{text-align:center;color:#6c7b8a;font-size:12.5px;margin-top:8px}
  input[type=file]{color:var(--d);font-size:14px}
+ textarea{width:100%;min-height:120px;background:#151a20;border:1px solid var(--r);border-radius:8px;
+   color:var(--t);font-family:inherit;font-size:14px;line-height:1.5;padding:10px;resize:vertical}
+ label{display:block;color:#cfdae4;font-size:14px;margin-bottom:6px}
 </style></head><body><div class="k">
 
 <div class="kopf"><b>FWX SIMAVIATION</b><span class="d">Support</span></div>
@@ -48,6 +51,11 @@
  <h2>Schritt 2 &ndash; Ihre Ergebnisse an uns senden</h2>
  <p>Waehlen Sie die ZIP-Dateien aus, die das Programm erzeugt hat, und senden Sie sie ab.
  Mehr ist nicht zu tun.</p>
+ <p>
+  <label for="c">Ihr Kommentar zu den Dateien (freiwillig)</label>
+  <textarea id="c" maxlength="2000" placeholder="Zum Beispiel: welche Datei welche ist."></textarea>
+ </p>
+ <p class="d">Bitte keine Passwörter oder persönlichen Daten eintragen.</p>
  <p><input type="file" id="f" multiple> <button id="b" disabled>Absenden</button></p>
  <div id="l"></div>
  <p class="d" id="hinweis">Hoechstens 6 Dateien, je bis 2 GB. Die Uebertragung ist verschluesselt,
@@ -63,8 +71,10 @@
 <script>
 (function () {
   var MAX = 2 * 1024 * 1024 * 1024;
+  var MAX_ZEICHEN = 2000;
   var dl = document.getElementById("dl"), l = document.getElementById("l");
   var knopf = document.getElementById("b"), auswahl = document.getElementById("f");
+  var feld = document.getElementById("c");
   var ZUGANG = null;
 
   function fehlt(text) {
@@ -132,9 +142,20 @@
     y.send();
   }
 
-  function zeile(n, name) {
+  function nuller(x) { return (x < 10 ? "0" : "") + x; }
+  function zeitstempel() {
+    var d = new Date();
+    return "" + d.getFullYear() + nuller(d.getMonth() + 1) + nuller(d.getDate()) + "_" +
+           nuller(d.getHours()) + nuller(d.getMinutes()) + nuller(d.getSeconds());
+  }
+  function kommentarDatei(text, name) {
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    try { return new File([blob], name, { type: "text/plain;charset=utf-8" }); }
+    catch (e) { blob.name = name; return blob; }
+  }
+  function zeile(n, name, titel) {
     var d = document.createElement("div"); d.className = "z";
-    d.innerHTML = '<b>Datei ' + n + '</b><span class="s" id="s' + n + '"></span>' +
+    d.innerHTML = '<b>' + (titel || ("Datei " + n)) + '</b><span class="s" id="s' + n + '"></span>' +
                   '<progress id="p' + n + '" value="0" max="100"></progress>';
     l.appendChild(d);
     document.getElementById("s" + n).textContent = name;
@@ -164,9 +185,20 @@
     for (var i = 0; i < f.length; i++) {
       if (f[i].size > MAX) { alert("Die Datei " + f[i].name + " ist groesser als 2 GB. Bitte teilen Sie sie auf."); return; }
     }
+    var text = (feld.value || "").trim();
+    if (text.length > MAX_ZEICHEN) { alert("Der Kommentar ist laenger als " + MAX_ZEICHEN + " Zeichen. Bitte kuerzen."); return; }
+    if (text && f.length >= ZUGANG.uploads.length) {
+      alert("Der Kommentar braucht einen eigenen Platz. Bitte eine Datei weniger auswaehlen oder das Kommentarfeld leer lassen.");
+      return;
+    }
     knopf.disabled = true; auswahl.disabled = true; l.innerHTML = "";
     for (var j = 0; j < f.length; j++) zeile(j + 1, f[j].name);
     for (var k2 = 0; k2 < f.length; k2++) sende(f[k2], ZUGANG.uploads[k2].url, k2 + 1);
+    if (text) {
+      var name = "kommentar_" + zeitstempel() + ".txt";
+      zeile(f.length + 1, name, "Kommentar");
+      sende(kommentarDatei(text, name), ZUGANG.uploads[f.length].url, f.length + 1);
+    }
   };
 })();
 </script></body></html>
