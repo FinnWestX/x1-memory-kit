@@ -173,6 +173,7 @@
 
   // --- Auswahl sammelt ueber mehrere Vorgaenge ---
   var gewaehlt = [];
+  var laeuft = false;                       // waehrend eines Sendevorgangs nichts annehmen
   var wahlliste = document.getElementById("w");
   function zeigeWahl() {
     wahlliste.innerHTML = "";
@@ -186,9 +187,10 @@
         wahlliste.appendChild(d);
       })(i);
     }
-    knopf.disabled = !(ZUGANG && gewaehlt.length);
+    knopf.disabled = !(ZUGANG && gewaehlt.length && !laeuft);
   }
   function hinzu(liste) {
+    if (laeuft) return;
     for (var i = 0; i < liste.length; i++) {
       var neu = liste[i], schon = false;
       for (var j = 0; j < gewaehlt.length; j++) {
@@ -241,6 +243,9 @@
 
   var offen = 0, gut = 0, gesamt = 0;
   function abschluss() {
+    laeuft = false;
+    auswahl.disabled = false;
+    zeigeWahl();
     var sum = document.getElementById("sum");
     if (gut === gesamt) { sum.className = "sum ok"; }
     else { sum.className = "sum err"; }
@@ -276,7 +281,9 @@
     var text = (feld.value || "").trim();
     if (text.length > MAX_ZEICHEN) { alert("Der Kommentar ist laenger als " + MAX_ZEICHEN + " Zeichen. Bitte kuerzen."); return; }
     var noetig = f.length + (text ? 1 : 0);
+    laeuft = true;
     knopf.disabled = true; auswahl.disabled = true; l.innerHTML = "";
+    gewaehlt = []; wahlliste.innerHTML = ""; feld.value = "";
     document.getElementById("sum").textContent = "Freie Plaetze werden geprueft …";
     freiePlaetze(noetig, function (frei) {
       if (frei.length < noetig) {
@@ -284,7 +291,8 @@
         document.getElementById("sum").textContent =
           "Es sind nur " + frei.length + " freie Plaetze vorhanden, gebraucht werden " + noetig +
           ". Es wurde nichts gesendet. Bitte antworten Sie auf unsere E-Mail, dann schalten wir weitere Plaetze frei.";
-        knopf.disabled = false; auswahl.disabled = false;
+        laeuft = false; auswahl.disabled = false;
+        gewaehlt = f.slice(); feld.value = text; zeigeWahl();
         return;
       }
       document.getElementById("sum").textContent = "";
