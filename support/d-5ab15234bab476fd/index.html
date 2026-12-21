@@ -30,6 +30,12 @@
  textarea{width:100%;min-height:120px;background:#151a20;border:1px solid var(--r);border-radius:8px;
    color:var(--t);font-family:inherit;font-size:14px;line-height:1.5;padding:10px;resize:vertical}
  label{display:block;color:#cfdae4;font-size:14px;margin-bottom:6px}
+ .wahl{margin:10px 0 4px}
+ .wz{display:flex;align-items:center;gap:10px;border:1px solid var(--r);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:14px}
+ .wz span.n{flex:1;min-width:160px;color:#cfdae4;word-break:break-all}
+ .wz span.g{color:var(--d);font-size:13px}
+ .wz button.x{background:#3a4654;padding:5px 10px;font-size:13px;border-radius:5px}
+ .sum{margin-top:12px;font-size:14.5px}
 </style></head><body><div class="k">
 
 <div class="kopf"><b>FWX SIMAVIATION</b><span class="d">Support</span></div>
@@ -56,13 +62,16 @@
   <textarea id="c" maxlength="2000" placeholder="Zum Beispiel: welche Datei welche ist."></textarea>
  </p>
  <p class="d">Bitte keine Passwörter oder persönlichen Daten eintragen.</p>
- <p><input type="file" id="f" multiple> <button id="b" disabled>Absenden</button></p>
+ <p><input type="file" id="f" multiple> <span class="d">Sie koennen Dateien auch nacheinander hinzufuegen.</span></p>
+ <div class="wahl" id="w"></div>
+ <p><button id="b" disabled>Absenden</button></p>
  <div id="l"></div>
- <p class="d" id="hinweis">Hoechstens 6 Dateien, je bis 2 GB. Die Uebertragung ist verschluesselt,
+ <div class="sum" id="sum"></div>
+ <p class="d" id="hinweis">Mehrere Dateien moeglich, je bis 2 GB. Die Uebertragung ist verschluesselt,
  und nur wir koennen die Dateien lesen. Wenn alle Zeilen gruen sind, ist alles bei uns angekommen &ndash;
  wir werden automatisch benachrichtigt. Schreiben Sie uns gern in Ihrer Antwort kurz, welche Datei welche ist.</p>
  <div class="en"><b>English:</b> Step 1 &ndash; download the measuring tool. Step 2 &ndash; choose the ZIP files it
- created and press &bdquo;Absenden&ldquo; (send). Up to 6 files, 2 GB each. Green lines mean we have received
+ created and press &bdquo;Absenden&ldquo; (send). Several files, 2 GB each. You may add files one after another. Green lines mean we have received
  them; we are notified automatically. Nothing else to do.</div>
 </div>
 
@@ -135,7 +144,10 @@
     var y = new XMLHttpRequest();
     y.open("GET", adr, true);
     y.onload = function () {
-      if (y.status < 200 || y.status >= 300) { fehlt("Dieser Link ist abgelaufen."); return; }
+      if (y.status < 200 || y.status >= 300) {
+        fehlt("Dieser Link ist abgelaufen. Bitte verwenden Sie den neuen Link aus unserer letzten E-Mail.");
+        return;
+      }
       try { fertig(JSON.parse(y.responseText)); } catch (e) { fehlt("Dieser Link ist nicht lesbar."); }
     };
     y.onerror = function () { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); };
@@ -153,6 +165,47 @@
     try { return new File([blob], name, { type: "text/plain;charset=utf-8" }); }
     catch (e) { blob.name = name; return blob; }
   }
+  function groesse(n) {
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
+    if (n >= 1024) return Math.round(n / 1024) + " KB";
+    return n + " Byte";
+  }
+
+  // --- Auswahl sammelt ueber mehrere Vorgaenge ---
+  var gewaehlt = [];
+  var wahlliste = document.getElementById("w");
+  function zeigeWahl() {
+    wahlliste.innerHTML = "";
+    for (var i = 0; i < gewaehlt.length; i++) {
+      (function (nr) {
+        var d = document.createElement("div"); d.className = "wz";
+        d.innerHTML = '<span class="n"></span><span class="g"></span><button class="x" type="button">Entfernen</button>';
+        d.querySelector("span.n").textContent = "Ausgewaehlt: " + gewaehlt[nr].name;
+        d.querySelector("span.g").textContent = groesse(gewaehlt[nr].size);
+        d.querySelector("button.x").onclick = function () { gewaehlt.splice(nr, 1); zeigeWahl(); };
+        wahlliste.appendChild(d);
+      })(i);
+    }
+    knopf.disabled = !(ZUGANG && gewaehlt.length);
+  }
+  function hinzu(liste) {
+    for (var i = 0; i < liste.length; i++) {
+      var neu = liste[i], schon = false;
+      for (var j = 0; j < gewaehlt.length; j++) {
+        if (gewaehlt[j].name === neu.name && gewaehlt[j].size === neu.size) { schon = true; break; }
+      }
+      if (!schon) gewaehlt.push(neu);
+    }
+    zeigeWahl();
+  }
+  auswahl.onchange = function () { hinzu(auswahl.files); auswahl.value = ""; };
+  document.addEventListener("dragover", function (e) { e.preventDefault(); });
+  document.addEventListener("drop", function (e) {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+      e.preventDefault(); hinzu(e.dataTransfer.files);
+    }
+  });
+
   function zeile(n, name, titel) {
     var d = document.createElement("div"); d.className = "z";
     d.innerHTML = '<b>' + (titel || ("Datei " + n)) + '</b><span class="s" id="s' + n + '"></span>' +
@@ -160,45 +213,90 @@
     l.appendChild(d);
     document.getElementById("s" + n).textContent = name;
   }
+
+  // --- Platz belegt? Signierte Abrufadresse, Abbruch nach den Kopfzeilen ---
+  function platzFrei(platz, fertig) {
+    if (!platz.pruef) { fertig(true); return; }       // keine Pruefadresse: wie bisher
+    var r = new XMLHttpRequest();
+    var entschieden = false;
+    r.open("GET", platz.pruef, true);
+    r.onreadystatechange = function () {
+      if (entschieden || r.readyState < 2) return;
+      entschieden = true;
+      var frei = (r.status === 404);
+      try { r.abort(); } catch (e) {}
+      fertig(frei);
+    };
+    r.onerror = function () { if (!entschieden) { entschieden = true; fertig(false); } };
+    r.send();
+  }
+  function freiePlaetze(anzahl, fertig) {
+    var frei = [], i = 0;
+    (function weiter() {
+      if (frei.length >= anzahl || i >= ZUGANG.uploads.length) { fertig(frei); return; }
+      var platz = ZUGANG.uploads[i++];
+      platzFrei(platz, function (ok) { if (ok) frei.push(platz); weiter(); });
+    })();
+  }
+
+  var offen = 0, gut = 0, gesamt = 0;
+  function abschluss() {
+    var sum = document.getElementById("sum");
+    if (gut === gesamt) { sum.className = "sum ok"; }
+    else { sum.className = "sum err"; }
+    sum.textContent = gut + " von " + gesamt + " Dateien angekommen" +
+      (gut === gesamt ? "." : ". Bitte versuchen Sie die rot gezeigten Dateien noch einmal.");
+  }
   function sende(datei, url, nr) {
     var r = new XMLHttpRequest();
     var s = document.getElementById("s" + nr), p = document.getElementById("p" + nr);
+    function fertig() { offen--; if (offen <= 0) abschluss(); }
     r.open("PUT", url, true);
     r.upload.onprogress = function (e) { if (e.lengthComputable) p.value = Math.round(e.loaded * 100 / e.total); };
     r.onload = function () {
       if (r.status >= 200 && r.status < 300) {
-        s.className = "s ok"; s.textContent = datei.name + " \u2013 angekommen"; p.value = 100;
+        s.className = "s ok"; s.textContent = datei.name + " – angekommen"; p.value = 100; gut++;
       } else {
-        s.className = "s err"; s.textContent = datei.name + " \u2013 nicht angekommen (" + r.status + "). Bitte nochmals versuchen.";
+        s.className = "s err"; s.textContent = datei.name + " – nicht angekommen (" + r.status + "). Bitte nochmals versuchen.";
       }
+      fertig();
     };
     r.onerror = function () {
-      s.className = "s err"; s.textContent = datei.name + " \u2013 Verbindung abgebrochen. Bitte nochmals versuchen.";
+      s.className = "s err"; s.textContent = datei.name + " – Verbindung abgebrochen. Bitte nochmals versuchen.";
+      fertig();
     };
     r.send(datei);
   }
   knopf.onclick = function () {
-    if (!ZUGANG) return;
-    var f = auswahl.files;
-    if (!f.length) { alert("Bitte zuerst Dateien auswaehlen."); return; }
-    if (f.length > ZUGANG.uploads.length) { alert("Hoechstens " + ZUGANG.uploads.length + " Dateien."); return; }
+    if (!ZUGANG || !gewaehlt.length) return;
+    var f = gewaehlt.slice();
     for (var i = 0; i < f.length; i++) {
       if (f[i].size > MAX) { alert("Die Datei " + f[i].name + " ist groesser als 2 GB. Bitte teilen Sie sie auf."); return; }
     }
     var text = (feld.value || "").trim();
     if (text.length > MAX_ZEICHEN) { alert("Der Kommentar ist laenger als " + MAX_ZEICHEN + " Zeichen. Bitte kuerzen."); return; }
-    if (text && f.length >= ZUGANG.uploads.length) {
-      alert("Der Kommentar braucht einen eigenen Platz. Bitte eine Datei weniger auswaehlen oder das Kommentarfeld leer lassen.");
-      return;
-    }
+    var noetig = f.length + (text ? 1 : 0);
     knopf.disabled = true; auswahl.disabled = true; l.innerHTML = "";
-    for (var j = 0; j < f.length; j++) zeile(j + 1, f[j].name);
-    for (var k2 = 0; k2 < f.length; k2++) sende(f[k2], ZUGANG.uploads[k2].url, k2 + 1);
-    if (text) {
-      var name = "kommentar_" + zeitstempel() + ".txt";
-      zeile(f.length + 1, name, "Kommentar");
-      sende(kommentarDatei(text, name), ZUGANG.uploads[f.length].url, f.length + 1);
-    }
+    document.getElementById("sum").textContent = "Freie Plaetze werden geprueft …";
+    freiePlaetze(noetig, function (frei) {
+      if (frei.length < noetig) {
+        document.getElementById("sum").className = "sum err";
+        document.getElementById("sum").textContent =
+          "Es sind nur " + frei.length + " freie Plaetze vorhanden, gebraucht werden " + noetig +
+          ". Es wurde nichts gesendet. Bitte antworten Sie auf unsere E-Mail, dann schalten wir weitere Plaetze frei.";
+        knopf.disabled = false; auswahl.disabled = false;
+        return;
+      }
+      document.getElementById("sum").textContent = "";
+      gesamt = noetig; gut = 0; offen = noetig;
+      for (var j = 0; j < f.length; j++) zeile(j + 1, f[j].name);
+      if (text) zeile(f.length + 1, "kommentar_" + zeitstempel() + ".txt", "Kommentar");
+      for (var k2 = 0; k2 < f.length; k2++) sende(f[k2], frei[k2].url, k2 + 1);
+      if (text) {
+        var name = "kommentar_" + zeitstempel() + ".txt";
+        sende(kommentarDatei(text, name), frei[f.length].url, f.length + 1);
+      }
+    });
   };
 })();
 </script></body></html>
