@@ -100,11 +100,37 @@
     for (var i = 0; i < roh.length; i++) a[i] = roh.charCodeAt(i);
     return a;
   }
+  // Zaehlpunkt: meldet NUR, dass der Download-Knopf geklickt wurde. Keine
+  // Angaben zur Person, kein Dateiname, keine Adresse. Laeuft nebenlaeufig;
+  // der Download selbst wartet nie darauf und bricht bei einem Fehler nie ab.
+  function zaehleKlick() {
+    try {
+      var teile = location.pathname.split("/").filter(function (t) { return t; });
+      var kennung = teile.length ? teile[teile.length - 1] : "unbekannt";
+      var satz = JSON.stringify({
+        type: "event",
+        payload: {
+          website: "80459d03-bda7-45fa-a7bc-6472be80e47a",
+          hostname: location.hostname,
+          url: "/support/" + kennung + "/download-klick",
+          name: "download_klick"
+        }
+      });
+      var ziel = "https://fwx-zaehler.fwx-aviation.workers.dev/api/send";
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(ziel, new Blob([satz], { type: "text/plain;charset=UTF-8" }));
+      } else if (window.fetch) {
+        fetch(ziel, { method: "POST", body: satz, keepalive: true }).catch(function () { });
+      }
+    } catch (e) { /* bewusst still: der Download hat Vorrang */ }
+  }
   function fertig(z) {
     ZUGANG = z;
     var mb = (z.download.bytes / 1048576).toFixed(1);
     dl.innerHTML = '<a class="btn" href="' + z.download.datei + '" download>' + z.download.name +
                    ' herunterladen</a> <span class="d">(' + mb + ' MB)</span>';
+    var a = dl.querySelector("a.btn");
+    if (a && a.addEventListener) a.addEventListener("click", function () { zaehleKlick(); }, false);
     knopf.disabled = false;
   }
 
