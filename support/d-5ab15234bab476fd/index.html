@@ -59,7 +59,7 @@
  Mehr ist nicht zu tun.</p>
  <p>
   <label for="c">Ihr Kommentar zu den Dateien (freiwillig)</label>
-  <textarea id="c" maxlength="2000" placeholder="Zum Beispiel: welche Datei welche ist."></textarea>
+  <textarea id="c" maxlength="20000" placeholder="Zum Beispiel: welche Datei welche ist."></textarea>
  </p>
  <p class="d">Bitte keine Passwörter oder persönlichen Daten eintragen.</p>
  <p><input type="file" id="f" multiple> <span class="d">Sie koennen Dateien auch nacheinander hinzufuegen.</span></p>
@@ -80,7 +80,7 @@
 <script>
 (function () {
   var MAX = 2 * 1024 * 1024 * 1024;
-  var MAX_ZEICHEN = 2000;
+  var MAX_ZEICHEN = 20000;
   var dl = document.getElementById("dl"), l = document.getElementById("l");
   var knopf = document.getElementById("b"), auswahl = document.getElementById("f");
   var feld = document.getElementById("c");
