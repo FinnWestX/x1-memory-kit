@@ -6,9 +6,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
 <link rel="apple-touch-icon" href="/fwx-logo-256.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Datenschutz / Privacy Policy - FWX SimAviation</title>
-<style>
-:root {
+    <title>Datenschutzerklärung - FWX SimAviation</title>
+<meta name="description" content="Datenschutzerklärung von FWX SimAviation: welche Daten wir verarbeiten, wozu, wie lange und welche Rechte Sie haben.">
+<style>:root {
   --bg: #05050a;
   --bg-alt: #0a0f1f;
   --card: rgba(255,255,255,0.03);
@@ -33,33 +33,6 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-
-.t-nav {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(5,5,10,0.88);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-  padding: 14px 20px;
-}
-.t-nav-inner {
-  max-width: 1100px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.t-nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #fff; font-size: 15px; }
-.t-nav-logo {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: #05050a;
-  border: 2px solid var(--brand);
-  padding: 4px;
-  box-shadow: 0 0 0 1px rgba(14,165,233,0.5), 0 8px 24px -6px rgba(14,165,233,0.55);
-}
-.t-nav-cta {
-  padding: 10px 18px; border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand-2), var(--brand));
-  color: #fff; font-weight: 700; font-size: 13px;
-  border: 1px solid rgba(255,255,255,0.18);
-  box-shadow: 0 8px 24px -6px rgba(14,165,233,0.5);
-}
 
 main {
   max-width: 720px; margin: 0 auto;
@@ -221,156 +194,116 @@ h1 .accent {
   text-align: center;
 }
 
-.t-footer {
-  padding: 40px 20px 30px;
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-  text-align: center;
-  font-size: 13px; color: var(--text-muted);
-}
-.t-footer a { color: var(--text-dim); margin: 0 10px; }
-
 @media (max-width: 620px) {
   .contact-form .row { grid-template-columns: 1fr; }
   .contact-card { padding: 32px 22px; }
 }
 
-/* ===== FOOTER, einheitlich 01.10.2026. Feste Farben, damit die Fussleiste
-   in beiden Design-Systemen der Seite identisch aussieht. ===== */
-.t-footer {
-  padding: 60px 20px 40px;
-  background: #05050a;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  font-size: 13px; color: #64748b;
-  text-align: left;
+@media (max-width: 620px) {
+  h1 { font-size: 27px; hyphens: manual; overflow-wrap: break-word; }
+  main p, main h2, main a, main code { overflow-wrap: anywhere; }
 }
-.t-footer-grid {
-  max-width: 1080px; margin: 0 auto;
-  display: grid; gap: 40px;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
-.t-footer-col { display: flex; flex-direction: column; gap: 6px; }
-.t-footer-head {
-  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
-  color: #7dd3fc; font-weight: 700;
-  margin-bottom: 10px;
-}
-.t-footer-col a {
-  color: #94a3b8; font-size: 14px;
-  padding: 3px 0; margin: 0;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-.t-footer-col a:hover { color: #fff; }
-.t-footer-bottom {
-  max-width: 1080px; margin: 40px auto 0;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  text-align: center;
-  color: #64748b;
-}
-.t-footer > div[style] a { color: #64748b; }
-
-/* ===== MARKENBLOCK KOPFZEILE, einheitlich 01.10.2026. Werte 1:1 aus der
-   Vorschauseite uebernommen, Farbe fest, damit es in beiden Design-Systemen
-   identisch aussieht. ===== */
-.nav-word { display: flex; flex-direction: column; line-height: 1; }
-.nav-fwx { font-size: 28px; font-weight: 900; letter-spacing: 3px; color: #fff; }
-.nav-sim { font-size: 13px; font-weight: 600; letter-spacing: 4px; color: #0ea5e9; margin-top: 4px; }
-.t-nav-logo, .fwx-brand-logo {
-  width: 60px; height: 60px; padding: 0; border: 0;
-  background: transparent; flex: 0 0 auto;
-  box-shadow: 0 0 18px -2px rgba(14,165,233,0.55);
-}
-.fwx-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-@media (max-width: 600px) {
-  .nav-fwx { font-size: 20px; letter-spacing: 2px; }
-  .nav-sim { font-size: 10px; letter-spacing: 2.4px; margin-top: 3px; }
-  .t-nav-logo, .fwx-brand-logo { width: 42px; height: 42px; }
-}
-/* ===== Sprach-Umschaltung zeichengleich aus datenschutz.html (dort Zeile 17-19).
-   Nur die class="de"-Absaetze wurden uebernommen; html lang ist "de". ===== */
-        .de { display: none; }
-        html[lang="de"] .en { display: none; }
-        html[lang="de"] .de { display: block; }
 </style>
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/de/datenschutz.html">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/datenschutz.html">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/datenschutz.html">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/datenschutz.html">
+<meta property="og:url" content="https://fwx-simaviation.com/de/datenschutz.html">
+<meta property="og:locale" content="de_DE">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer></script>
+<!-- DATEN ENDE -->
 </head>
 <body>
-
-<nav class="t-nav">
-  <div class="t-nav-inner">
-    <a href="./" class="t-nav-brand">
-      <img src="/fwx-logo.svg" alt="FWX SimAviation" class="t-nav-logo">
-      <span class="nav-word"><span class="nav-fwx">FWX</span><span class="nav-sim">SimAviation</span></span>
-    </a>
-    <div style="display:flex;align-items:center;gap:14px;">
-      <a href="/datenschutz.html" style="color:var(--text-dim);font-size:13px;font-weight:600;">EN</a>
-      <a href="./#pricing" class="t-nav-cta">Preise</a>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/de/" aria-label="FWX SimAviation, Startseite"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/de/#uebersicht">Preise</a>
+      <nav class="k-sprachen" aria-label="Sprache"><a href="/datenschutz.html" hreflang="en" aria-label="Englisch">EN</a><a href="/de/datenschutz.html" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a></nav>
     </div>
   </div>
-</nav>
+</header>
+<!-- KOPF ENDE -->
 
-<main>
+<main class="rechtstext">
 
-            <h1 class="de">Datenschutzerkl&auml;rung</h1>
+            <h1>Datenschutz&shy;erkl&auml;rung</h1>
 
             <h2>1. Verantwortlicher</h2>
-            <p class="de">Verantwortlicher im Sinne der DSGVO ist: <strong>Elmar Lahnstein</strong>, Finn West, Hittorfstr. 13, 84489 Burghausen, Deutschland. E-Mail: <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>. Die Bestellung eines Datenschutzbeauftragten ist gem&auml;&szlig; Art. 37 DSGVO nicht erforderlich.</p>
+            <p>Verantwortlicher im Sinne der DSGVO ist: <strong>Elmar Lahnstein</strong>, FWX SimAviation, Hittorfstr. 13, 84489 Burghausen, Deutschland. E-Mail: <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>. Die Bestellung eines Datenschutzbeauftragten ist gem&auml;&szlig; Art. 37 DSGVO nicht erforderlich.</p>
 
             <h2>2. &Uuml;bersicht der Datenverarbeitung</h2>
-            <p class="de">Wir verarbeiten personenbezogene Daten nur, soweit dies f&uuml;r die Bereitstellung unserer Website und die Erf&uuml;llung von Kaufvertr&auml;gen erforderlich ist. Rechtsgrundlage bilden die DSGVO und das Bundesdatenschutzgesetz (BDSG).</p>
+            <p>Wir verarbeiten personenbezogene Daten nur, soweit dies f&uuml;r die Bereitstellung unserer Website und die Erf&uuml;llung von Kaufvertr&auml;gen erforderlich ist. Rechtsgrundlage bilden die DSGVO und das Bundesdatenschutzgesetz (BDSG).</p>
 
             <h2>3. Erhobene Daten</h2>
-            <p class="de">Bei einem Kauf: <strong>Name</strong> (zur Auftragsabwicklung) und <strong>E-Mail-Adresse</strong> (zur Kaufbest&auml;tigung und Download-Verifizierung). Ihre E-Mail und Bestellnummer werden zur Identit&auml;tspr&uuml;fung auf unserer Download-Seite verwendet. Diese Daten werden &uuml;ber Stripe und Cloudflare Workers verarbeitet. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragserf&uuml;llung).</p>
+            <p>Bei einem Kauf verarbeiten wir Ihren <strong>Namen</strong>, Ihre <strong>Rechnungsadresse</strong> und Ihre <strong>E-Mail-Adresse</strong> sowie Produkt, Betrag, Zeitpunkt und Bestellnummer. Wir brauchen diese Angaben, um den Kauf abzuwickeln, Ihnen die Vertragsbest&auml;tigung zu senden und Sie auf der Download-Seite zu erkennen. Wir speichern diese Angaben bei Stripe, bei Cloudflare (siehe Abschnitte 5a und 5b) und in unserer Kundenverwaltung, um den Kauf abzuwickeln und Sie über Aktualisierungen zu informieren (Art. 6 Abs. 1 lit. b und c DSGVO, § 327f BGB). Diese Angaben sind für den Vertragsabschluss erforderlich. Sie sind nicht verpflichtet, sie zu machen; ohne sie können wir den Kauf aber nicht ausführen.</p>
 
             <h2>3a. Protokollierung der Downloads</h2>
-            <p class="de">Wenn Sie eine gekaufte Datei herunterladen, halten wir diesen Abruf in einem Protokoll fest. Gespeichert werden: der Zeitpunkt des Abrufs, Ihre E-Mail-Adresse, die Bestellnummer, der Produktname, die Version, der Dateiname, der genutzte Weg (<code>portal</code> f&uuml;r das Kundenportal oder <code>direct</code> f&uuml;r Ihren pers&ouml;nlichen Abruflink), die Art des Abrufs (<code>full</code> f&uuml;r einen vollst&auml;ndigen Download, <code>head</code> f&uuml;r eine blo&szlig;e Abfrage, <code>range</code> f&uuml;r die Fortsetzung eines abgebrochenen Downloads), eine gek&uuml;rzte IP-Adresse, das L&auml;nderk&uuml;rzel und die &uuml;bertragene Datenmenge.</p>
-            <p class="de">Ihre IP-Adresse speichern wir nur <strong>gek&uuml;rzt</strong>, zum Beispiel als <code>193.32.x.x</code>. Eine Ger&auml;te-Kennung speichern wir <strong>nicht</strong>, Ihre vollst&auml;ndige IP-Adresse ebenfalls <strong>nicht</strong>.</p>
-            <p class="de">Das Protokoll hat zwei Zwecke, und jeder hat seine eigene Rechtsgrundlage. Erstens k&ouml;nnen wir Ihnen damit den gekauften Inhalt zuverl&auml;ssig ausliefern und bei einer R&uuml;ckfrage nachvollziehen, ob und wann eine Datei bei Ihnen angekommen ist &mdash; Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Erf&uuml;llung des Kaufvertrags). Zweitens k&ouml;nnen wir damit erkennen, wenn ein pers&ouml;nlicher Abruflink unerlaubt weitergegeben wird &mdash; Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse daran, dass unsere Produkte nicht &uuml;ber weitergegebene Links unkontrolliert verbreitet werden).</p>
-            <p class="de">Speicherdauer: <strong>90 Tage</strong>. Nach 90 Tagen entfernen wir die E-Mail-Adresse, die Bestellnummer und die gek&uuml;rzte IP-Adresse unwiderruflich aus dem Protokolleintrag. Der Eintrag selbst bleibt bestehen, hat dann aber keinen Bezug mehr zu Ihrer Person: Er enth&auml;lt nur noch Angaben wie Produkt, Version, Datum, L&auml;nderk&uuml;rzel und &uuml;bertragene Datenmenge, und aus diesen Resten k&ouml;nnen wir Sie nicht mehr ermitteln. Wir behalten ihn allein als Statistik dar&uuml;ber, welche Produkte wie oft abgerufen wurden.</p>
+            <p>Wenn Sie eine gekaufte Datei herunterladen, halten wir diesen Abruf in einem Protokoll fest. Gespeichert werden: der Zeitpunkt des Abrufs, Ihre E-Mail-Adresse, die Bestellnummer, der Produktname, die Version, der Dateiname, der genutzte Weg, die Art des Abrufs, eine gek&uuml;rzte IP-Adresse, das L&auml;nderk&uuml;rzel und die &uuml;bertragene Datenmenge.</p>
+            <p>Ihre IP-Adresse speichern wir nur <strong>gek&uuml;rzt</strong>, zum Beispiel als <code>193.32.x.x</code>. Eine Ger&auml;te-Kennung speichern wir <strong>nicht</strong>, Ihre vollst&auml;ndige IP-Adresse ebenfalls <strong>nicht</strong>.</p>
+            <p>Das Protokoll hat zwei Zwecke, und jeder hat seine eigene Rechtsgrundlage. Erstens k&ouml;nnen wir Ihnen damit den gekauften Inhalt zuverl&auml;ssig ausliefern und bei einer R&uuml;ckfrage nachvollziehen, ob und wann eine Datei bei Ihnen angekommen ist; Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Erf&uuml;llung des Kaufvertrags). Zweitens k&ouml;nnen wir damit erkennen, wenn ein pers&ouml;nlicher Abruflink unerlaubt weitergegeben wird; Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse daran, dass unsere Produkte nicht &uuml;ber weitergegebene Links unkontrolliert verbreitet werden).</p>
+            <p><strong>Speicherdauer:</strong> Bei Cloudflare ersetzen wir E-Mail-Adresse, Bestellnummer und gekürzte IP-Adresse im Protokolleintrag nach 90 Tagen. Im Übrigen speichern wir Angaben zu Ihrem Kauf so lange, wie gesetzliche Aufbewahrungspflichten bestehen oder Ansprüche aus dem Kauf möglich sind (§ 147 AO, §§ 195, 199 BGB).</p>
+            <p>Pro Kauf sind 3 Downloads möglich, bei jedem Update wieder 3. Um sie zu zählen, speichern wir bei Cloudflare je Kauf die E-Mail-Adresse, die Bestellnummer, die Zahl der Downloads, Version und Datei sowie den Zeitpunkt. F&uuml;r jeden Download erzeugen wir eine Kennung, die 10 Minuten gilt, und speichern dazu E-Mail-Adresse, Bestellnummer und Produkt. Haben Sie von uns einen pers&ouml;nlichen Abruflink erhalten, speichern wir dazu E-Mail-Adresse, Bestellnummern, Zahl der Abrufe und Fehlversuche. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+            
 
             <h2>3b. Schutz des Kundenportals</h2>
-            <p class="de">Werden im Kundenportal falsche Angaben eingegeben, speichern wir die <strong>vollst&auml;ndige</strong> IP-Adresse dieses Versuchs f&uuml;r bis zu <strong>24 Stunden</strong> und sperren weitere Versuche von dort. So verhindern wir, dass sich jemand durch automatisches Durchprobieren Zugang zu fremden Downloads verschafft. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Sicherheit unseres Download-Bereichs), in Erf&uuml;llung unserer Pflicht aus Art. 32 DSGVO, geeignete Schutzma&szlig;nahmen zu treffen.</p>
+            <p>Werden im Kundenportal falsche Angaben eingegeben oder wird die Seite nach dem Kauf mit einer ung&uuml;ltigen Kaufkennung aufgerufen, speichern wir dazu die IP-Adresse, Zahl und Zeit der Fehlversuche, eine etwaige Sperre und Prüfwerte aus den Eingaben. Ist ein Kauf belegt, speichern wir einen Prüfwert aus E-Mail-Adresse und Anschluss.</p>
+            <p>Ein Pr&uuml;fwert ist eine aus der urspr&uuml;nglichen Angabe berechnete Zeichenfolge, aus der sich diese Angabe nicht direkt ablesen l&auml;sst. Er ist pseudonym, nicht anonym. Alle diese Eintr&auml;ge liegen bei Cloudflare.</p>
+            <p>Mit diesen Eintr&auml;gen begrenzen wir die Zahl der Versuche. So verhindern wir, dass sich jemand durch automatisches Durchprobieren Zugang zu fremden Downloads verschafft. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Sicherheit unseres Download-Bereichs), in Erf&uuml;llung unserer Pflicht aus Art. 32 DSGVO, geeignete Schutzma&szlig;nahmen zu treffen.</p>
+            <p>Speicherdauer: Die Versuche werten wir &uuml;ber 24 Stunden aus. Im Übrigen speichern wir die Einträge so lange, wie Ansprüche möglich sind (§§ 195, 199 BGB).</p>
+            <p>Wird die Seite nach dem Kauf mit einer g&uuml;ltigen Kaufkennung aufgerufen, speichern wir zus&auml;tzlich einen Beleg bei Cloudflare (Cloudflare R2, siehe Abschnitt 5a). Er enth&auml;lt im Klartext, also nicht als Pr&uuml;fwert, die Kaufkennung und die Rechnungsnummer, sobald sie vorliegt, au&szlig;erdem die Uhrzeit und ob Ihr Download dort bereitstand, sonst den Grund. So erkennen wir, wenn der Download nach dem Kauf nicht funktioniert hat, und k&ouml;nnen Ihnen helfen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, St&ouml;rungen beim Download zu erkennen und zu beheben). Für die Speicherdauer gilt dasselbe.</p>
+
+            <h2>3c. Kontakt, Widerrufsformular und E-Mail</h2>
+            <p>Wenn Sie uns schreiben, anrufen oder einen Vertrag widerrufen, verarbeiten wir die von Ihnen angegebenen Daten, um Ihr Anliegen zu bearbeiten. F&uuml;r den Versand und Empfang unserer E-Mails nutzen wir den Dienst Hostinger der HOSTINGER INTERNATIONAL LIMITED, 61 Lordou Vironos str., 6023 Larnaca, Zypern. Das Widerrufsformular wird &uuml;ber Cloudflare &uuml;bertragen und dort gespeichert. Dateien und Kommentare, die Sie uns &uuml;ber eine pers&ouml;nliche Support-Seite senden, werden ebenfalls bei Cloudflare gespeichert (Cloudflare R2, siehe Abschnitte 5a und 5b).</p>
+            <p>Beim Widerrufsformular sind das Ihr Name, Ihre E-Mail-Adresse und Ihre Angabe zum Vertrag (Bestellnummer oder Produkt). Zus&auml;tzlich speichern wir den Zeitpunkt des Eingangs, die Sprache des Formulars, eine gek&uuml;rzte IP-Adresse und das L&auml;nderk&uuml;rzel. An Ihre E-Mail-Adresse senden wir die Eingangsbest&auml;tigung.</p>
+            <p>Damit wir Widerrufe schnell bearbeiten k&ouml;nnen, erhalten wir intern eine E-Mail mit Ihren Angaben. Dazu speichern wir Eingangskennzeichen, Uhrzeit, Versandstand und einen Prüfwert, damit jede Bestätigung nur einmal versendet wird.</p>
+            <p>Zum Schutz des Formulars vor Missbrauch speichern wir au&szlig;erdem einen Pr&uuml;fwert aus Ihrer IP-Adresse (siehe Abschnitt 3b) mit Uhrzeit, z&auml;hlen Widerrufe je gek&uuml;rzter IP-Adresse und vermerken, wenn ein Widerruf nach einer automatischen Eingabe aussieht oder ungew&ouml;hnlich viele von einem Anschluss kommen. Auch vermerkte Widerrufe werden gespeichert. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am Schutz des Formulars vor Missbrauch).</p>
+            <p>Rechtsgrundlage f&uuml;r Anfragen: Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Kauf oder dessen Vorbereitung geht, sonst Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, Ihre Anfrage zu beantworten). Rechtsgrundlage f&uuml;r den Widerruf: Art. 6 Abs. 1 lit. c DSGVO (rechtliche Verpflichtung). Wir m&uuml;ssen den Eingang Ihres Widerrufs best&auml;tigen (&sect; 356a Abs. 4 BGB) und Ihre Zahlung zur&uuml;ckgew&auml;hren (&sect; 355 Abs. 3, &sect; 357 BGB).</p>
+            <p>Speicherdauer: Anfragen, dazu übermittelte Dateien und Widerrufe speichern wir so lange, wie gesetzliche Aufbewahrungspflichten bestehen oder Ansprüche möglich sind (§ 147 AO, §§ 195, 199 BGB). Dasselbe gilt für die Angaben zum Schutz vor Missbrauch.</p>
+
+            <h2>3d. L&auml;nderpr&uuml;fung beim Kauf</h2>
+            <p>Beim Kauf pr&uuml;fen wir das Land Ihrer Rechnungsadresse, weil davon Steuer und Kaufweg abh&auml;ngen. Dazu speichern wir das gew&auml;hlte Land und gegebenenfalls den Bundesstaat oder die Provinz, die Sprache, das aus der IP-Adresse abgeleitete Land samt Region, das Land der Rechnungsadresse und des Zahlungsmittels, Zeitpunkt, Ergebnis und Grund. Bei der Rechnungsadresse pr&uuml;fen wir auch Postleitzahl und Region. Schon beim Öffnen der Bestellübersicht leiten wir aus Ihrer IP-Adresse ein Land ab, um es vorzuschlagen. Die IP-Adresse speichern wir zur L&auml;nderpr&uuml;fung nicht; um massenhafte Anfragen abzuwehren, wertet unser Dienst sie bei Cloudflare f&uuml;r etwa eine Minute aus (Art. 6 Abs. 1 lit. f DSGVO). Die Angaben liegen zusammen mit Ihrer Zahlung bei Stripe und bleiben dort so lange wie die &uuml;brigen Zahlungsdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. c DSGVO (steuerliche Nachweise) und lit. f DSGVO (berechtigtes Interesse, nur in L&auml;nder zu verkaufen, in denen wir die Steuerpflichten erf&uuml;llen k&ouml;nnen). Wird Ihr Kauf automatisch abgelehnt, k&ouml;nnen Sie eine Pr&uuml;fung durch einen Menschen verlangen: support@fwx-simaviation.com.</p>
 
             <h2>4. Hosting - GitHub Pages</h2>
-            <p class="de">Diese Website wird gehostet von <strong>GitHub Inc.</strong> (Microsoft Corporation), San Francisco, USA. Server-Logdaten (IP-Adresse, Zugriffszeit, Browsertyp) werden automatisch erhoben. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Internationale Daten&uuml;bermittlung auf Grundlage des EU-US Data Privacy Framework + Standardvertragsklauseln.</p>
+            <p>Diese Website wird gehostet von <strong>GitHub Inc.</strong> (Microsoft Corporation), San Francisco, USA. Server-Logdaten (IP-Adresse, Zugriffszeit, Browsertyp) werden automatisch erhoben. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Zur &Uuml;bermittlung in die USA siehe Abschnitt 5b.</p>
 
             <h2>5. Zahlungsabwicklung - Stripe</h2>
-            <p class="de">Die Zahlungsabwicklung erfolgt &uuml;ber <strong>Stripe, Inc.</strong>, South San Francisco, USA. Ihre Zahlungsdaten werden direkt von Stripe verarbeitet. Wir haben keinen Zugriff auf vollst&auml;ndige Zahlungsdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener">Stripe Datenschutzerkl&auml;rung</a></p>
+            <p>Die Zahlungsabwicklung erfolgt &uuml;ber <strong>Stripe Payments Europe, Ltd.</strong>, 1 Grand Canal Street Lower, Dublin 2, Irland. Dabei k&ouml;nnen Daten an die Stripe, LLC in den USA &uuml;bermittelt werden (siehe Abschnitt 5b). Ihre Zahlungsdaten werden direkt von Stripe verarbeitet. Wir haben keinen Zugriff auf vollst&auml;ndige Zahlungsdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener">Stripe Datenschutzerkl&auml;rung</a></p>
 
             <h2>5a. Dateiauslieferung - Cloudflare R2</h2>
-            <p class="de">Die Kaufdateien selbst liegen in <strong>Cloudflare R2</strong>, einem Speicherdienst der Cloudflare, Inc., San Francisco, USA. Ein Cloudflare Worker pr&uuml;ft, ob Sie zum Abruf berechtigt sind, und liefert Ihnen die Datei anschlie&szlig;end aus R2 aus. Technisch muss dabei Ihre IP-Adresse an Cloudflare &uuml;bermittelt werden; davon speichern wir selbst nur die gek&uuml;rzte Form, die in Abschnitt 3a beschrieben ist. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Erf&uuml;llung des Kaufvertrags).</p>
+            <p>Die Kaufdateien selbst liegen in <strong>Cloudflare R2</strong>, einem Speicherdienst der Cloudflare, Inc., San Francisco, USA. Ein Cloudflare Worker pr&uuml;ft, ob Sie zum Abruf berechtigt sind, und liefert Ihnen die Datei anschlie&szlig;end aus R2 aus. Technisch muss dabei Ihre IP-Adresse an Cloudflare &uuml;bermittelt werden; im Download-Protokoll speichern wir davon nur die gek&uuml;rzte Form (Abschnitt 3a), zum Schutz vor Missbrauch die Angaben aus Abschnitt 3b. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Erf&uuml;llung des Kaufvertrags).</p>
 
             <h2>5b. Daten&uuml;bermittlung in die USA</h2>
-            <p class="de">Drei der von uns eingesetzten Dienste haben ihren Sitz in den USA. F&uuml;r alle drei gilt ein Angemessenheitsbeschluss der Europ&auml;ischen Kommission: der Beschluss vom 10. Juli 2023 zum EU-US Data Privacy Framework. Er stellt fest, dass dort zertifizierte Unternehmen ein Datenschutzniveau bieten, das dem europ&auml;ischen gleichwertig ist; zus&auml;tzliche Ma&szlig;nahmen sind deshalb nicht erforderlich. Den Beschluss und die Liste der zertifizierten Unternehmen k&ouml;nnen Sie unter <a href="https://www.dataprivacyframework.gov/list" target="_blank" rel="noopener noreferrer">dataprivacyframework.gov/list</a> einsehen.</p>
-            <p class="de"><strong>Stripe</strong> (Zahlungsabwicklung): Das Unternehmen ist unter dem EU-US Data Privacy Framework zertifiziert. Grundlage der &Uuml;bermittlung ist der Angemessenheitsbeschluss der Europ&auml;ischen Kommission vom 10. Juli 2023.</p>
-            <p class="de"><strong>Cloudflare</strong> (Pr&uuml;fung der Berechtigung, Auslieferung der Kaufdateien und Annahme der Z&auml;hlimpulse): Das Unternehmen ist unter dem EU-US Data Privacy Framework zertifiziert. Grundlage der &Uuml;bermittlung ist der Angemessenheitsbeschluss der Europ&auml;ischen Kommission vom 10. Juli 2023.</p>
-            <p class="de"><strong>GitHub</strong> (Hosting dieser Website &uuml;ber GitHub Pages): Das Unternehmen ist unter dem EU-US Data Privacy Framework zertifiziert. Grundlage der &Uuml;bermittlung ist der Angemessenheitsbeschluss der Europ&auml;ischen Kommission vom 10. Juli 2023.</p>
+            <p>Bei diesen Diensten können Daten in die USA &uuml;bermittelt werden. Für sie gilt ein Angemessenheitsbeschluss der Europ&auml;ischen Kommission: der Beschluss vom 10. Juli 2023 zum EU-US Data Privacy Framework. Er stellt fest, dass dort zertifizierte Unternehmen ein Datenschutzniveau bieten, das dem europ&auml;ischen gleichwertig ist; zus&auml;tzliche Ma&szlig;nahmen sind deshalb nicht erforderlich. Den Beschluss und die Liste der zertifizierten Unternehmen k&ouml;nnen Sie unter <a href="https://www.dataprivacyframework.gov/list" target="_blank" rel="noopener noreferrer">dataprivacyframework.gov/list</a> einsehen.</p>
+            <p><strong>Stripe, LLC</strong> (Zahlungsabwicklung): Das Unternehmen ist unter dem EU-US Data Privacy Framework zertifiziert. Grundlage der &Uuml;bermittlung ist der Angemessenheitsbeschluss der Europ&auml;ischen Kommission vom 10. Juli 2023.</p>
+            <p><strong>Cloudflare</strong> (Pr&uuml;fung der Berechtigung, Auslieferung der Kaufdateien, Annahme des Widerrufsformulars, der Support-Dateien und der Z&auml;hlimpulse): Das Unternehmen ist unter dem EU-US Data Privacy Framework zertifiziert. Grundlage der &Uuml;bermittlung ist der Angemessenheitsbeschluss der Europ&auml;ischen Kommission vom 10. Juli 2023.</p>
+            <p><strong>GitHub</strong> (Hosting dieser Website &uuml;ber GitHub Pages): Das Unternehmen ist unter dem EU-US Data Privacy Framework zertifiziert. Grundlage der &Uuml;bermittlung ist der Angemessenheitsbeschluss der Europ&auml;ischen Kommission vom 10. Juli 2023.</p>
 
             <h2>6. Cookies</h2>
-            <p class="de"><strong>Diese Website verwendet keine Tracking-, Analyse- oder Marketing-Cookies.</strong> Beim Zahlungsvorgang &uuml;ber Stripe k&ouml;nnen vom Zahlungsanbieter technisch notwendige Cookies auf der Stripe-Checkout-Seite gesetzt werden. Auf unseren eigenen Seiten werden keine Cookies gesetzt.</p>
-
-            <h2>6a. Local Storage (Einwilligungs-Nachweis im Checkout)</h2>
-            <p class="de">Wenn Sie auf der Checkout-Seite auf &quot;Weiter zu Stripe&quot; klicken, speichern wir im Local Storage Ihres Browsers unter den Schl&uuml;sseln <code>fwx_consent_log</code> und <code>fwx_consent_last</code> einen Nachweis Ihrer Einwilligung zur sofortigen Vertragsausf&uuml;hrung und dem damit verbundenen Verlust des gesetzlichen Widerrufsrechts (&sect; 356 Abs. 5 BGB). Der Eintrag enth&auml;lt: Produktname, Preis, Einwilligungstext, Zeitstempel, Sprache und User-Agent. <strong>Es werden keine Cookies gesetzt, und keine Daten werden an unseren Server &uuml;bermittelt</strong> &mdash; der Eintrag bleibt ausschlie&szlig;lich in Ihrem Browser. Rechtsgrundlage: Art. 6 Abs. 1 lit. c DSGVO (rechtliche Verpflichtung zur Dokumentation der Widerrufsbelehrung) i. V. m. &sect; 25 Abs. 2 Nr. 2 TTDSG (unbedingt erforderlich). Sie k&ouml;nnen diesen Eintrag jederzeit &uuml;ber Ihre Browser-Einstellungen l&ouml;schen.</p>
+            <p><strong>Diese Website verwendet keine Tracking-, Analyse- oder Marketing-Cookies.</strong> Beim Zahlungsvorgang &uuml;ber Stripe k&ouml;nnen vom Zahlungsanbieter technisch notwendige Cookies auf der Stripe-Checkout-Seite gesetzt werden. Auf unseren eigenen Seiten werden keine Cookies gesetzt. Ausnahme: Wenn Sie ein YouTube-Video durch Klick laden, werden Cookies gesetzt (Abschnitt 7a).</p>
 
             <h2>7. Website-Analyse</h2>
-            <p class="de">Wir verwenden <strong>Umami</strong>, ein cookieloses Analyse-Tool. Es werden keine Cookies gesetzt. Erfasst werden: besuchte Seiten, Herkunftsseite (Referrer), Land, Spracheinstellung, Browserkennung, Bildschirmaufl&ouml;sung und Verweildauer, dazu Ihre IP-Adresse in gek&uuml;rzter Form. Gek&uuml;rzt bedeutet: Bei einer IPv4-Adresse wird die letzte Zahlengruppe durch Null ersetzt, bei einer IPv6-Adresse bleiben nur die ersten drei Gruppen stehen. Die vollst&auml;ndige IP-Adresse speichern wir nicht. Die Z&auml;hlimpulse Ihres Browsers nimmt <strong>Cloudflare, Inc.</strong>, San Francisco, USA f&uuml;r uns an und h&auml;lt sie kurz vor, bis unser Server sie abholt. Dort werden sie gel&ouml;scht, sobald die Abholung gegl&uuml;ckt ist, sp&auml;testens nach sieben Tagen. Die Auswertung selbst l&auml;uft auf unserem eigenen Server in Deutschland. Cloudflare ist dabei unser Auftragsverarbeiter und darf die Daten zu keinem eigenen Zweck nutzen. Weitere Empf&auml;nger gibt es nicht. Zur &Uuml;bermittlung in die USA siehe Abschnitt 5b. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Analyse der Websitenutzung zur Verbesserung unseres Angebots).</p>
+            <p>Wir verwenden <strong>Umami</strong>, ein cookieloses Analyse-Tool. Es werden keine Cookies gesetzt. Erfasst werden: besuchte Seiten mit Seitentitel und Uhrzeit, Herkunftsseite (Referrer), Land und Verweildauer, dazu Browserkennung und Spracheinstellung, die Ihr Browser bei jedem Abruf von selbst mitsendet, und Ihre IP-Adresse in gekürzter Form. Gek&uuml;rzt bedeutet: Bei einer IPv4-Adresse wird die letzte Zahlengruppe durch Null ersetzt, bei einer IPv6-Adresse bleiben nur die ersten drei Gruppen stehen. Die vollst&auml;ndige IP-Adresse speichern wir nicht. Die Z&auml;hlimpulse Ihres Browsers nimmt <strong>Cloudflare, Inc.</strong>, San Francisco, USA f&uuml;r uns an und h&auml;lt sie kurz vor, bis unser Server sie abholt. Dort werden sie gel&ouml;scht, sobald die Abholung gegl&uuml;ckt ist, sp&auml;testens nach sieben Tagen. Die Auswertung selbst l&auml;uft auf unserem eigenen Server in Deutschland. Cloudflare ist dabei unser Auftragsverarbeiter und darf die Daten zu keinem eigenen Zweck nutzen. Weitere Empf&auml;nger gibt es nicht. Zur &Uuml;bermittlung in die USA siehe Abschnitt 5b. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Analyse der Websitenutzung zur Verbesserung unseres Angebots).</p>
 
-            <p class="de"><strong>Lese-Zugriff f&uuml;r den Opt-Out:</strong> Vor dem Laden des Analyse-Trackers liest unsere Seite einen einzelnen Schl&uuml;ssel aus dem Local Storage Ihres Browsers (Schl&uuml;ssel: <code>fwx-notrack</code>), um zu pr&uuml;fen, ob Sie zuvor dem Tracking widersprochen haben. Dieser eine Lesevorgang stellt technisch einen Zugriff auf Ihr Endger&auml;t im Sinne des &sect; 25 Abs. 1 TDDDG dar, ist jedoch von der Ausnahmeregelung des &sect; 25 Abs. 2 Nr. 2 TDDDG gedeckt (unbedingt erforderlich, um Ihre ausdr&uuml;cklich gew&auml;hlte Opt-Out-Einstellung zu respektieren). Ist der Schl&uuml;ssel gesetzt, wird kein Analyse-Code geladen und kein Seitenaufruf &uuml;bertragen.</p>
-            <p class="de"><strong>Do Not Track (DNT):</strong> Sendet Ihr Browser ein &bdquo;Do Not Track&ldquo;-Signal, respektieren wir dieses vollst&auml;ndig und zeichnen keinen Seitenaufruf auf. Sie k&ouml;nnen DNT in Ihren Browser-Einstellungen aktivieren. Zus&auml;tzlich k&ouml;nnen Sie die Analyse auf dieser Seite &uuml;ber <a href="/notrack.html">Analyse-Opt-Out</a> deaktivieren. Dort wird eine lokale Einstellung in Ihrem Browser gesetzt, die unser Tracker respektiert. Widersprechen Sie, wird nichts &uuml;bertragen und damit auch nichts an Cloudflare gesendet.</p>
-            <p class="de"><strong>Keine Interaktions-Events:</strong> Wir zeichnen keine Scroll-Events, Klick-Events oder sonstige Interaktions-Ereignisse auf. Erhoben werden ausschlie&szlig;lich die oben genannten aggregierten Seitenaufruf-Metriken. Der Tracker arbeitet zustandslos und schreibt nach dem Laden weder Daten auf Ihr Endger&auml;t noch liest er von dort &mdash; der einzige Endger&auml;te-Zugriff ist das oben beschriebene Opt-Out-Lesen, gedeckt durch &sect; 25 Abs. 2 Nr. 2 TDDDG. Rechtsgrundlage f&uuml;r den Seitenaufruf: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der aggregierten Reichweitenmessung).</p>
+            <p><strong>Lese-Zugriff f&uuml;r den Opt-Out:</strong> Vor dem Laden des Analyse-Trackers liest unsere Seite den Schl&uuml;ssel <code>fwx-notrack</code> aus dem Local Storage Ihres Browsers, um zu pr&uuml;fen, ob Sie zuvor dem Tracking widersprochen haben. Der Tracker selbst liest dort zus&auml;tzlich den Schl&uuml;ssel <code>umami.disabled</code>, mit dem er sich ebenfalls abschalten l&auml;sst. Diese Lesevorg&auml;nge stellen technisch einen Zugriff auf Ihr Endger&auml;t im Sinne des &sect; 25 Abs. 1 TDDDG dar, sind jedoch von der Ausnahmeregelung des &sect; 25 Abs. 2 Nr. 2 TDDDG gedeckt (unbedingt erforderlich, um Ihre ausdr&uuml;cklich gew&auml;hlte Opt-Out-Einstellung zu respektieren). Ist <code>fwx-notrack</code> gesetzt, wird kein Analyse-Code geladen und kein Seitenaufruf &uuml;bertragen.</p>
+            <p><strong>Do Not Track (DNT):</strong> Sendet Ihr Browser ein &bdquo;Do Not Track&ldquo;-Signal, respektieren wir dieses vollst&auml;ndig und zeichnen keinen Seitenaufruf auf. Sie k&ouml;nnen DNT in Ihren Browser-Einstellungen aktivieren. Zus&auml;tzlich k&ouml;nnen Sie die Analyse auf dieser Seite &uuml;ber <a href="/de/notrack.html">Analyse-Opt-Out</a> deaktivieren. Dort wird eine lokale Einstellung in Ihrem Browser gesetzt, die unser Tracker respektiert. Widersprechen Sie, wird nichts &uuml;bertragen und damit auch nichts an Cloudflare gesendet.</p>
+            <p><strong>Keine Interaktions-Events:</strong> Wir zeichnen keine Scroll-Events, Klick-Events oder sonstige Interaktions-Ereignisse auf. Kaufkennungen gelangen nicht in die Statistik. Erhoben werden ausschlie&szlig;lich die oben genannten aggregierten Seitenaufruf-Metriken. Rechtsgrundlage f&uuml;r den Seitenaufruf: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der aggregierten Reichweitenmessung).</p>
 
 <h2>7a. Eingebettete Videos - YouTube</h2>
-            <p class="de">Auf unserer Startseite und unserer Presseseite ist ein Demo-Video von YouTube eingebettet, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Wir nutzen den erweiterten Datenschutzmodus (<code>youtube-nocookie.com</code>): Es werden keine Cookies gesetzt und es werden keine Daten an YouTube &uuml;bertragen, solange Sie das Video nicht durch Klick auf Wiedergabe starten. Sobald Sie die Wiedergabe starten, werden Ihre IP-Adresse, Browser-Informationen und die Adresse der aufgerufenen Seite an Google &uuml;bermittelt und k&ouml;nnen auf Server in den USA &uuml;bertragen werden. Sind Sie in einem Google-Konto angemeldet, kann die Wiedergabe diesem Konto zugeordnet werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Darstellung unseres Produkts); die &Uuml;bermittlung beim Abspielen beruht auf Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung, erteilt durch das Starten des Videos). Die internationale &Uuml;bermittlung st&uuml;tzt sich auf das EU-US Data Privacy Framework und Standardvertragsklauseln. Datenschutzerkl&auml;rung von Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+            <p>Auf unseren Startseiten und unseren Promo-Seiten zeigen wir Videos von YouTube, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Zun&auml;chst sehen Sie nur ein Vorschaubild. Erst wenn Sie das Video durch Klick laden, wird eine Verbindung zu YouTube (<code>youtube-nocookie.com</code>) aufgebaut. Vor diesem Klick werden keine Daten an YouTube &uuml;bertragen und keine Cookies von YouTube gesetzt. Mit dem Klick werden Ihre IP-Adresse, Browser-Informationen und die Adresse der aufgerufenen Seite an Google &uuml;bermittelt und k&ouml;nnen auf Server in den USA &uuml;bertragen werden; au&szlig;erdem werden Cookies gesetzt. Sind Sie in einem Google-Konto angemeldet, kann die Wiedergabe diesem Konto zugeordnet werden. Rechtsgrundlage ist Ihre Einwilligung, die Sie mit dem Klick erteilen (Art. 6 Abs. 1 lit. a DSGVO, &sect; 25 Abs. 1 TDDDG). Sie k&ouml;nnen sie jederzeit mit Wirkung f&uuml;r die Zukunft widerrufen; bereits gesetzte Cookies k&ouml;nnen Sie in Ihrem Browser l&ouml;schen. Die internationale &Uuml;bermittlung st&uuml;tzt sich auf das EU-US Data Privacy Framework und Standardvertragsklauseln. Datenschutzerkl&auml;rung von Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
             <h2>8. Speicherdauer</h2>
-            <p class="de">Vertragsdaten (Name, E-Mail, Kauf): <strong>8 Jahre</strong> (steuerrechtliche Aufbewahrungspflichten). Server-Logfiles: <strong>7 Tage</strong> (GitHub-Standard).</p>
-            <p class="de">Download-Protokoll: <strong>90 Tage</strong>, danach werden E-Mail-Adresse, Bestellnummer und gek&uuml;rzte IP-Adresse unwiderruflich entfernt (Einzelheiten in Abschnitt 3a). Vollst&auml;ndige IP-Adresse nach einer Falscheingabe im Kundenportal: bis zu <strong>24 Stunden</strong> (Abschnitt 3b).</p>
+            <p>Buchungsbelege 8 Jahre, Aufzeichnungen 10 Jahre, Geschäftsbriefe 6 Jahre, jeweils ab Ende des Kalenderjahres (§ 147 AO). Server-Logdaten speichert GitHub aus Sicherheitsgründen; die Dauer legt GitHub fest.</p>
+            <p>Download-Protokoll: siehe Abschnitt 3a. Schutz des Kundenportals: siehe Abschnitt 3b. Anfragen und Widerrufe: siehe Abschnitt 3c.</p>
 
             <h2>9. Ihre Rechte</h2>
-            <p class="de">Nach der DSGVO haben Sie Recht auf: Auskunft (Art. 15), Berichtigung (Art. 16), L&ouml;schung (Art. 17), Einschr&auml;nkung (Art. 18), Daten&uuml;bertragbarkeit (Art. 20) und Widerspruch (Art. 21). Kontakt: <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a></p>
-            <p class="de"><strong>Widerspruchsrecht:</strong> Soweit wir Daten auf der Grundlage eines berechtigten Interesses verarbeiten (Art. 6 Abs. 1 lit. f DSGVO) &mdash; das betrifft die Protokollierung der Downloads, soweit es um die Erkennung unerlaubter Weitergabe geht, den Schutz des Kundenportals sowie die aggregierte Reichweitenmessung &mdash; k&ouml;nnen Sie dieser Verarbeitung nach Art. 21 DSGVO jederzeit widersprechen. Eine kurze Nachricht an <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a> gen&uuml;gt. Wir pr&uuml;fen dann, ob unsere Gr&uuml;nde f&uuml;r die Verarbeitung Ihre Interessen im Einzelfall &uuml;berwiegen.</p>
+            <p>Nach der DSGVO haben Sie Recht auf: Auskunft (Art. 15), Berichtigung (Art. 16), L&ouml;schung (Art. 17), Einschr&auml;nkung (Art. 18), Daten&uuml;bertragbarkeit (Art. 20) und Widerspruch (Art. 21). Kontakt: <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a></p>
+            <p><strong>Widerspruchsrecht:</strong> Soweit wir Daten auf der Grundlage eines berechtigten Interesses verarbeiten (Art. 6 Abs. 1 lit. f DSGVO; das betrifft die Protokollierung der Downloads, soweit es um die Erkennung unerlaubter Weitergabe geht, den Schutz des Kundenportals und des Widerrufsformulars, das Erkennen und Beheben von St&ouml;rungen beim Download, die Beantwortung allgemeiner Anfragen, die L&auml;nderpr&uuml;fung beim Kauf, soweit sie nicht gesetzlich vorgeschrieben ist, das Hosting dieser Website sowie die aggregierte Reichweitenmessung), k&ouml;nnen Sie dieser Verarbeitung nach Art. 21 DSGVO jederzeit widersprechen. Eine kurze Nachricht an <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a> gen&uuml;gt. Wir pr&uuml;fen dann, ob unsere Gr&uuml;nde f&uuml;r die Verarbeitung Ihre Interessen im Einzelfall &uuml;berwiegen.</p>
 
             <h2>10. Aufsichtsbeh&ouml;rde</h2>
+            <p>Sie haben das Recht, sich bei einer Datenschutzaufsichtsbeh&ouml;rde zu beschweren, zum Beispiel beim Bayerischen Landesamt f&uuml;r Datenschutzaufsicht.</p>
             <p>
                 <strong>Bayerisches Landesamt f&uuml;r Datenschutzaufsicht (BayLDA)</strong><br>
                 Promenade 18, 91522 Ansbach<br>
@@ -378,57 +311,64 @@ h1 .accent {
             </p>
 
             <h2 id="tip">11. Unterst&uuml;tzungs-Button (externe Weiterleitung)</h2>
-            <p class="de">Die Schaltfl&auml;che &bdquo;Support us&ldquo; / &bdquo;Unterst&uuml;tze uns&ldquo; auf <a href="/support.html">support.html</a> ist ein rein statischer Link. Auf unserer Seite werden weder Drittanbieter-Widgets noch Iframes oder Drittanbieter-Skripte geladen. Vor dem Klick werden keine Daten an den Zahlungsdienstleister &uuml;bermittelt, keine Cookies gesetzt und kein Browser-Speicher beschrieben.</p>
-            <p class="de">Nach dem Klick auf den Button auf support.html gelangen Sie zun&auml;chst auf eine Zwischenseite (<a href="/tip-redirect.html">tip-redirect.html</a>), die die Weiterleitung, die &uuml;bertragenen Daten und die Rolle von Stripe als eigenst&auml;ndiger Verantwortlicher erl&auml;utert. Erst nach Best&auml;tigung auf der Zwischenseite werden Sie zu Stripe (Stripe Payments Europe Ltd., 1 Grand Canal Street Lower, Dublin 2, Irland) weitergeleitet. Ab diesem Zeitpunkt gilt die Datenschutzerkl&auml;rung von Stripe: <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener">stripe.com/de/privacy</a>. Rechtsgrundlage f&uuml;r die Weiterleitung und etwaige im Zahlungsprozess &uuml;bermittelte Daten: Art. 6 Abs. 1 lit. b DSGVO (Durchf&uuml;hrung vorvertraglicher Ma&szlig;nahmen und der freiwilligen Zuwendung gem&auml;&szlig; &sect;&nbsp;516 BGB). Eine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO ist nicht erforderlich.</p>
-            <p class="de">Durch Stripe bei einer freiwilligen Zahlung verarbeitete Daten k&ouml;nnen umfassen: Name, E-Mail, Rechnungsland, Zahlungsmittel-Details (Karten- oder Konto-Referenz), IP-Adresse, Ger&auml;te-/Browser-Metadaten. Diese Verarbeitung erfolgt durch Stripe als eigenst&auml;ndiger Verantwortlicher. An uns &uuml;bermittelt werden lediglich die Zahlungsbest&auml;tigung, der gew&auml;hlte Betrag, die E-Mail-Adresse und eine Stripe-Transaktions-ID &mdash; diese ben&ouml;tigen wir zur Erf&uuml;llung unserer Buchf&uuml;hrungspflichten gem&auml;&szlig; &sect;&nbsp;147 AO (8&nbsp;Jahre Aufbewahrung; verk&uuml;rzt von 10&nbsp;auf&nbsp;8&nbsp;Jahre zum 01.01.2025 durch Wachstumschancengesetz).</p>
+            <p>Die Schaltfl&auml;che „Unterstütze uns“ auf der <a href="/de/support.html">Unterst&uuml;tzungsseite</a> ist ein rein statischer Link. Auf unserer Seite werden weder Drittanbieter-Widgets noch Iframes oder Drittanbieter-Skripte geladen. Vor dem Klick werden keine Daten an den Zahlungsdienstleister &uuml;bermittelt, keine Cookies gesetzt und kein Browser-Speicher beschrieben.</p>
+            <p>Nach dem Klick auf den Button gelangen Sie zun&auml;chst auf eine <a href="/de/tip-redirect.html">Zwischenseite</a>, die die Weiterleitung, die &uuml;bertragenen Daten und die Rolle von Stripe als eigenst&auml;ndiger Verantwortlicher erl&auml;utert. Erst nach Best&auml;tigung auf der Zwischenseite werden Sie zu Stripe (Stripe Payments Europe Ltd., 1 Grand Canal Street Lower, Dublin 2, Irland) weitergeleitet. Ab diesem Zeitpunkt gilt die Datenschutzerkl&auml;rung von Stripe: <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener">stripe.com/de/privacy</a>. Rechtsgrundlage f&uuml;r die Weiterleitung und etwaige im Zahlungsprozess &uuml;bermittelte Daten: Art. 6 Abs. 1 lit. b DSGVO (Durchf&uuml;hrung vorvertraglicher Ma&szlig;nahmen und der freiwilligen Zuwendung gem&auml;&szlig; &sect;&nbsp;516 BGB). Eine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO ist nicht erforderlich.</p>
+            <p>Durch Stripe bei einer freiwilligen Zahlung verarbeitete Daten k&ouml;nnen umfassen: Name, E-Mail, Rechnungsland, Zahlungsmittel-Details (Karten- oder Konto-Referenz), IP-Adresse, Ger&auml;te-/Browser-Metadaten. Diese Verarbeitung erfolgt durch Stripe als eigenst&auml;ndiger Verantwortlicher. Wir erhalten von Stripe die Zahlungsbest&auml;tigung, den Betrag, den Zeitpunkt, Ihre E-Mail-Adresse, das Land Ihrer Rechnungsadresse, soweit angegeben, und eine Stripe-Transaktions-ID und speichern sie. Wir ben&ouml;tigen sie f&uuml;r unsere Buchf&uuml;hrungspflichten gem&auml;&szlig; &sect; 147 AO (8 Jahre Aufbewahrung).</p>
 
-            <p style="margin-top: 48px; color: var(--text-muted); font-size: 0.8rem;">Stand: Oktober 2026</p>
+            <p style="margin-top: 48px; color: var(--text-muted); font-size: 0.8rem;">Stand: Januar 2027</p>
 
 </main>
 
-<footer class="t-footer">
-  <div class="t-footer-grid">
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Produktinfo</div>
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Produktinfo</div>
       <a href="/de/faq.html">FAQ</a>
       <a href="/de/install.html">Installationsanleitung</a>
+      <a href="/de/guide.html">Anleitung</a>
+      <a href="/de/flight-dynamics-explained.html">Flight Dynamics erklärt</a>
+      <a href="/de/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/de/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/de/mod-turbine-sound.html">EC135 Turbine Sound</a>
       <a href="/de/changelog.html">Changelog</a>
-      <a href="/download.html">Download und erneuter Download</a>
+      <a href="/de/download.html">Download und erneuter Download</a>
       <a href="/de/contact.html">Kontakt und Support</a>
-      <a href="/promo/de/">Promo</a>
+      <a href="/de/promo/">Promo</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Community</div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
       <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket Shop</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Presse</div>
+    <div class="k-spalte">
+      <div class="k-titel">Presse und Videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: Video über unsere Mods</a>
       <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: die drei neuen Mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: drei Hubschrauber-Mods</a>
       <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: die drei neuen Mods</a>
-      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135 Klang</a>
-      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135 Klang</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang, Update 1.49</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135-Klang</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135-Klang</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Rechtliches</div>
-      <a href="/">Startseite</a>
-      <a href="/impressum.html">Impressum</a>
-      <a href="/datenschutz.html">Datenschutz</a>
-      <a href="/agb.html">AGB</a>
-      <a href="/widerruf.html">Widerruf</a>
-      <a href="/support.html" style="color:#cbd5e1;">Unterst&uuml;tze uns &#9749;</a>
+    <div class="k-spalte">
+      <div class="k-titel">Rechtliches</div>
+      <a href="/de/">Startseite</a>
+      <a href="/de/impressum.html">Impressum</a>
+      <a href="/de/datenschutz.html">Datenschutz</a>
+      <a href="/de/agb.html">AGB</a>
+      <a href="/de/widerruf.html">Widerruf</a>
+      <a href="/de/widerruf-formular.html" class="k-widerruf">Vertrag widerrufen</a>
+      <a href="/de/support.html">Unterstütze uns &#9749;</a>
     </div>
-
   </div>
-  <div style="text-align:center;color:#64748b;font-size:12px;margin:20px 0 10px;">EU-Streitbeilegung: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" style="color:#64748b;">ec.europa.eu/consumers/odr</a>. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</div>
-  <div style="text-align:center;color:#64748b;font-size:11px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto;">EC135 ist eine Marke von Airbus Helicopters. Microsoft Flight Simulator 2024 ist eine Marke der Microsoft Corporation. Asobo Studio ist eine Marke des jeweiligen Inhabers. Alle weiteren Produkt- und Firmennamen sind Marken ihrer jeweiligen Inhaber. FWX SimAviation ist ein unabh&auml;ngiger Drittanbieter und steht in keiner Verbindung zu diesen Unternehmen.</div>
-  <div class="t-footer-bottom">&copy; 2026 FWX SimAviation</div>
+  <p class="k-klein">Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows und Xbox sowie alle auf dieser Webseite genannten Namen von Hubschraubern, Herstellern, Entwicklern, Shops und Diensten sind Marken oder Namen ihrer jeweiligen Inhaber. Wir nennen sie nur, um zu beschreiben, womit unsere Produkte funktionieren und welche Dienste wir nutzen. FWX SimAviation ist ein unabhängiger Drittanbieter und ist mit Microsoft, Asobo Studio, Airbus Helicopters und den anderen genannten Hubschrauberherstellern nicht verbunden und wird von ihnen weder unterstützt noch empfohlen noch gesponsert.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
 </footer>
+<!-- FUSS ENDE -->
 
-<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");document.head.appendChild(s);}</script>
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");s.setAttribute("data-exclude-search","true");s.setAttribute("data-exclude-hash","true");document.head.appendChild(s);}</script>
 </body>
 </html>

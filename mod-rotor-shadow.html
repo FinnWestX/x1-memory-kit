@@ -1,45 +1,454 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="300">
-<title>FWX SimAviation: We will be right back</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:flex;flex-direction:column;background:#0F172A;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.6}
-a{color:#fff;text-underline-offset:3px}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:4px solid #075985}
-.marke{font-weight:700;font-size:20px;white-space:nowrap}
-nav{white-space:nowrap}
-nav a{display:inline-block;padding:8px 6px}
-nav a[aria-current]{font-weight:700;text-decoration:none}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px}
-.inhalt{width:100%;max-width:720px;text-align:center}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.2;margin-bottom:20px;text-wrap:balance}
-p{margin-bottom:24px}
-.knopf{display:inline-block;background:#075985;padding:14px 24px;border-radius:8px;font-weight:600}
-footer{display:flex;justify-content:center;gap:24px;padding:20px 24px;font-size:16px}
-footer a{padding:8px 0}
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+<link rel="apple-touch-icon" href="/fwx-logo-256.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FWX Helicopter Rotor Shadow for Microsoft Flight Simulator 2024</title>
+<meta name="description" content="The rotor shadow at full rotor speed: a turning disc on the ground, on the fuselage and on everything below you.">
+<meta name="robots" content="noindex,nofollow">
+
+<style>:root {
+  --bg: #05050a;
+  --bg-alt: #0a0f1f;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.1);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #0ea5e9;
+  --brand-2: #0284c7;
+  --accent: #7dd3fc;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, svg { max-width: 100%; display: block; }
+
+main {
+  max-width: 820px; margin: 0 auto;
+  padding: 60px 20px 80px;
+}
+.eyebrow {
+  display: inline-block;
+  padding: 7px 16px; margin-bottom: 20px;
+  border-radius: 999px;
+  background: rgba(14,165,233,0.1);
+  border: 1px solid rgba(14,165,233,0.35);
+  color: var(--accent);
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 900; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.1;
+  margin-bottom: 14px;
+}
+h1 .accent {
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.subtitle {
+  font-size: 15px; color: var(--accent);
+  font-weight: 600; letter-spacing: 0.2px;
+  margin-bottom: 16px;
+}
+.lede {
+  font-size: 17px; color: var(--text-dim);
+  margin-bottom: 30px; max-width: 640px;
+}
+
+.nav-pills {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 48px; padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.nav-pills a {
+  padding: 8px 14px; border-radius: 999px;
+  background: rgba(14,165,233,0.08);
+  border: 1px solid rgba(14,165,233,0.3);
+  color: var(--accent);
+  font-size: 13px; font-weight: 600;
+  text-decoration: none;
+}
+.nav-pills a:hover { background: rgba(14,165,233,0.18); text-decoration: none; }
+
+h2 {
+  color: #fff; font-size: 28px; font-weight: 800;
+  margin: 48px 0 20px;
+  letter-spacing: -0.01em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+h3 {
+  color: #fff; font-size: 19px; font-weight: 700;
+  margin: 30px 0 12px;
+}
+p { color: var(--text-dim); margin-bottom: 14px; font-size: 15px; }
+p strong { color: #fff; }
+
+ul.checks {
+  list-style: none; margin: 20px 0 30px; padding: 0;
+  font-size: 15px; color: var(--text-dim);
+}
+ul.checks li {
+  padding: 9px 0 9px 26px;
+  position: relative;
+}
+ul.checks li::before {
+  content: "\2713"; color: var(--ok);
+  position: absolute; left: 0; top: 9px; font-weight: 800;
+}
+ul.checks li strong { color: #fff; }
+
+ol.steps {
+  counter-reset: step;
+  list-style: none; padding: 0; margin: 20px 0 30px;
+}
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding: 18px 22px 18px 60px;
+  margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-dim);
+  font-size: 15px;
+}
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 16px; left: 16px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-2), var(--brand));
+  color: #fff; font-weight: 800; font-size: 14px;
+  display: grid; place-items: center;
+  box-shadow: 0 4px 12px -3px rgba(14,165,233,0.5);
+}
+ol.steps > li strong { color: #fff; }
+
+.callout {
+  border-radius: 12px; padding: 18px 22px;
+  margin: 22px 0;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 14px; color: var(--text-dim);
+}
+.callout .head {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; color: #fff; margin-bottom: 8px;
+  font-size: 14px;
+}
+.callout.ok { background: rgba(34,197,94,0.06); border-color: rgba(34,197,94,0.35); }
+.callout.ok .head { color: var(--ok); }
+
+.shot { margin: 26px 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { padding: 12px 16px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+.buy-row {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  margin: 24px 0 12px;
+}
+.buy-btn {
+  display: inline-block; padding: 15px 26px; border-radius: 12px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  color: #fff; font-weight: 800; font-size: 15px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 15px 45px -12px rgba(14,165,233,0.55);
+}
+.buy-btn:hover { text-decoration: none; filter: brightness(1.1); }
+.buy-btn.secondary {
+  background: transparent;
+  border: 1px solid rgba(14,165,233,0.45);
+  color: var(--accent);
+  box-shadow: none;
+}
+.refund-note {
+  font-size: 13px; color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.share {
+  margin: 40px 0 0;
+  padding: 20px 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.share .head {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 700; margin-bottom: 12px;
+}
+.share-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-row a, .share-row button {
+  padding: 9px 16px; border-radius: 999px;
+  background: rgba(14,165,233,0.08);
+  border: 1px solid rgba(14,165,233,0.3);
+  color: var(--accent);
+  font-size: 13px; font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.share-row a:hover, .share-row button:hover { background: rgba(14,165,233,0.18); text-decoration: none; }
+.share .hint { font-size: 12px; color: var(--text-muted); margin-top: 12px; margin-bottom: 0; }
+
+.back-cta {
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.back-cta h3 { color: #fff; font-size: 22px; margin-bottom: 10px; margin-top: 0; }
+.back-cta p { color: var(--text-dim); margin-bottom: 20px; }
+.back-cta .btn {
+  display: inline-block; padding: 14px 28px; border-radius: 12px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  color: #fff; font-weight: 800; font-size: 15px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.back-cta .btn:hover { text-decoration: none; filter: brightness(1.1); }
 </style>
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/mod-rotor-shadow.html">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/mod-rotor-shadow.html">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/mod-rotor-shadow.html">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/mod-rotor-shadow.html">
+<meta property="og:url" content="https://fwx-simaviation.com/mod-rotor-shadow.html">
+<meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer></script>
+<!-- DATEN ENDE -->
 </head>
 <body>
-<header>
-<span class="marke">FWX SimAviation</span>
-<nav aria-label="Language"><a href="/mod-rotor-shadow.html" aria-current="true">EN</a> | <a href="/de/" lang="de">DE</a></nav>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/" aria-label="FWX SimAviation, home page"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/#overview">Prices</a>
+      <nav class="k-sprachen" aria-label="Language"><a href="/mod-rotor-shadow.html" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="/de/mod-rotor-shadow.html" hreflang="de" aria-label="German">DE</a></nav>
+    </div>
+  </div>
 </header>
+<!-- KOPF ENDE -->
+
 <main>
-<div class="inhalt">
-<h1>We will be right back</h1>
-<p>We are updating our website. We will be back in about an hour, expected from 9:05 PM CET.</p>
-<p><a class="knopf" href="/download.html">Already bought? Get your download here</a></p>
-<p>Questions? <a style="white-space:nowrap" href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a></p>
-</div>
+
+  <div class="eyebrow">MSFS 2024 &middot; ADD-ON &middot; SEVEN HELICOPTERS</div>
+
+  <h1>FWX Helicopter <span class="accent">Rotor Shadow.</span></h1>
+  <p class="subtitle">for Microsoft Flight Simulator 2024</p>
+  <p class="lede">
+    <strong>The shadow that disappears exactly when you need it.</strong> On these helicopters the simulator only shows the rotor shadow while the rotor is still turning slowly - <strong>from medium rpm upwards it is gone completely</strong>, which is the whole of your flight. This add-on gives your machine its turning shadow back, at full rotor speed as well.
+  </p>
+  <p style="font-size:13px;color:var(--text-muted);margin-bottom:30px;"> From the makers of the FWX EC135 Sound Mod, covered by <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de</a>, Threshold and MSFS Addons.
+  </p>
+
+  <div class="nav-pills">
+    <a href="#what">What it does</a>
+    <a href="#notice">What you notice</a>
+    <a href="#helis">Which helicopters</a>
+    <a href="#panel">Using the panel</a>
+    <a href="#not">What it does not do</a>
+    <a href="#compat">Compatibility</a>
+    <a href="#get">Where to get it</a>
+  </div>
+
+  <h2 id="what">What it does</h2>
+  <p>On seven helicopters in the simulator the rotor shadow is only there at rest and while the rotor spools up. As the rpm rises it vanishes completely - for exactly the time you spend flying. This add-on closes that gap: <strong>a turning rotor disc on the ground, on the fuselage and on everything you fly over, at full rotor speed too.</strong>
+  </p>
+  <p>It stays with you - on every low pass, every approach and every landing. Main rotor and tail rotor each cast their own, clearly separate shadow instead of both ending up as one dark blob.
+  </p>
+  <p>Every supported type was tuned individually, so the shadow belongs to the machine it falls from.
+  </p>
+
+  <h2 id="notice">What you notice in the cockpit</h2>
+  <ul class="checks">
+    <li><strong>The ground tells you where you are.</strong> On a low pass the turning disc runs across the surface below you - the thing your eye looks for and could not find at flying rpm.</li>
+    <li><strong>Believable in every attitude.</strong> The shadow still looks right when you are in a turn.</li>
+    <li><strong>It does not stop at the ground.</strong> Fuselage, apron, rooftops, whatever is underneath you - the shadow falls on it.</li>
+    <li><strong>Tail rotor included.</strong> The small disc at the back gets its own shadow, which is exactly what you see in a real photograph.</li>
+    <li><strong>Landings read better.</strong> Height and drift over a confined area are easier to judge with a shadow moving in front of you.</li>
+  </ul>
+
+  <h2 id="helis">Which helicopters</h2>
+  <p>Seven types, each one tuned individually:
+  </p>
+  <ul class="checks">
+    <li><strong>Airbus H125</strong></li>
+    <li><strong>Airbus H135 (EC135)</strong></li>
+    <li><strong>Airbus H225</strong></li>
+    <li><strong>Guimbal Cabri G2</strong></li>
+    <li><strong>Robinson R66</strong></li>
+    <li><strong>Sikorsky S-64 Skycrane</strong></li>
+    <li><strong>Boeing CH-47 Chinook</strong> - both rotors</li>
+  </ul>
+
+  <h2 id="panel">Using the panel</h2>
+  <p>
+    <strong>You set everything inside the simulator.</strong> The <strong>FWX Control Center</strong> is a panel in the simulator itself: you open it from the toolbar in mid-flight, set what you want, and close it again. There is <strong>no window outside the simulator</strong> you have to operate or keep running - nothing to alt-tab to just to change a setting.
+  </p>
+  <p>The panel has one page per product: <em>Flight Dynamics</em>, <em>Rotor Shadow</em>, <em>Rotor Haptic</em> and <em>Soundpack EC135</em>, plus a help tab with a graduation cap, with guide and manual. The master switch sits at the top, everything belonging to that page below it. Every change takes effect at once, without a restart.
+  </p>
+  <p>The <strong>Rotor Shadow</strong> page is deliberately short - there is nothing to tune here:
+  </p>
+  <ul class="checks">
+    <li><strong>Master switch.</strong> Shadow on or off, in mid-flight, without a restart.</li>
+    <li><strong>The detected helicopter</strong> is shown next to it, so you can see at a glance whether the machine you are sitting in is one of the supported types.</li>
+    <li><strong>Remembers on and off.</strong> The main switch keeps your choice, even when you change helicopters.</li>
+    <li><strong>A sign of life.</strong> One line tells you at any time whether the add-on is working.</li>
+  </ul>
+  <p>The shadow always turns at the real rotor speed.
+  </p>
+
+  <figure class="shot">
+    <img src="/panel-rotor-shadow-1.jpg" alt="FWX Control Center panel inside the simulator, Rotor Shadow tab: status line, a large master switch, the detected helicopter." width="579" height="336" loading="lazy">
+    <figcaption>FWX Control Center &ndash; Rotor Shadow tab, screenshot of an earlier version</figcaption>
+  </figure>
+
+  <div class="callout ok">
+    <div class="head">No extra program to operate</div> There is no Windows application to set anything in. The only switch there is sits in the panel inside the simulator.
+  </div>
+
+  <h2 id="not">What it does not do</h2>
+  <ul class="checks">
+    <li><strong>It works on the seven types above only.</strong> Every other helicopter stays untouched - nothing changes there.</li>
+    <li><strong>It changes nothing about the flight behaviour</strong> and nothing about the sound.</li>
+    <li><strong>It does not change the aircraft files</strong> and does not overwrite any originals. It runs next to your own liveries and your other add-ons.</li>
+  </ul>
+
+  <h2 id="compat">Compatibility</h2>
+  <ul class="checks">
+    <li><strong>Microsoft Flight Simulator 2024.</strong> PC, Steam or Microsoft Store. MSFS 2020 is not supported.</li>
+    <li><strong>Windows PC.</strong> Not for Xbox, our installer only runs on Windows.</li>
+    <li><strong>One of the seven supported helicopters.</strong> They are listed above.</li>
+    <li><strong>No extra hardware.</strong> Whatever you already fly with is enough.</li>
+  </ul>
+
+  <h2 id="get">Where to get it</h2>
+  <p>Rotor Shadow is part of the FWX add-on line for Microsoft Flight Simulator 2024. You will find it, and everything else we make, on our <a href="/">home page</a>. SimMarket does not offer it separately, but carries it in the <strong>FWX Helicopter All-in-One Bundle</strong> and in <strong>FWX Heli Flight Dynamics &amp; Rotor Effects</strong>.
+  </p>
+
+  <div class="buy-row">
+    <a class="buy-btn" href="/#rotor-shadow">See it on our home page &rarr;
+    </a>
+  </div>
+  <div class="refund-note">&#128737;&#65039; 30-day technical refund, voluntary and in addition to your statutory rights &middot; &#9889; Instant download &middot; &#128736; Free updates</div>
+
+  <div class="share">
+    <div class="head">Share this page</div>
+    <div class="share-row">
+      <button type="button" id="copy-link">Copy link</button>
+      <a href="mailto:?subject=FWX%20Helicopter%20Rotor%20Shadow%20for%20MSFS%202024&amp;body=The%20rotor%20shadow%20at%20full%20rotor%20speed%2C%20for%20MSFS%202024%3A%20https%3A%2F%2Ffwx-simaviation.com%2Fmod-rotor-shadow.html">Email</a>
+      <a href="https://twitter.com/intent/tweet?text=The%20rotor%20shadow%20at%20full%20rotor%20speed%2C%20for%20MSFS%202024&amp;url=https%3A%2F%2Ffwx-simaviation.com%2Fmod-rotor-shadow.html" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="https://api.whatsapp.com/send?text=The%20rotor%20shadow%20at%20full%20rotor%20speed%2C%20for%20MSFS%202024%3A%20https%3A%2F%2Ffwx-simaviation.com%2Fmod-rotor-shadow.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+    <p class="hint">Plain links only. Nothing is loaded from these services while you are on this page, and nothing is sent anywhere until you click.</p>
+  </div>
+
+  <section class="back-cta">
+    <h3>Something still unclear?</h3>
+    <p>Email <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>. We reply as soon as possible.</p>
+    <a href="/contact.html" class="btn">Contact &amp; support &rarr;</a>
+  </section>
+
 </main>
-<footer>
-<a href="/impressum.html">Legal notice</a>
-<a href="/datenschutz.html">Privacy policy</a>
+
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Product info</div>
+      <a href="/faq.html">FAQ</a>
+      <a href="/install.html">Installation guide</a>
+      <a href="/guide.html">Guide</a>
+      <a href="/flight-dynamics-explained.html">Flight Dynamics explained</a>
+      <a href="/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/mod-turbine-sound.html">EC135 Turbine Sound</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/download.html">Download / re-download</a>
+      <a href="/contact.html">Contact &amp; support</a>
+      <a href="/promo/">Promo</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket store</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Press and videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: video about our mods (German)</a>
+      <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: three new mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: three helicopter mods (German)</a>
+      <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: three new mods</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135 sound, update 1.49 (German)</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135 sound</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135 sound</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135 sound (German)</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Legal</div>
+      <a href="/">Home page</a>
+      <a href="/impressum.html">Legal notice</a>
+      <a href="/datenschutz.html">Privacy</a>
+      <a href="/agb.html">Terms</a>
+      <a href="/widerruf.html">Cancellation</a>
+      <a href="/withdrawal-form.html" class="k-widerruf">Withdraw from contract</a>
+      <a href="/support.html">Support us &#9749;</a>
+    </div>
+  </div>
+  <p class="k-klein">We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows and Xbox and all names of helicopters, manufacturers, developers, shops and services mentioned on this website are trademarks or names of their respective owners. We mention them only to describe what our products work with and which services we use. FWX SimAviation is an independent third-party developer and is not affiliated with, endorsed by, or sponsored by Microsoft, Asobo Studio, Airbus Helicopters or the other helicopter manufacturers mentioned.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
 </footer>
+<!-- FUSS ENDE -->
+
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-link');
+  if (!btn) return;
+  var url = 'https://fwx-simaviation.com/mod-rotor-shadow.html';
+  btn.addEventListener('click', function () {
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = 'Link copied';
+      setTimeout(function () { btn.textContent = old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link:', url); });
+    } else {
+      window.prompt('Copy this link:', url);
+    }
+  });
+})();
+</script>
+
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");s.setAttribute("data-exclude-search","true");s.setAttribute("data-exclude-hash","true");document.head.appendChild(s);}</script>
+
 </body>
 </html>

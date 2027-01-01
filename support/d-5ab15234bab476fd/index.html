@@ -25,7 +25,8 @@
  .ok{color:#4fd07a}.err{color:#ff7a7a}
  progress{width:150px;height:10px}
  .en{font-size:12.5px;color:#7d8d9c;border-top:1px solid var(--r);margin-top:14px;padding-top:12px}
- .fuss{text-align:center;color:#6c7b8a;font-size:12.5px;margin-top:8px}
+ .fuss{text-align:center;color:#8b9bb0;font-size:12.5px;margin-top:8px}
+ .fuss a{color:var(--d)}
  input[type=file]{color:var(--d);font-size:14px}
  textarea{width:100%;min-height:120px;background:#151a20;border:1px solid var(--r);border-radius:8px;
    color:var(--t);font-family:inherit;font-size:14px;line-height:1.5;padding:10px;resize:vertical}
@@ -41,44 +42,47 @@
 <div class="kopf"><b>FWX SIMAVIATION</b><span class="d">Support</span></div>
 
 <div class="kasten">
- <h1>Ihre persoenliche Support-Seite</h1>
- <p class="d">Diese Seite ist nur fuer Sie bestimmt und nicht oeffentlich auffindbar.
+ <h1>Ihre persönliche Support-Seite</h1>
+ <p class="d">Diese Seite ist nur für Sie bestimmt und nicht öffentlich auffindbar.
  Alles, was Sie brauchen, finden Sie hier in zwei Schritten.</p>
 </div>
 
 <div class="kasten">
- <h2>Schritt 1 &ndash; Testfassung herunterladen</h2>
+ <h2>Schritt 1: Testfassung herunterladen</h2>
  <p>Laden Sie den Installer herunter und installieren Sie ihn,
  wie in unserer E-Mail beschrieben.</p>
  <p id="dl">Einen Moment, die Seite wird vorbereitet &hellip;</p>
 </div>
 
 <div class="kasten">
- <h2>Schritt 2 &ndash; Ihre Ergebnisse an uns senden</h2>
- <p>Waehlen Sie die Dateien aus, um die wir Sie in der E-Mail bitten, und senden Sie sie ab.
+ <h2>Schritt 2: Ihre Ergebnisse an uns senden</h2>
+ <p>Wählen Sie die Dateien aus, um die wir Sie in der E-Mail bitten, und senden Sie sie ab.
  Mehr ist nicht zu tun.</p>
  <p>
   <label for="c">Ihr Kommentar zu den Dateien (freiwillig)</label>
   <textarea id="c" maxlength="20000" placeholder="Zum Beispiel: welche Datei welche ist."></textarea>
  </p>
  <p class="d">Bitte keine Passwörter oder persönlichen Daten eintragen.</p>
- <p><input type="file" id="f" multiple> <span class="d">Sie koennen Dateien auch nacheinander hinzufuegen.</span></p>
+ <p><input type="file" id="f" multiple> <span class="d">Sie können Dateien auch nacheinander hinzufügen.</span></p>
  <div class="wahl" id="w"></div>
  <p><button id="b" disabled>Absenden</button></p>
  <div id="l"></div>
  <div class="sum" id="sum"></div>
- <p class="d" id="hinweis">Mehrere Dateien moeglich, je bis 2 GB. Die Uebertragung ist verschluesselt,
- und nur wir koennen die Dateien lesen. Wenn alle Zeilen gruen sind, ist alles bei uns angekommen &ndash;
- wir werden automatisch benachrichtigt. Schreiben Sie uns gern in Ihrer Antwort kurz, welche Datei welche ist.</p>
- <div class="en"><b>English:</b> Step 1 &ndash; download the measuring tool. Step 2 &ndash; choose the ZIP files it
+ <p class="d" id="hinweis">Mehrere Dateien möglich, je bis 2 GB. Die Übertragung ist verschlüsselt.
+Wenn alle Zeilen grün sind, ist alles bei uns angekommen.
+ Wir werden automatisch benachrichtigt. Schreiben Sie uns gern in Ihrer Antwort kurz, welche Datei welche ist.</p>
+ <div class="en"><b>English:</b> Please do not enter passwords or personal data. Step 1: download the measuring tool. Step 2: choose the ZIP files it
  created and press &bdquo;Absenden&ldquo; (send). Several files, 2 GB each. You may add files one after another. Green lines mean we have received
  them; we are notified automatically. Nothing else to do.</div>
 </div>
 
-<div class="fuss">FWX SimAviation &middot; support@fwx-simaviation.com</div>
+<div class="fuss">FWX SimAviation &middot; support@fwx-simaviation.com<br>
+<a href="/de/impressum.html" target="_blank" rel="noopener noreferrer">Impressum</a> |
+<a href="/de/datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutz</a> &middot;
+<span lang="en"><a href="/impressum.html" target="_blank" rel="noopener noreferrer">Legal notice</a> |
+<a href="/datenschutz.html" target="_blank" rel="noopener noreferrer">Privacy</a></span></div>
 </div>
-<script>
-(function () {
+<script>(function () {
   var MAX = 2 * 1024 * 1024 * 1024;
   var MAX_ZEICHEN = 20000;
   var dl = document.getElementById("dl"), l = document.getElementById("l");
@@ -87,10 +91,11 @@
   var ZUGANG = null;
 
   function fehlt(text) {
-    dl.innerHTML = '<span class="err">' + text + '</span>';
+    var s = document.createElement("span"); s.className = "err"; s.textContent = text;
+    dl.textContent = ""; dl.appendChild(s);
     document.getElementById("hinweis").innerHTML =
-      '<span class="err">Bitte verwenden Sie den vollstaendigen Link aus unserer E-Mail. ' +
-      'Am sichersten ist es, die ganze Adresse zu kopieren und in die Adresszeile einzufuegen. ' +
+      '<span class="err">Bitte verwenden Sie den vollständigen Link aus unserer E-Mail. ' +
+      'Am sichersten ist es, die ganze Adresse zu kopieren und in die Adresszeile einzufügen. ' +
       'Falls Sie den Link nicht mehr haben, antworten Sie einfach auf unsere E-Mail.</span>';
   }
   function b64url(s) {
@@ -100,85 +105,55 @@
     for (var i = 0; i < roh.length; i++) a[i] = roh.charCodeAt(i);
     return a;
   }
-  // Zaehlpunkt: meldet NUR, dass der Download-Knopf geklickt wurde. Keine
-  // Angaben zur Person, kein Dateiname, keine Adresse. Laeuft nebenlaeufig;
-  // der Download selbst wartet nie darauf und bricht bei einem Fehler nie ab.
-  function zaehleKlick() {
-    try {
-      var teile = location.pathname.split("/").filter(function (t) { return t; });
-      var kennung = teile.length ? teile[teile.length - 1] : "unbekannt";
-      var satz = JSON.stringify({
-        type: "event",
-        payload: {
-          website: "80459d03-bda7-45fa-a7bc-6472be80e47a",
-          hostname: location.hostname,
-          url: "/support/" + kennung + "/download-klick",
-          name: "download_klick"
-        }
-      });
-      var ziel = "https://fwx-zaehler.fwx-aviation.workers.dev/api/send";
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(ziel, new Blob([satz], { type: "text/plain;charset=UTF-8" }));
-      } else if (window.fetch) {
-        fetch(ziel, { method: "POST", body: satz, keepalive: true }).catch(function () { });
-      }
-    } catch (e) { /* bewusst still: der Download hat Vorrang */ }
+
+  var SPEICHER = "aee62e655bcb8ec71ebbd145f36c0e81.r2.cloudflarestorage.com";
+  function eigeneAdresse(adr) {
+    var u;
+    try { u = new URL(String(adr)); } catch (e) { return ""; }
+    if (u.protocol !== "https:" || u.port || u.username || u.password) return "";
+    if (u.hostname !== SPEICHER && u.hostname.slice(-SPEICHER.length - 1) !== "." + SPEICHER) return "";
+    return u.href;
   }
   function fertig(z) {
+    var adr = eigeneAdresse(z.download.datei);
+    if (!adr) { fehlt("Der Download ist nicht verfügbar. Bitte antworten Sie auf unsere E-Mail."); return; }
     ZUGANG = z;
-    var mb = (z.download.bytes / 1048576).toFixed(1);
-    dl.innerHTML = '<a class="btn" href="' + z.download.datei + '" download>' + z.download.name +
-                   ' herunterladen</a> <span class="d">(' + mb + ' MB)</span>';
-    var a = dl.querySelector("a.btn");
-    if (a && a.addEventListener) a.addEventListener("click", function () { zaehleKlick(); }, false);
+    var a = document.createElement("a"), g = document.createElement("span");
+    a.className = "btn"; a.href = adr; a.setAttribute("download", "");
+    a.textContent = z.download.name + " herunterladen";
+    g.className = "d"; g.textContent = "(" + (z.download.bytes / 1048576).toFixed(1) + " MB)";
+    dl.textContent = "";
+    dl.appendChild(a); dl.appendChild(document.createTextNode(" ")); dl.appendChild(g);
     knopf.disabled = false;
   }
 
   var h = (location.hash || "").replace(/^#/, "").trim();
-  if (!h) { fehlt("Dieser Link ist nicht vollstaendig."); return; }
+  if (!h) { fehlt("Dieser Link ist nicht vollständig."); return; }
 
-  if (h.length <= 40) {
-    // Kurzer Link: im Fragment steht nur der Schluessel, die Angaben liegen verschluesselt daneben.
-    if (!window.crypto || !window.crypto.subtle) {
-      fehlt("Ihr Browser ist zu alt fuer diese Seite. Bitte oeffnen Sie den Link in Chrome, Edge oder Firefox.");
-      return;
-    }
-    var k;
-    try { k = b64url(h); } catch (e) { fehlt("Dieser Link ist nicht lesbar."); return; }
-    if (k.length !== 16) { fehlt("Dieser Link ist unvollstaendig. Bitte die ganze Adresse verwenden."); return; }
-    var x = new XMLHttpRequest();
-    x.open("GET", "z.txt", true);
-    x.onload = function () {
-      if (x.status < 200 || x.status >= 300) { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); return; }
-      var roh;
-      try { roh = b64url(x.responseText.trim()); } catch (e) { fehlt("Die Seite konnte Ihre Daten nicht lesen."); return; }
-      window.crypto.subtle.importKey("raw", k, "AES-GCM", false, ["decrypt"]).then(function (ck) {
-        return window.crypto.subtle.decrypt({ name: "AES-GCM", iv: roh.slice(0, 12) }, ck, roh.slice(12));
-      }).then(function (klar) {
-        var txt = new TextDecoder().decode(klar);
-        fertig(JSON.parse(txt));
-      }).catch(function () {
-        fehlt("Dieser Link ist unvollstaendig oder nicht mehr gueltig. Bitte die ganze Adresse aus unserer E-Mail verwenden.");
-      });
-    };
-    x.onerror = function () { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); };
-    x.send();
-  } else {
-    // Alter langer Link: im Fragment steht die Abrufadresse selbst.
-    var adr;
-    try { adr = new TextDecoder().decode(b64url(h)); } catch (e) { fehlt("Dieser Link ist nicht lesbar."); return; }
-    var y = new XMLHttpRequest();
-    y.open("GET", adr, true);
-    y.onload = function () {
-      if (y.status < 200 || y.status >= 300) {
-        fehlt("Dieser Link ist abgelaufen. Bitte verwenden Sie den neuen Link aus unserer letzten E-Mail.");
-        return;
-      }
-      try { fertig(JSON.parse(y.responseText)); } catch (e) { fehlt("Dieser Link ist nicht lesbar."); }
-    };
-    y.onerror = function () { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); };
-    y.send();
+  if (!window.crypto || !window.crypto.subtle) {
+    fehlt("Ihr Browser ist zu alt für diese Seite. Bitte öffnen Sie den Link in Chrome, Edge oder Firefox.");
+    return;
   }
+  var k;
+  try { k = b64url(h); } catch (e) { fehlt("Dieser Link ist nicht lesbar."); return; }
+  if (k.length !== 16) { fehlt("Dieser Link ist unvollständig. Bitte die ganze Adresse verwenden."); return; }
+  var x = new XMLHttpRequest();
+  x.open("GET", "z.txt", true);
+  x.onload = function () {
+    if (x.status < 200 || x.status >= 300) { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); return; }
+    var roh;
+    try { roh = b64url(x.responseText.trim()); } catch (e) { fehlt("Die Seite konnte Ihre Daten nicht lesen."); return; }
+    window.crypto.subtle.importKey("raw", k, "AES-GCM", false, ["decrypt"]).then(function (ck) {
+      return window.crypto.subtle.decrypt({ name: "AES-GCM", iv: roh.slice(0, 12) }, ck, roh.slice(12));
+    }).then(function (klar) {
+      var txt = new TextDecoder().decode(klar);
+      fertig(JSON.parse(txt));
+    }).catch(function () {
+      fehlt("Dieser Link ist unvollständig oder nicht mehr gültig. Bitte die ganze Adresse aus unserer E-Mail verwenden.");
+    });
+  };
+  x.onerror = function () { fehlt("Die Seite konnte Ihre Daten nicht laden. Bitte versuchen Sie es noch einmal."); };
+  x.send();
 
   function nuller(x) { return (x < 10 ? "0" : "") + x; }
   function zeitstempel() {
@@ -197,9 +172,8 @@
     return n + " Byte";
   }
 
-  // --- Auswahl sammelt ueber mehrere Vorgaenge ---
   var gewaehlt = [];
-  var laeuft = false;                       // waehrend eines Sendevorgangs nichts annehmen
+  var laeuft = false;
   var wahlliste = document.getElementById("w");
   function zeigeWahl() {
     wahlliste.innerHTML = "";
@@ -207,7 +181,7 @@
       (function (nr) {
         var d = document.createElement("div"); d.className = "wz";
         d.innerHTML = '<span class="n"></span><span class="g"></span><button class="x" type="button">Entfernen</button>';
-        d.querySelector("span.n").textContent = "Ausgewaehlt: " + gewaehlt[nr].name;
+        d.querySelector("span.n").textContent = "Ausgewählt: " + gewaehlt[nr].name;
         d.querySelector("span.g").textContent = groesse(gewaehlt[nr].size);
         d.querySelector("button.x").onclick = function () { gewaehlt.splice(nr, 1); zeigeWahl(); };
         wahlliste.appendChild(d);
@@ -242,9 +216,8 @@
     document.getElementById("s" + n).textContent = name;
   }
 
-  // --- Platz belegt? Signierte Abrufadresse, Abbruch nach den Kopfzeilen ---
   function platzFrei(platz, fertig) {
-    if (!platz.pruef) { fertig(true); return; }       // keine Pruefadresse: wie bisher
+    if (!platz.pruef) { fertig(true); return; }
     var r = new XMLHttpRequest();
     var entschieden = false;
     r.open("GET", platz.pruef, true);
@@ -286,14 +259,14 @@
     r.upload.onprogress = function (e) { if (e.lengthComputable) p.value = Math.round(e.loaded * 100 / e.total); };
     r.onload = function () {
       if (r.status >= 200 && r.status < 300) {
-        s.className = "s ok"; s.textContent = datei.name + " – angekommen"; p.value = 100; gut++;
+        s.className = "s ok"; s.textContent = datei.name + ": angekommen"; p.value = 100; gut++;
       } else {
-        s.className = "s err"; s.textContent = datei.name + " – nicht angekommen (" + r.status + "). Bitte nochmals versuchen.";
+        s.className = "s err"; s.textContent = datei.name + ": nicht angekommen (" + r.status + "). Bitte nochmals versuchen.";
       }
       fertig();
     };
     r.onerror = function () {
-      s.className = "s err"; s.textContent = datei.name + " – Verbindung abgebrochen. Bitte nochmals versuchen.";
+      s.className = "s err"; s.textContent = datei.name + ": Verbindung abgebrochen. Bitte nochmals versuchen.";
       fertig();
     };
     r.send(datei);
@@ -302,21 +275,21 @@
     if (!ZUGANG || !gewaehlt.length) return;
     var f = gewaehlt.slice();
     for (var i = 0; i < f.length; i++) {
-      if (f[i].size > MAX) { alert("Die Datei " + f[i].name + " ist groesser als 2 GB. Bitte teilen Sie sie auf."); return; }
+      if (f[i].size > MAX) { alert("Die Datei " + f[i].name + " ist größer als 2 GB. Bitte teilen Sie sie auf."); return; }
     }
     var text = (feld.value || "").trim();
-    if (text.length > MAX_ZEICHEN) { alert("Der Kommentar ist laenger als " + MAX_ZEICHEN + " Zeichen. Bitte kuerzen."); return; }
+    if (text.length > MAX_ZEICHEN) { alert("Der Kommentar ist länger als " + MAX_ZEICHEN + " Zeichen. Bitte kürzen."); return; }
     var noetig = f.length + (text ? 1 : 0);
     laeuft = true;
     knopf.disabled = true; auswahl.disabled = true; l.innerHTML = "";
     gewaehlt = []; wahlliste.innerHTML = ""; feld.value = "";
-    document.getElementById("sum").textContent = "Freie Plaetze werden geprueft …";
+    document.getElementById("sum").textContent = "Freie Plätze werden geprüft …";
     freiePlaetze(noetig, function (frei) {
       if (frei.length < noetig) {
         document.getElementById("sum").className = "sum err";
         document.getElementById("sum").textContent =
-          "Es sind nur " + frei.length + " freie Plaetze vorhanden, gebraucht werden " + noetig +
-          ". Es wurde nichts gesendet. Bitte antworten Sie auf unsere E-Mail, dann schalten wir weitere Plaetze frei.";
+          "Es sind nur " + frei.length + " freie Plätze vorhanden, gebraucht werden " + noetig +
+          ". Es wurde nichts gesendet. Bitte antworten Sie auf unsere E-Mail, dann schalten wir weitere Plätze frei.";
         laeuft = false; auswahl.disabled = false;
         gewaehlt = f.slice(); feld.value = text; zeigeWahl();
         return;

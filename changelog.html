@@ -1,45 +1,944 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="300">
-<title>FWX SimAviation: We will be right back</title>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+<link rel="apple-touch-icon" href="/fwx-logo-256.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changelog - FWX SimAviation</title>
+<meta name="description" content="Version history of the FWX SimAviation helicopter add-ons for Microsoft Flight Simulator 2024.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:flex;flex-direction:column;background:#0F172A;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.6}
-a{color:#fff;text-underline-offset:3px}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:4px solid #075985}
-.marke{font-weight:700;font-size:20px;white-space:nowrap}
-nav{white-space:nowrap}
-nav a{display:inline-block;padding:8px 6px}
-nav a[aria-current]{font-weight:700;text-decoration:none}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px}
-.inhalt{width:100%;max-width:720px;text-align:center}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.2;margin-bottom:20px;text-wrap:balance}
-p{margin-bottom:24px}
-.knopf{display:inline-block;background:#075985;padding:14px 24px;border-radius:8px;font-weight:600}
-footer{display:flex;justify-content:center;gap:24px;padding:20px 24px;font-size:16px}
-footer a{padding:8px 0}
+:root {
+  --bg: #05050a;
+  --bg-alt: #0a0f1f;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.1);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #0ea5e9;
+  --brand-2: #0284c7;
+  --accent: #7dd3fc;
+  --ok: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+main {
+  max-width: 820px; margin: 0 auto;
+  padding: 60px 20px 80px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 900; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.1;
+  margin-bottom: 14px;
+}
+h1 .accent {
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede {
+  font-size: 17px; color: var(--text-dim);
+  margin-bottom: 44px; max-width: 640px;
+}
+
+.release {
+  position: relative;
+  padding: 26px 28px 26px 32px;
+  margin-bottom: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.release.current {
+  background: rgba(14,165,233,0.06);
+  border-color: rgba(14,165,233,0.35);
+  box-shadow: 0 20px 60px -20px rgba(14,165,233,0.3);
+}
+.release::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 24px; bottom: 24px;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.release-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.release-head h2 {
+  color: #fff; font-size: 22px; font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.version-tag {
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(14,165,233,0.15);
+  border: 1px solid rgba(14,165,233,0.4);
+  color: var(--accent);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.current-tag {
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(34,197,94,0.12);
+  border: 1px solid rgba(34,197,94,0.4);
+  color: #86efac;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.release-date {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.release-notes {
+  color: var(--text-dim);
+  font-size: 15px;
+}
+.release-notes h3 {
+  color: #fff; font-size: 13px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin: 18px 0 8px;
+}
+.release-notes h3:first-child { margin-top: 0; }
+.release-notes ul {
+  list-style: none; padding: 0;
+  margin-bottom: 8px;
+}
+.release-notes li {
+  position: relative;
+  padding: 5px 0 5px 20px;
+  font-size: 14px;
+}
+.release-notes li::before {
+  content: "▸";
+  position: absolute;
+  left: 0; top: 5px;
+  color: var(--accent);
+}
+.release-notes strong { color: #fff; }
+
+.product-group-head {
+  color: var(--accent);
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  margin: 44px 0 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.back-cta {
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.back-cta h3 { color: #fff; font-size: 22px; margin-bottom: 10px; }
+.back-cta p { color: var(--text-dim); margin-bottom: 20px; font-size: 15px; }
+.back-cta .btn {
+  display: inline-block; padding: 14px 28px; border-radius: 12px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  color: #fff; font-weight: 800; font-size: 15px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
 </style>
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/changelog.html">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/changelog.html">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/changelog.html">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/changelog.html">
+<meta property="og:url" content="https://fwx-simaviation.com/changelog.html">
+<meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer></script>
+<!-- DATEN ENDE -->
 </head>
 <body>
-<header>
-<span class="marke">FWX SimAviation</span>
-<nav aria-label="Language"><a href="/changelog.html" aria-current="true">EN</a> | <a href="/de/changelog.html" lang="de">DE</a></nav>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/" aria-label="FWX SimAviation, home page"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/#overview">Prices</a>
+      <nav class="k-sprachen" aria-label="Language"><a href="/changelog.html" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="/de/changelog.html" hreflang="de" aria-label="German">DE</a></nav>
+    </div>
+  </div>
 </header>
+<!-- KOPF ENDE -->
+
 <main>
-<div class="inhalt">
-<h1>We will be right back</h1>
-<p>We are updating our website. We will be back in about an hour, expected from 9:05 PM CET.</p>
-<p><a class="knopf" href="/download.html">Already bought? Get your download here</a></p>
-<p>Questions? <a style="white-space:nowrap" href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a></p>
-</div>
+
+  <h1>What's <span class="accent">new</span>.</h1>
+  <p class="lede">Every release and what has changed. Updates are free for every existing customer. Bought on our website: get the current version on our <a href="/download.html" style="color:var(--accent);font-weight:700;">download page</a>.</p>
+
+  <div style="margin:24px 0 36px;padding:22px 26px;border-radius:14px;background:linear-gradient(135deg, rgba(34,197,94,0.14), rgba(14,165,233,0.10));border:1px solid rgba(34,197,94,0.45);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+      <span style="background:#22c55e;color:#0a0a0a;font-weight:800;padding:3px 10px;border-radius:999px;font-size:11px;letter-spacing:1.5px;">NEW · 2.2.4 · JAN 1, 2027</span>
+      <strong style="color:#fff;font-size:18px;">Version 2.2.4: update for all modules</strong>
+    </div>
+    <p style="margin:0;color:#d1fae5;font-size:15px;line-height:1.55;">
+      One profile now covers the whole helicopter type, and your own profile is back automatically the next time you start. The BO105 has a new factory profile. The rotor shadow now also appears in World Photographer mode and in missions, and the haptics remember your output device.
+    </p>
+    <p style="margin:12px 0 0;color:#d1fae5;font-size:15px;line-height:1.55;">
+      This entry sums up everything new since version 2.2.2. The notes on version 2.2.0 further down still apply.
+    </p>
+  </div>
+
+  <div class="product-group-head">Update for all modules · Version 2.2.4</div>
+  <article class="release current">
+    <div class="release-head">
+      <h2>v2.2.4</h2>
+      <span class="version-tag">FWX Flight Dynamics</span>
+      <span class="current-tag">Current · NEW</span>
+    </div>
+    <div class="release-date">JAN 1, 2027</div>
+    <div class="release-notes">
+      <ul>
+        <li><strong>One profile per helicopter type:</strong> You set up a type only once, and your values apply to all of its variants. Your existing profiles are carried over and backed up first. If you had set up several variants differently, one profile applies to all of them at first. The others stay in the list and can be loaded with LOAD PROFILE.</li>
+        <li><strong>Your profile comes back by itself:</strong> The last profile of your own that you loaded is back the next time you start. SAVE PROFILE saves straight into it.</li>
+        <li><strong>New factory profiles:</strong> The BO105 now has a fully tuned factory profile. The Chinook starts with the “Tandem” setting. If you already have your own Chinook profile, it stays as it is.</li>
+        <li><strong>Export and import profiles:</strong> With EXPORT and IMPORT you choose one or more profiles and any folder you like. A backup is made before every import, and newly imported profiles appear at the top of the list.</li>
+        <li><strong>Smoother out of the turn:</strong> When you level out of steep turns, the helicopter rolls more smoothly.</li>
+        <li><strong>Factory setting 25 percent:</strong> The “Hover” and “Flight in motion” blocks start at a block strength of 25 percent. From there you adjust the effect to your taste. The BO105 has its own, higher values. Your saved profiles stay unchanged.</li>
+        <li><strong>More helicopters:</strong> Models the program does not know yet now start with a main rotor and a tail rotor. Please check the direction of rotation there before your first flight. For the Bell 222, 230 and 430 and the Sikorsky H-60 series it is already stored.</li>
+        <li><strong>Direction of rotation and tail rotor</strong> are now saved like all sliders, with SAVE PROFILE or SAVE AS.</li>
+      </ul>
+      <p>Do you fly the H125 by DHM? It needs different values than the Asobo H125. Please create a separate profile for it with SAVE AS. With LOAD PROFILE you switch between your profiles.</p>
+    </div>
+  </article>
+
+  <article class="release current">
+    <div class="release-head">
+      <h2>v2.2.4</h2>
+      <span class="version-tag">FWX Rotor Shadow</span>
+      <span class="current-tag">Current · NEW</span>
+    </div>
+    <div class="release-date">JAN 1, 2027</div>
+    <div class="release-notes">
+      <ul>
+        <li>The rotor shadow is now also visible in World Photographer mode and in missions.</li>
+        <li>It works more efficiently and so takes load off the simulator.</li>
+        <li>The main switch remembers on and off, even when you change helicopters.</li>
+        <li>The panel tells you when a helicopter has no FWX rotor shadow.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release current">
+    <div class="release-head">
+      <h2>v2.2.4</h2>
+      <span class="version-tag">FWX Rotor Haptic</span>
+      <span class="current-tag">Current · NEW</span>
+    </div>
+    <div class="release-date">JAN 1, 2027</div>
+    <div class="release-notes">
+      <ul>
+        <li>Your chosen output device stays saved, even if it is not connected at startup. If you are coming from version 2.2.2, you keep your current device.</li>
+        <li>When you switch the haptics off, the output device is free at once. All other sound keeps playing.</li>
+        <li>Two identical output devices can be selected separately.</li>
+        <li>If no output device has been chosen yet, the panel tells you.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release current">
+    <div class="release-head">
+      <h2>v2.2.4</h2>
+      <span class="version-tag">FWX EC135 Turbine Sound</span>
+      <span class="current-tag">Current · NEW</span>
+    </div>
+    <div class="release-date">JAN 1, 2027</div>
+    <div class="release-notes">
+      <ul>
+        <li>The start-up sound ends at once when you change helicopters.</li>
+        <li>Your existing sound settings are carried over.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release current">
+    <div class="release-head">
+      <h2>v2.2.4</h2>
+      <span class="version-tag">FWX Control Center</span>
+      <span class="current-tag">Current · NEW</span>
+    </div>
+    <div class="release-date">JAN 1, 2027</div>
+    <div class="release-notes">
+      <ul>
+        <li>The profile list is taller and has a clearly visible scroll bar.</li>
+        <li>Profiles you created with SAVE AS can now be deleted even while they are loaded.</li>
+        <li>The “(unsaved)” note appears exactly when there is something to save.</li>
+        <li>The tab with the graduation cap takes you straight to the guide. The PDF guides in German and English have been revised as well.</li>
+        <li>Warnings grow with the text size you choose.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release current">
+    <div class="release-head">
+      <h2>v2.2.4</h2>
+      <span class="version-tag">Installation</span>
+      <span class="current-tag">Current · NEW</span>
+    </div>
+    <div class="release-date">JAN 1, 2027</div>
+    <div class="release-notes">
+      <ul>
+        <li>The installer suggests the folder your simulator is currently using.</li>
+        <li>It checks the free disk space first, shows the progress and tells you at the end whether the automatic start with the simulator is set up.</li>
+        <li>Your settings and your own profiles from version 2.2.0 onwards are kept.</li>
+      </ul>
+    </div>
+  </article>
+
+  <div style="margin:24px 0 36px;padding:22px 26px;border-radius:14px;background:linear-gradient(135deg, rgba(34,197,94,0.14), rgba(14,165,233,0.10));border:1px solid rgba(34,197,94,0.45);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+      <span style="background:#22c55e;color:#0a0a0a;font-weight:800;padding:3px 10px;border-radius:999px;font-size:11px;letter-spacing:1.5px;">2.2.2 · OCT 14, 2026</span>
+      <strong style="color:#fff;font-size:18px;">Version 2.2.2: update for Heli Flight Dynamics</strong>
+    </div>
+    <p style="margin:0;color:#d1fae5;font-size:15px;line-height:1.55;">
+      A new general guide as a PDF in German and English, also available in the panel under “?”. Every helicopter now offers all factory profiles and all of your own profiles, helicopters the program does not know yet start with conservative values, and the settings you make by hand are kept in the profile. For FWX Helicopter Rotor Shadow, FWX Helicopter Rotor Haptic and FWX EC135 Turbine Sound Enhancement, 2.2.2 brings general bugfixes and alignment with Sim Update 7 (SU7). <strong>Please note:</strong> the notes on version 2.2.0 below still apply.
+    </p>
+  </div>
+
+  <div class="product-group-head">Update for Heli Flight Dynamics · Version 2.2.2</div>
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.2.2</h2>
+      <span class="version-tag">Heli Flight Dynamics</span>
+    </div>
+    <div class="release-date">October 2026</div>
+    <div class="release-notes">
+      <h3>New</h3>
+      <ul>
+        <li>New general guide: It is included as a PDF in German and English and is also available in the panel under “?”. It explains step by step how to set up any helicopter to your liking.</li>
+        <li>Profile list for all helicopters: In every model, whether recognized by the program or not, you can now choose from all factory profiles and all of your own profiles.</li>
+      </ul>
+      <h3>Improved</h3>
+      <ul>
+        <li>Gentler start for unknown models.</li>
+        <li>For unknown models, the “Tail rotor lever arm” control now starts at “Below”, which matches most helicopters.</li>
+        <li>For unknown models, the program suggests the direction of rotation. Please always check it anyway.</li>
+        <li>More stable connection to the simulator: If the simulator stays silent for a while or the connection drops briefly, the program reconnects on its own instead of closing.</li>
+      </ul>
+      <h3>Fixed</h3>
+      <ul>
+        <li>When switching helicopters, the direction of rotation of the previous model still applied for a few seconds.</li>
+        <li>The version number is now displayed consistently in the program, in the panel and during installation.</li>
+        <li>While the simulator is loading, the program no longer intervenes. After that, the effect starts gently.</li>
+        <li>The direction of rotation and the “Tail rotor lever arm” position that you set by hand are now saved in the profile of the helicopter and no longer jump back.</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="product-group-head">Update for the other modules · Version 2.2.2</div>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.2.2</h2>
+      <span class="version-tag">Rotor Shadow</span>
+    </div>
+    <div class="release-date">October 2026</div>
+    <div class="release-notes">
+      <h3>Fixed</h3>
+      <ul>
+        <li>General bugfixes and alignment with Sim Update 7 (SU7).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.2.2</h2>
+      <span class="version-tag">Rotor Haptic</span>
+    </div>
+    <div class="release-date">October 2026</div>
+    <div class="release-notes">
+      <h3>Fixed</h3>
+      <ul>
+        <li>General bugfixes and alignment with Sim Update 7 (SU7).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.2.2</h2>
+      <span class="version-tag">Turbine Sound Enhancement</span>
+    </div>
+    <div class="release-date">October 2026</div>
+    <div class="release-notes">
+      <h3>Fixed</h3>
+      <ul>
+        <li>General bugfixes and alignment with Sim Update 7 (SU7).</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="product-group-head">Major update for Heli Flight Dynamics · Version 2.2.0</div>
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.2.0</h2>
+      <span class="version-tag">All products</span>
+    </div>
+    <div class="release-date">September 2026</div>
+    <div class="release-notes">
+      <h3>Important – profiles from earlier versions</h3>
+      <ul>
+        <li>This update brings a completely renewed core system for Flight Dynamics. Because of this, profiles saved with earlier versions can no longer be used and have been removed during the update. All helicopters start with our new, carefully tuned FWX factory profiles. Adjust anything you like and press Save – your own profile is created automatically, and our factory profile always stays untouched as a safe fallback. Future updates will keep your profiles.</li>
+      </ul>
+      <h3>Heli Flight Dynamics</h3>
+      <ul>
+        <li>New factory profiles, tuned in flight, for Cabri, R66, EC135, H125, H225, Bell 407, UH-1H, CH-47D and S-64F. Other helicopters start from a general base profile.</li>
+        <li>Helicopters without an FWX factory profile start with a neutral (tandem) rotor direction – set your helicopter’s rotor direction in the panel.</li>
+        <li>All sliders now use one clear 0–100 scale; the + / – buttons move in single steps.</li>
+        <li>Hover and forward flight (now called “Flight in motion”) can be set independently of each other.</li>
+        <li>Roll and yaw in the hover now act continuously.</li>
+        <li>New slider “Speed gain”: the faster you fly, the stronger the airflow effects.</li>
+        <li>New section “Effect strength &amp; response” with “Overall Strength of Effect” (per helicopter), “Output smoothing” and “Effect build-up speed”.</li>
+        <li>The effect strength now adapts to each helicopter.</li>
+        <li>Tandem-rotor helicopters such as the Chinook are supported (rotor direction “Tandem”).</li>
+        <li>Fixed: when changing helicopters, a manually selected main rotor direction could be reset. The rotor direction now always comes from your profile.</li>
+        <li>Ground effect is now a setting inside the Hover section.</li>
+        <li>Fixed: in certain situations a jolt could occur in the transition between hover and forward flight.</li>
+        <li>Streamlined controls: clearer sliders. “Liveliness” is now called “Mechanical Dynamics”.</li>
+        <li>Profiles: Save, Save As, Load and Factory settings. Create as many own profiles as you like; your own profile is created with the first Save. Factory profiles can never be overwritten or deleted. Saving never overwrites a profile of another helicopter. Save As applies to all variants of the same helicopter.</li>
+        <li>No more automatic saving: changes are kept when you press Save. “(unsaved)” is shown only when a value really differs from your saved state.</li>
+        <li>At start, when changing helicopters, on every new flight and when coming back from an airplane, your last saved state is loaded – including the master switch.</li>
+        <li>Red marks on each slider show your saved value, and every slider has its own reset button back to it. “Factory settings” returns the whole helicopter to its factory profile.</li>
+        <li>Fixed: in certain situations one press of the master switch button could switch more than once. Now one press switches exactly once.</li>
+        <li>Airplanes: Flight Dynamics works with helicopters only. With an airplane loaded, all FWX tabs are greyed out with a clear notice, and the master switch button has no effect.</li>
+      </ul>
+      <h3>Haptic</h3>
+      <ul>
+        <li>The Haptic tab now shows the number of rotor blades of the current helicopter.</li>
+        <li>The messages of the Haptic program have been revised and unified.</li>
+        <li>The Haptic tab has a clearer layout.</li>
+      </ul>
+      <h3>Rotor Shadow</h3>
+      <ul>
+        <li>The R66 shadow display has been aligned with the other helicopters.</li>
+        <li>The messages of the Rotor Shadow program have been revised and unified.</li>
+        <li>Fixed: with the Cabri, the Rotor Shadow tab could show “not detected”. The tab now also shows the short helicopter name.</li>
+      </ul>
+      <h3>Sound</h3>
+      <ul>
+        <li>Sound tab: with any aircraft other than the EC135 loaded, the status now reads “NOT EC135”.</li>
+        <li>Clearer hint in the Sound tab on choosing your headphones or speakers.</li>
+      </ul>
+      <h3>FWX Control Center panel</h3>
+      <ul>
+        <li>New name “FWX Control Center”; the tab is now called “Flight Dynamics”.</li>
+        <li>New help tab “?” with a step-by-step tutorial with pictures, and the full manual – including the new chapter “How profiles work”.</li>
+        <li>A question mark on every section and slider explains it (opens when you point at it).</li>
+        <li>Four text sizes, including a large size for VR; the choice is stored separately for VR and 2D.</li>
+        <li>Choice of background: black, white or transparent.</li>
+        <li>Collapsible sections with one “Collapse / Expand all sections” button; tidier layout and larger buttons.</li>
+        <li>Tidier status displays (“Connected” / “Not running”).</li>
+        <li>Tip added: fly with live weather – the effects are most noticeable there.</li>
+      </ul>
+      <h3>Installer</h3>
+      <ul>
+        <li>Fixed: when adding another FWX product, the automatic start of FWX products already installed could be switched off.</li>
+        <li>The master switch button can be freely assigned in the panel.</li>
+        <li>The installer checks that the simulator is closed before it starts.</li>
+        <li>Fixed: if in individual cases a file could not be written, the installer still reported success. Now “Installation INCOMPLETE” appears with the affected files.</li>
+        <li>Uninstalling is now also possible through the Windows settings.</li>
+        <li>Packages with Flight Dynamics also include the manual as PDF in English and German.</li>
+        <li>Profiles from earlier versions are removed during the update (see above).</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="product-group-head">FWX EC135 Enhancement Mod: Sound</div>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.12</h2>
+      <span class="version-tag">Turbine Sound Enhancement Mod</span>
+    </div>
+    <div class="release-date">September 9, 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.8</h2>
+      <span class="version-tag">Turbine Sound Enhancement Mod</span>
+    </div>
+    <div class="release-date">September 7, 2026</div>
+    <div class="release-notes">
+      <h3>New</h3>
+      <ul>
+        <li>Unified installer for MSFS 2024 from the Microsoft Store and Steam.</li>
+        <li>All settings in the FWX Control Center directly inside the simulator – no separate Windows application any more.</li>
+        <li>Audio device conveniently selectable by name.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.54</h2>
+      <span class="version-tag">Turbine Sound Enhancement Mod</span>
+    </div>
+    <div class="release-date">July 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.52</h2>
+      <span class="version-tag">Turbine Sound Enhancement Mod</span>
+    </div>
+    <div class="release-date">June 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.49</h2>
+      <span class="version-tag">Turbine Sound Enhancement Mod</span>
+    </div>
+    <div class="release-date">May 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.46</h2>
+      <span class="version-tag">Turbine Sound Enhancement Mod</span>
+    </div>
+    <div class="release-date">April 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.44</h2>
+      <span class="version-tag">Turbine Sound Enhancement Mod</span>
+    </div>
+    <div class="release-date">April 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.41</h2>
+      <span class="version-tag">Turbine Sound Enhancement Mod</span>
+    </div>
+    <div class="release-date">March 2026</div>
+    <div class="release-notes">
+      <h3>New</h3>
+      <ul>
+        <li>First release.</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="product-group-head">FWX EC135 Haptic Mod</div>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.12</h2>
+      <span class="version-tag">Haptic Engine</span>
+    </div>
+    <div class="release-date">September 9, 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.8</h2>
+      <span class="version-tag">Haptic Engine</span>
+    </div>
+    <div class="release-date">September 7, 2026</div>
+    <div class="release-notes">
+      <h3>New</h3>
+      <ul>
+        <li>Unified installer for MSFS 2024 from the Microsoft Store and Steam.</li>
+        <li>All settings in the FWX Control Center directly inside the simulator – no separate Windows application any more.</li>
+        <li>Haptics for all helicopters – no longer only for the EC135.</li>
+        <li>Haptic strength adjustable in the panel.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.54</h2>
+      <span class="version-tag">Haptic Engine</span>
+    </div>
+    <div class="release-date">July 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.53</h2>
+      <span class="version-tag">Haptic Engine</span>
+    </div>
+    <div class="release-date">May 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.52</h2>
+      <span class="version-tag">Haptic Engine</span>
+    </div>
+    <div class="release-date">April 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.51</h2>
+      <span class="version-tag">Haptic Engine</span>
+    </div>
+    <div class="release-date">April 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.42</h2>
+      <span class="version-tag">Haptic Engine</span>
+    </div>
+    <div class="release-date">March 2026</div>
+    <div class="release-notes">
+      <h3>New</h3>
+      <ul>
+        <li>First release.</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="product-group-head">FWX EC135 Sound + Haptic Bundle</div>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.12</h2>
+      <span class="version-tag">Bundle</span>
+    </div>
+    <div class="release-date">September 9, 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.8</h2>
+      <span class="version-tag">Bundle</span>
+    </div>
+    <div class="release-date">September 7, 2026</div>
+    <div class="release-notes">
+      <h3>New</h3>
+      <ul>
+        <li>Both products in one unified installer for MSFS 2024 from the Microsoft Store and Steam.</li>
+        <li>All settings in the FWX Control Center directly inside the simulator – no separate Windows application any more.</li>
+        <li>Sound: audio device conveniently selectable by name.</li>
+        <li>Haptic: for all helicopters, strength adjustable in the panel.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.54</h2>
+      <span class="version-tag">Bundle</span>
+    </div>
+    <div class="release-date">July 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.52</h2>
+      <span class="version-tag">Bundle</span>
+    </div>
+    <div class="release-date">June 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.49</h2>
+      <span class="version-tag">Bundle</span>
+    </div>
+    <div class="release-date">May 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.47</h2>
+      <span class="version-tag">Bundle</span>
+    </div>
+    <div class="release-date">April 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.45</h2>
+      <span class="version-tag">Bundle</span>
+    </div>
+    <div class="release-date">April 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v1.42</h2>
+      <span class="version-tag">Bundle</span>
+    </div>
+    <div class="release-date">March 2026</div>
+    <div class="release-notes">
+      <h3>New</h3>
+      <ul>
+        <li>First release.</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="product-group-head">FWX Heli Flight Dynamics &amp; Rotor Shadow</div>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.12</h2>
+      <span class="version-tag">Flight Dynamics &amp; Rotor Shadow</span>
+    </div>
+    <div class="release-date">September 12, 2026</div>
+    <div class="release-notes">
+      <h3>New</h3>
+      <ul>
+        <li>First release: FWX Heli Flight Dynamics &amp; Rotor Shadow.</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="product-group-head">FWX Helicopter All-in-One Bundle</div>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.12</h2>
+      <span class="version-tag">All-in-One Bundle</span>
+    </div>
+    <div class="release-date">September 9, 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.8</h2>
+      <span class="version-tag">All-in-One Bundle</span>
+    </div>
+    <div class="release-date">September 7, 2026</div>
+    <div class="release-notes">
+      <h3>New</h3>
+      <ul>
+        <li>First release: all FWX helicopter add-ons in one package – now including Heli Flight Dynamics and Rotor Shadow.</li>
+        <li>All settings in the FWX Control Center directly inside the simulator – no separate Windows application any more.</li>
+        <li>Haptics for all helicopters – no longer only for the EC135.</li>
+        <li>Unified installer for MSFS 2024 from the Microsoft Store and Steam.</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="product-group-head">FWX Heli Flight Dynamics &amp; Rotor Effects</div>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.12</h2>
+      <span class="version-tag">Flight Dynamics &amp; Rotor Effects</span>
+    </div>
+    <div class="release-date">September 9, 2026</div>
+    <div class="release-notes">
+      <h3>Improved</h3>
+      <ul>
+        <li>General visual and settings improvements.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release">
+    <div class="release-head">
+      <h2>v2.0.8</h2>
+      <span class="version-tag">Flight Dynamics &amp; Rotor Effects</span>
+    </div>
+    <div class="release-date">September 7, 2026</div>
+    <div class="release-notes">
+      <h3>New</h3>
+      <ul>
+        <li>First release: Heli Flight Dynamics, Rotor Shadow and Haptic in one package.</li>
+        <li>All settings in the FWX Control Center directly inside the simulator – no separate Windows application any more.</li>
+        <li>Haptics for all helicopters – no longer only for the EC135.</li>
+        <li>Unified installer for MSFS 2024 from the Microsoft Store and Steam.</li>
+      </ul>
+    </div>
+  </article>
+
+  <section class="back-cta">
+    <h3>Already a customer? Updates are free.</h3>
+    <p>Get the current version on our <a href="/download.html" style="color:var(--accent);font-weight:700;">download page</a> with the email address of your purchase and your order number. If you need help, email support@fwx-simaviation.com.</p>
+    <a href="/#overview" class="btn">See current pricing →</a>
+  </section>
+
 </main>
-<footer>
-<a href="/impressum.html">Legal notice</a>
-<a href="/datenschutz.html">Privacy policy</a>
+
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Product info</div>
+      <a href="/faq.html">FAQ</a>
+      <a href="/install.html">Installation guide</a>
+      <a href="/guide.html">Guide</a>
+      <a href="/flight-dynamics-explained.html">Flight Dynamics explained</a>
+      <a href="/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/mod-turbine-sound.html">EC135 Turbine Sound</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/download.html">Download / re-download</a>
+      <a href="/contact.html">Contact &amp; support</a>
+      <a href="/promo/">Promo</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket store</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Press and videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: video about our mods (German)</a>
+      <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: three new mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: three helicopter mods (German)</a>
+      <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: three new mods</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135 sound, update 1.49 (German)</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135 sound</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135 sound</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135 sound (German)</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Legal</div>
+      <a href="/">Home page</a>
+      <a href="/impressum.html">Legal notice</a>
+      <a href="/datenschutz.html">Privacy</a>
+      <a href="/agb.html">Terms</a>
+      <a href="/widerruf.html">Cancellation</a>
+      <a href="/withdrawal-form.html" class="k-widerruf">Withdraw from contract</a>
+      <a href="/support.html">Support us &#9749;</a>
+    </div>
+  </div>
+  <p class="k-klein">We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows and Xbox and all names of helicopters, manufacturers, developers, shops and services mentioned on this website are trademarks or names of their respective owners. We mention them only to describe what our products work with and which services we use. FWX SimAviation is an independent third-party developer and is not affiliated with, endorsed by, or sponsored by Microsoft, Asobo Studio, Airbus Helicopters or the other helicopter manufacturers mentioned.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
 </footer>
+<!-- FUSS ENDE -->
+
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");s.setAttribute("data-exclude-search","true");s.setAttribute("data-exclude-hash","true");document.head.appendChild(s);}</script>
 </body>
 </html>

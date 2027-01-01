@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+    <link rel="apple-touch-icon" href="/fwx-logo-256.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weiterleitung zu Stripe - FWX SimAviation</title>
+    <meta name="description" content="Bestätigung vor der Weiterleitung zu Stripe für eine freiwillige Zahlung.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        :root { --accent: #0ea5e9; --gold: #ffcc33; --gold-2: #ff7a1a; }
+        .redirect-box { max-width: 640px; margin: 80px auto 40px; padding: 40px 32px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,204,51,0.35); }
+        .redirect-box h1 { font-size: 1.6rem; margin-bottom: 20px; color: #fff; }
+        .redirect-box p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 14px; }
+        .redirect-box strong { color: #fff; }
+        .btn-row { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+        .btn-primary { display: inline-block; padding: 14px 28px; border-radius: 999px; background: linear-gradient(135deg, #ffcc33, #ff7a1a); color: #000; font-weight: 700; text-decoration: none; font-size: 1rem; border: none; cursor: pointer; }
+        .btn-secondary { display: inline-block; padding: 14px 28px; border-radius: 999px; background: transparent; color: #cbd5e1; font-weight: 600; text-decoration: none; font-size: 1rem; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
+        .btn-primary:hover { opacity: 0.9; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.05); }
+        .amount-display { text-align: center; font-size: 1.8rem; font-weight: 700; color: var(--gold); margin: 12px 0 24px; }
+</style>
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/de/tip-redirect.html">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/tip-redirect.html">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/tip-redirect.html">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/tip-redirect.html">
+<meta property="og:url" content="https://fwx-simaviation.com/de/tip-redirect.html">
+<meta property="og:locale" content="de_DE">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer></script>
+<!-- DATEN ENDE -->
+</head>
+<body>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/de/" aria-label="FWX SimAviation, Startseite"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/de/#uebersicht">Preise</a>
+      <nav class="k-sprachen" aria-label="Sprache"><a href="/tip-redirect.html" hreflang="en" aria-label="Englisch">EN</a><a href="/de/tip-redirect.html" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a></nav>
+    </div>
+  </div>
+</header>
+<!-- KOPF ENDE -->
+
+    <div class="redirect-box">
+        <h1>Du verl&auml;sst fwx-simaviation.com</h1>
+
+        <div class="amount-display" id="amount-display">? &euro;</div>
+
+        <p><strong>Du wirst gleich zu Stripe weitergeleitet</strong> (Stripe Payments Europe Ltd., 1 Grand Canal Street Lower, Dublin 2, Irland), einem unabh&auml;ngigen Zahlungsdienstleister und eigenst&auml;ndigen Verantwortlichen.</p>
+
+        <p>Beim Fortfahren werden deine IP-Adresse, Browser-Metadaten und der ausgew&auml;hlte Betrag an Stripe &uuml;bermittelt. Stripe verarbeitet diese Daten nach eigener Datenschutzerkl&auml;rung: <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener" style="color:#7dd3fc;">stripe.com/de/privacy</a>. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Durchf&uuml;hrung der freiwilligen Zuwendung gem&auml;&szlig; &sect; 516 BGB).</p>
+
+        <p>Es handelt sich um eine freiwillige Zahlung ohne Gegenleistung. Keine steuerlich abzugsf&auml;hige Spende. Keine Rechnung. Die Zahlung ist eine Schenkung (§ 516 BGB). Ein gesetzliches Widerrufsrecht besteht nach unserer Auffassung nicht. Gesetzliche Ansprüche auf Rückzahlung bleiben unberührt. Maximal 100 EUR pro Transaktion.</p>
+
+        <div class="btn-row">
+            <a href="#" id="continue-btn" class="btn-primary">
+                Weiter zu Stripe &rarr;
+            </a>
+            <a href="/de/support.html" class="btn-secondary">
+                Abbrechen
+            </a>
+        </div>
+    </div>
+
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Produktinfo</div>
+      <a href="/de/faq.html">FAQ</a>
+      <a href="/de/install.html">Installationsanleitung</a>
+      <a href="/de/guide.html">Anleitung</a>
+      <a href="/de/flight-dynamics-explained.html">Flight Dynamics erklärt</a>
+      <a href="/de/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/de/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/de/mod-turbine-sound.html">EC135 Turbine Sound</a>
+      <a href="/de/changelog.html">Changelog</a>
+      <a href="/de/download.html">Download und erneuter Download</a>
+      <a href="/de/contact.html">Kontakt und Support</a>
+      <a href="/de/promo/">Promo</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket Shop</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Presse und Videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: Video über unsere Mods</a>
+      <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: die drei neuen Mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: drei Hubschrauber-Mods</a>
+      <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: die drei neuen Mods</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang, Update 1.49</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135-Klang</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135-Klang</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Rechtliches</div>
+      <a href="/de/">Startseite</a>
+      <a href="/de/impressum.html">Impressum</a>
+      <a href="/de/datenschutz.html">Datenschutz</a>
+      <a href="/de/agb.html">AGB</a>
+      <a href="/de/widerruf.html">Widerruf</a>
+      <a href="/de/widerruf-formular.html" class="k-widerruf">Vertrag widerrufen</a>
+      <a href="/de/support.html">Unterstütze uns &#9749;</a>
+    </div>
+  </div>
+  <p class="k-klein">Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows und Xbox sowie alle auf dieser Webseite genannten Namen von Hubschraubern, Herstellern, Entwicklern, Shops und Diensten sind Marken oder Namen ihrer jeweiligen Inhaber. Wir nennen sie nur, um zu beschreiben, womit unsere Produkte funktionieren und welche Dienste wir nutzen. FWX SimAviation ist ein unabhängiger Drittanbieter und ist mit Microsoft, Asobo Studio, Airbus Helicopters und den anderen genannten Hubschrauberherstellern nicht verbunden und wird von ihnen weder unterstützt noch empfohlen noch gesponsert.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
+</footer>
+<!-- FUSS ENDE -->
+
+    <script>
+        (function(){
+            var params = new URLSearchParams(window.location.search);
+            var amount = params.get('amount');
+            var stripeBase = "https://buy.stripe.com/fZu28l6FEg3O5s1b3a2Nq07";
+            var targetUrl = stripeBase;
+            var display = document.getElementById('amount-display');
+            if (amount && /^\d+$/.test(amount)) {
+                var a = parseInt(amount, 10);
+                if (a > 10000) a = 10000;
+                if (a < 100) a = 100;
+                targetUrl = stripeBase + "?prefilled_amount=" + a;
+                display.textContent = (a/100).toFixed(2).replace(".", ",") + " \u20AC";
+            } else {
+                display.textContent = "? \u20AC";
+            }
+            document.getElementById('continue-btn').href = targetUrl;
+        })();
+    </script>
+</body>
+</html>

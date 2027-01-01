@@ -1,45 +1,856 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="300">
-<title>FWX SimAviation: Wir sind gleich wieder da</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:flex;flex-direction:column;background:#0F172A;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.6}
-a{color:#fff;text-underline-offset:3px}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:4px solid #075985}
-.marke{font-weight:700;font-size:20px;white-space:nowrap}
-nav{white-space:nowrap}
-nav a{display:inline-block;padding:8px 6px}
-nav a[aria-current]{font-weight:700;text-decoration:none}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px}
-.inhalt{width:100%;max-width:720px;text-align:center}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.2;margin-bottom:20px;text-wrap:balance}
-p{margin-bottom:24px}
-.knopf{display:inline-block;background:#075985;padding:14px 24px;border-radius:8px;font-weight:600}
-footer{display:flex;justify-content:center;gap:24px;padding:20px 24px;font-size:16px}
-footer a{padding:8px 0}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FWX SimAviation - Hubschrauber-Erweiterungen für den Microsoft Flight Simulator 2024</title>
+<meta name="description" content="Hubschrauber-Erweiterungen für den Microsoft Flight Simulator 2024: Flight Dynamics, Rotor Shadow, Rotor Haptic und EC135 Turbine Sound. Version 2.2.4.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FWX SimAviation">
+<meta property="og:title" content="FWX SimAviation - Hubschrauber-Erweiterungen für den Microsoft Flight Simulator 2024">
+<meta property="og:description" content="Hubschrauber-Erweiterungen für den Microsoft Flight Simulator 2024: Flight Dynamics, Rotor Shadow, Rotor Haptic und EC135 Turbine Sound. Version 2.2.4.">
+<meta property="og:image" content="https://fwx-simaviation.com/og-image.png">
+<link rel="icon" href="/fwx-logo.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/fwx-logo-256.png">
+<style>:root {
+  --bg: #05050a;
+  --bg-alt: #0a0f1f;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.1);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #0ea5e9;
+  --brand-2: #0284c7;
+  --accent: #7dd3fc;
+  --ok: #22c55e;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img, svg { max-width: 100%; display: block; }
+
+.t-hero {
+  min-height: calc(100vh - 56px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 20px 40px;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(14,165,233,0.18), transparent 55%),
+    var(--bg);
+  overflow: hidden;
+}
+.t-hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: url('/hero-bg.webp') center top / 100% auto no-repeat;
+  opacity: 0.66;
+  pointer-events: none;
+}
+.t-hero-inner {
+  position: relative; z-index: 2;
+  max-width: 960px; width: 100%; text-align: center;
+}
+.t-eyebrow {
+  display: inline-block;
+  padding: 7px 16px; margin-bottom: 22px;
+  border-radius: 999px;
+  background: rgba(14,165,233,0.1);
+  border: 1px solid rgba(14,165,233,0.35);
+  color: var(--accent);
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+}
+.t-headline {
+  font-size: clamp(38px, 6.5vw, 72px);
+  line-height: 1.02;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+.t-headline .accent {
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.t-sub {
+  font-size: clamp(16px, 1.7vw, 19px);
+  color: var(--text-dim);
+  max-width: 620px;
+  margin: 0 auto 30px;
+  line-height: 1.55;
+}
+.t-sub strong { color: #fff; font-weight: 700; }
+
+.t-demo {
+  max-width: 820px; margin: 0 auto 30px;
+  border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    0 30px 100px -20px rgba(0,0,0,0.8),
+    0 0 0 1px rgba(14,165,233,0.3);
+  background: #000;
+}
+.t-demo-pad { position: relative; padding-bottom: 56.25%; height: 0; }
+.t-demo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.t-demo-caption {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 13px; color: var(--text-dim);
+  margin: 14px 0 26px;
+}
+.t-demo-caption .live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ok);
+  animation: t-pulse 2s infinite ease-in-out;
+}
+@keyframes t-pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.4;transform:scale(.9);} }
+
+.t-cta-primary {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 22px 40px;
+  font-size: 19px; font-weight: 800;
+  color: #fff;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand) 60%, var(--accent));
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  box-shadow:
+    0 25px 70px -15px rgba(14,165,233,0.7),
+    0 0 0 1px rgba(14,165,233,0.35) inset;
+  transition: transform .15s ease, box-shadow .2s ease;
+  letter-spacing: 0.2px;
+}
+.t-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 32px 80px -15px rgba(14,165,233,0.85), 0 0 0 1px rgba(14,165,233,0.5) inset; }
+.t-cta-primary .old-price { color: rgba(255,255,255,0.55); text-decoration: line-through; font-size: 14px; font-weight: 600; margin-right: -4px; }
+.t-cta-primary .price { font-size: 22px; font-weight: 900; }
+.t-cta-primary .arrow { font-size: 20px; }
+
+.t-cta-below {
+  margin-top: 14px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px; border-radius: 999px;
+  background: rgba(34,197,94,0.1);
+  border: 1px dashed rgba(34,197,94,0.45);
+  color: #86efac;
+  font-size: 13px; font-weight: 600;
+}
+.t-cta-below .shield { font-size: 15px; }
+
+.t-hero-sec {
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.t-hero-sec a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+
+.t-trust-row {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 22px; margin-top: 34px;
+  color: var(--text-dim); font-size: 14px;
+}
+.t-trust-item { display: inline-flex; align-items: center; gap: 8px; }
+.t-trust-item .icon { color: var(--accent); font-size: 16px; }
+.t-trust-item strong { color: #fff; font-weight: 700; }
+.t-stars { color: #f59e0b; letter-spacing: 2px; font-size: 17px; }
+
+.t-press {
+  margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 26px;
+}
+.t-press-label {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 14px;
+}
+.t-press-quotes {
+  display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;
+  font-size: 14px;
+}
+.t-press-quotes a {
+  color: var(--text-dim); font-style: italic; max-width: 340px;
+}
+.t-press-quotes a:hover { color: #fff; }
+.t-press-quotes strong { color: var(--accent); font-style: normal; font-weight: 600; }
+
+.t-section {
+  padding: 90px 20px 70px;
+  background: linear-gradient(180deg, var(--bg), var(--bg-alt));
+  border-top: 1px solid var(--border);
+}
+.t-section-head { text-align: center; max-width: 680px; margin: 0 auto 50px; }
+.t-section-head h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900; color: #fff;
+  margin-bottom: 12px; letter-spacing: -0.02em;
+}
+.t-section-head p { color: var(--text-dim); font-size: 16px; }
+
+.t-cards {
+  display: grid; gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  max-width: 1080px; margin: 0 auto;
+}
+.t-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 26px;
+}
+.t-card.popular {
+  border-color: rgba(14,165,233,0.5);
+  box-shadow: 0 25px 70px -20px rgba(14,165,233,0.45);
+  transform: translateY(-8px);
+}
+.t-card .popular-tag {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  color: #fff; font-size: 11px; font-weight: 800;
+  padding: 6px 14px; border-radius: 999px;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 20px -6px rgba(14,165,233,0.6);
+}
+.t-card .t-tag {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700;
+  margin-bottom: 8px;
+}
+.t-card h3 {
+  font-size: 21px; font-weight: 800; color: #fff;
+  margin-bottom: 8px;
+}
+.t-card .t-tagline {
+  font-size: 14px; color: var(--text-dim);
+  margin-bottom: 18px; min-height: 38px;
+}
+.t-card .t-price {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 18px;
+}
+.t-card .t-price .big {
+  font-size: 42px; font-weight: 900; color: #fff;
+  line-height: 1;
+}
+.t-card .t-price .old {
+  color: var(--text-muted); text-decoration: line-through;
+  font-size: 15px;
+}
+.t-card ul {
+  list-style: none; margin: 0 0 22px; padding: 0;
+  font-size: 14px; color: var(--text-dim);
+}
+.t-card ul li {
+  padding: 7px 0 7px 22px;
+  position: relative;
+}
+.t-card ul li::before {
+  content: "✓"; color: var(--ok);
+  position: absolute; left: 0; font-weight: 800;
+}
+.t-card .t-buy {
+  display: block; text-align: center;
+  padding: 15px 20px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  color: #fff; font-weight: 800; font-size: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.t-card.popular .t-buy {
+  box-shadow: 0 15px 45px -10px rgba(14,165,233,0.55);
+}
+.t-card .t-buy:hover { filter: brightness(1.1); }
+.t-card .t-refund-note {
+  text-align: center; margin-top: 12px;
+  font-size: 12px; color: var(--text-muted);
+}
+
+.t-card .t-two-col { display: grid; gap: 0 30px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .t-card .t-two-col { grid-template-columns: 1fr 1fr; } }
+.t-card .t-two-col ul { margin-bottom: 10px; }
+.t-card .t-desc {
+  font-size: 13px; color: var(--text-dim); line-height: 1.55;
+  text-align: center; max-width: 760px; margin: 6px auto 18px;
+}
+.t-card .t-desc p { margin: 0 0 6px; }
+.t-card ul.t-hooks li a {
+  color: var(--text-dim); text-decoration: none;
+  border-bottom: 1px dotted rgba(148,163,184,0.55);
+}
+.t-card ul.t-hooks li a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.t-pilot {
+  padding: 80px 20px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.t-pilot-inner {
+  max-width: 900px; margin: 0 auto;
+  text-align: center;
+}
+.t-pilot h2 {
+  font-size: clamp(26px, 4vw, 36px);
+  color: #fff; font-weight: 900;
+  margin-bottom: 20px;
+}
+.t-pilot p {
+  color: var(--text-dim); font-size: 17px; line-height: 1.7;
+  max-width: 680px; margin: 0 auto 14px;
+}
+.t-pilot .sig {
+  margin-top: 22px; color: var(--accent); font-weight: 700;
+  font-size: 15px;
+}
+
+.t-guarantee {
+  padding: 70px 20px;
+  background: linear-gradient(180deg, var(--bg-alt), var(--bg));
+  text-align: center;
+}
+.t-guarantee-card {
+  max-width: 640px; margin: 0 auto;
+  background: rgba(34,197,94,0.05);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 20px;
+  padding: 40px 30px;
+}
+.t-guarantee-card .big-shield { font-size: 48px; margin-bottom: 16px; }
+.t-guarantee-card h2 {
+  color: #fff; font-size: 24px; font-weight: 800; margin-bottom: 14px;
+}
+.t-guarantee-card p {
+  color: var(--text-dim); font-size: 15px; line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.t-mobile-cta {
+  display: none;
+}
+@media (max-width: 720px) {
+  .t-mobile-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: fixed; bottom: 14px; left: 14px; right: 14px; z-index: 90;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, var(--brand-2), var(--brand));
+    border-radius: 999px;
+    color: #fff; font-weight: 800; font-size: 14px;
+    box-shadow: 0 25px 60px -15px rgba(14,165,233,0.7),
+                0 0 0 1px rgba(255,255,255,0.15) inset;
+  }
+  .t-mobile-cta .label { display: flex; flex-direction: column; text-align: left; }
+  .t-mobile-cta .label .sub { font-size: 10px; opacity: 0.85; letter-spacing: 0.5px; }
+  .t-mobile-cta .price { font-size: 16px; font-weight: 900; }
+  .t-hero { padding-bottom: 120px; }
+  .t-headline { font-size: 40px; }
+  .t-card.popular { transform: none; }
+
+}
+
+@media (max-width: 500px) {
+  .t-headline { font-size: 36px; line-height: 1.05; }
+  .t-cta-primary { padding: 18px 26px; font-size: 16px; }
+  .t-trust-row { gap: 14px; font-size: 13px; }
+}
 </style>
+
+<style>.p-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-top:26px; }
+.p-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+          padding:22px; display:flex; flex-direction:column; }
+.p-card h3 { font-size:17px; margin-bottom:6px; }
+.p-card .p-desc { color:var(--text-dim); font-size:14px; flex:1; margin-bottom:16px; }
+.p-price { font-size:26px; font-weight:800; color:var(--accent); margin-bottom:12px; letter-spacing:-0.5px; }
+.p-price small { display:block; font-size:13px; font-weight:500; color:var(--text-dim); letter-spacing:0; }
+.p-buy { display:block; text-align:center; background:var(--brand); color:#fff; font-weight:700;
+         padding:11px 18px; border-radius:10px; font-size:14px; }
+.p-buy:hover { background:var(--brand-2); }
+.p-buy.p-soon { background:rgba(255,255,255,0.06); color:var(--text-muted); cursor:default;
+                border:1px dashed var(--border); }
+.p-tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+         color:var(--brand); border:1px solid var(--brand); border-radius:999px; padding:2px 9px; margin-bottom:10px; }
+.v-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px; }
+.v-type { font-size:15px; font-weight:700; margin:26px 0 2px; color:var(--text); }
+.v-box { position:relative; aspect-ratio:16/9; background:var(--bg-alt); border:1px solid var(--border);
+         border-radius:10px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.v-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.v-ph { text-align:center; color:var(--text-muted); font-size:12px; padding:12px; }
+.v-ph strong { display:block; color:var(--text-dim); font-size:13px; margin-bottom:4px; }
+.v-label { font-size:12px; font-weight:700; color:var(--text-dim); margin-bottom:5px; letter-spacing:0.4px; }
+.v-single { max-width:820px; }
+
+.v-grid { display:grid; grid-template-columns:1fr; gap:16px; margin:16px auto 0; max-width:1040px; align-items:start; }
+.v-grid figure { margin:0; }
+.v-grid figcaption { margin-top:7px; font-size:13px; color:var(--text-muted); line-height:1.5; text-align:center; }
+.v-grid-2 { max-width:700px; }
+@media (min-width:700px)  { .v-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:1000px) { .v-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+                            .v-grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.v-grid.v-grid-1 { grid-template-columns:1fr; max-width:720px; }
+@media (min-width:700px)  { .v-grid.v-grid-1 { grid-template-columns:1fr; } }
+@media (min-width:1000px) { .v-grid.v-grid-1 { grid-template-columns:1fr; } }
+.g-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:16px; }
+.g-grid figure { margin:0; }
+.g-grid img { border-radius:10px; border:1px solid var(--border); width:100%; }
+.g-grid figcaption { font-size:12px; color:var(--text-muted); margin-top:5px; }
+
+.panel-grid { display:grid; grid-template-columns:1fr; gap:18px; margin:16px auto 0; max-width:1080px; align-items:start; }
+.panel-grid figure { margin:0; }
+.panel-grid img { display:block; width:100%; height:auto; object-fit:contain; margin:0 auto;
+                  border:1px solid var(--border); border-radius:12px; background:var(--bg-alt); }
+.panel-grid figcaption { margin-top:8px; font-size:13px; color:var(--text-muted); line-height:1.5; text-align:center; }
+.panel-grid img[src$="overview.jpg"] { max-width:683px; }
+.panel-grid img[src$="hover.png"]    { max-width:641px; }
+.panel-grid img[src$="motion.png"]   { max-width:640px; }
+.panel-grid img[src$="rotor.jpg"]    { max-width:644px; }
+.panel-grid img[src$="strength.jpg"] { max-width:649px; }
+.panel-grid img[src$="profile.jpg"]  { max-width:652px; }
+.panel-landscape { margin-top:26px; }
+@media (min-width:700px)  { .panel-grid.panel-portrait, .panel-grid.panel-landscape { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:1000px) { .panel-grid.panel-portrait, .panel-grid.panel-landscape { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+.icon-box { position:relative; aspect-ratio:1/1; width:100%; max-width:240px; margin:16px auto 0;
+            background:var(--bg-alt); border:1px solid var(--border); border-radius:12px;
+            display:flex; align-items:center; justify-content:center; }
+.icon-ph { text-align:center; color:var(--text-muted); font-size:12px; padding:12px; }
+.icon-ph strong { display:block; color:var(--text-dim); font-size:13px; margin-bottom:4px; }
+.f-list { list-style:none; margin-top:12px; }
+.f-list li { padding:7px 0 7px 22px; position:relative; color:var(--text-dim); font-size:14px;
+             border-bottom:1px solid rgba(255,255,255,0.05); }
+.f-list li:before { content:"\2022"; position:absolute; left:6px; color:var(--brand); font-weight:700; }
+.note { background:var(--card); border:1px solid var(--border); border-left:3px solid var(--brand);
+        border-radius:10px; padding:16px 18px; margin-top:20px; color:var(--text-dim); font-size:14px; }
+@media (max-width:640px){ .v-pair { grid-template-columns:1fr; } }
+</style>
+
+<style>html { scroll-behavior: smooth; }
+.t-section[id] { scroll-margin-top: 80px; }
+.p-card.p-link { cursor:pointer; transition:border-color .15s ease, transform .15s ease; }
+.p-card.p-link:hover { border-color:var(--brand); transform:translateY(-3px); }
+.p-card .p-jump { font-size:13px; font-weight:700; color:var(--brand); margin-top:12px; }
+.p-bundles { border-top:1px solid var(--border); }
+.prod-inner { max-width:820px; margin:0 auto; }
+.prod-inner h2 { font-size:clamp(24px,3.4vw,34px); font-weight:900; color:#fff; margin-bottom:6px; letter-spacing:-0.02em; }
+.prod-kind { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:8px; }
+.prod-text { color:var(--text-dim); font-size:16px; line-height:1.7; margin-bottom:22px; }
+.prod-meta { font-size:12px; color:var(--text-muted); margin-top:10px; }
+.prod-buy { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:18px; }
+.prod-price { font-size:28px; font-weight:800; color:var(--accent); letter-spacing:-0.5px; }
+.prod-buy .p-buy { min-width:220px; }
+.backlink { display:inline-block; margin-top:26px; padding:11px 20px; border-radius:999px;
+            border:1px solid var(--border); background:var(--card); color:var(--text-dim);
+            font-size:13px; font-weight:700; }
+.backlink:hover { color:#fff; border-color:var(--brand); }
+</style>
+
+<style>
+.pk-wrap { max-width:1000px; margin:0 auto; overflow-x:auto; }
+.pk-table { width:100%; border-collapse:collapse; font-size:14px; min-width:560px; }
+.pk-table th, .pk-table td { border-bottom:1px solid var(--border); padding:9px 8px; text-align:center; color:var(--text-dim); }
+.pk-table th { color:#fff; font-size:12px; letter-spacing:0.4px; }
+.pk-table td:first-child, .pk-table th:first-child { text-align:left; }
+.pk-table td:first-child a { color:var(--accent); font-weight:700; }
+.pk-yes { color:var(--ok); font-weight:800; }
+@media (max-width:600px) { .pk-table { min-width:0; font-size:11px; } .pk-table th, .pk-table td { padding:7px 3px; } .pk-table th { font-size:10px; letter-spacing:0; } }
+.pk-fit { max-width:1000px; margin:22px auto 0; color:var(--text-dim); font-size:15px; line-height:1.7; }
+.pk-fit a { color:var(--accent); font-weight:700; }
+.pk-common { max-width:1000px; margin:14px auto 0; color:var(--text-muted); font-size:13px; line-height:1.6; }
+.prod-contains { font-size:14px; font-weight:700; color:var(--accent); margin:0 0 14px; }
+.prod-note { background:rgba(245,158,11,0.09); border:1px solid rgba(245,158,11,0.45); border-left:4px solid #f59e0b;
+             border-radius:10px; padding:12px 16px; color:#fcd34d; font-size:14px; line-height:1.6; margin:0 0 18px; }
+.prod-pl { margin-top:14px; font-size:14px; text-align:center; }
+.prod-pl a { color:var(--accent); font-weight:700; }
+</style>
+<style>@media (max-width:600px) {
+}
+</style>
+<style>.hero-mark { --h:182px; display:flex; align-items:center; justify-content:center; gap:calc(var(--h)*0.12); margin:0 auto max(26px, calc((100vh - 575px) / 3)); }
+.hero-logo { display:block; width:var(--h); height:var(--h); flex:none; filter:drop-shadow(0 0 22px rgba(14,165,233,0.55)); }
+.hero-word { display:flex; flex-direction:column; justify-content:center; height:var(--h); text-align:left; }
+.hero-fwx { font-size:calc(var(--h)*0.92); line-height:0.74; font-weight:900; letter-spacing:calc(var(--h)*0.03); color:#fff; }
+.hero-sim { font-size:calc(var(--h)*0.18); line-height:1; font-weight:600; letter-spacing:calc(var(--h)*0.05); color:var(--brand); text-transform:uppercase; margin-top:calc(var(--h)*0.12); }
+@media (max-width:900px) { .hero-mark { --h:112px; margin-bottom:max(26px, calc((100vh - 390px) / 3)); } }
+@media (max-width:600px) { .hero-mark { --h:63px; margin-bottom:max(26px, calc((100vh - 440px) / 3)); } }
+
+.hero-banner { display:block; width:620px; max-width:90%; height:auto; margin:0 auto max(26px, calc((100vh - 599px) / 3)); transform:translateX(1.17%); }
+@media (max-width:900px) { .hero-banner { width:420px; margin-bottom:max(26px, calc((100vh - 393px) / 3)); } }
+@media (max-width:600px) { .hero-banner { width:300px; margin-bottom:max(26px, calc((100vh - 477px) / 3)); } }
+
+.p-vat { font-size: 13px; line-height: 1.45; color: var(--text-dim); margin: 0; flex: 1 1 100%; }
+.p-vat a { color: var(--accent); text-decoration: underline; }
+</style>
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");s.setAttribute("data-exclude-search","true");s.setAttribute("data-exclude-hash","true");document.head.appendChild(s);}</script>
+<link rel="stylesheet" href="/video.css">
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/de/">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/">
+<meta property="og:url" content="https://fwx-simaviation.com/de/">
+<meta property="og:locale" content="de_DE">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer></script>
+<!-- DATEN ENDE -->
 </head>
 <body>
-<header>
-<span class="marke">FWX SimAviation</span>
-<nav aria-label="Sprache"><a href="/" lang="en">EN</a> | <a href="/de/" aria-current="true">DE</a></nav>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/de/" aria-label="FWX SimAviation, Startseite"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/de/#uebersicht">Preise</a>
+      <nav class="k-sprachen" aria-label="Sprache"><a href="/" hreflang="en" aria-label="Englisch">EN</a><a href="/de/" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a></nav>
+    </div>
+  </div>
 </header>
-<main>
-<div class="inhalt">
-<h1>Wir sind gleich wieder da</h1>
-<p>Wir aktualisieren gerade unsere Webseite. In etwa einer Stunde sind wir wieder erreichbar, voraussichtlich ab 21:05 Uhr.</p>
-<p><a class="knopf" href="/download.html">Schon gekauft? Hier geht es zu deinem Download</a></p>
-<p>Fragen? <a style="white-space:nowrap" href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a></p>
+<!-- KOPF ENDE -->
+
+<header class="t-hero">
+  <div class="t-hero-inner">
+    <img src="/fwx-simaviation-banner.png?v=2" alt="FWX SimAviation" class="hero-banner" width="1500" height="500">
+    <h1 class="t-headline">Erweiterungen für den Microsoft Flight Simulator</h1>
+    <p class="t-sub">Hubschrauber-Erweiterungen für den Microsoft Flight Simulator 2024: Flight Dynamics, Rotor Shadow, Rotor Haptic und EC135 Turbine Sound.</p>
+    <p class="t-sub"><strong>Nur für Windows-PC mit Microsoft Flight Simulator 2024. Nicht für Xbox.</strong></p>
+  </div>
+</header>
+
+<section class="t-section" id="uebersicht">
+  <div class="t-section-head"><h2>Was ist drin?</h2>
+    <p>Acht Pakete, vier Produkte. Die Tabelle zeigt, was in welchem Paket enthalten ist.</p></div>
+  <div class="pk-wrap">
+    <table class="pk-table">
+      <tr><th>Paket</th><th>Flight Dynamics</th><th>Rotor Shadow</th><th>Rotor Haptic</th><th>EC135 Turbine Sound</th><th>PDF</th></tr>
+      <tr><td><a href="#bundle-all-in-one">FWX Helicopter All-in-One Bundle</a></td><td><span class="pk-yes">&#10003;</span></td><td><span class="pk-yes">&#10003;</span></td><td><span class="pk-yes">&#10003;</span></td><td><span class="pk-yes">&#10003;</span></td><td><span class="pk-yes">&#10003;</span></td></tr>
+      <tr><td><a href="#bundle-dynamics-shadow-haptic">FWX Heli Flight Dynamics &amp; Rotor Effects</a></td><td><span class="pk-yes">&#10003;</span></td><td><span class="pk-yes">&#10003;</span></td><td><span class="pk-yes">&#10003;</span></td><td>–</td><td><span class="pk-yes">&#10003;</span></td></tr>
+      <tr><td><a href="#bundle-dynamics-shadow">FWX Heli Flight Dynamics &amp; Rotor Shadow</a></td><td><span class="pk-yes">&#10003;</span></td><td><span class="pk-yes">&#10003;</span></td><td>–</td><td>–</td><td><span class="pk-yes">&#10003;</span></td></tr>
+      <tr><td><a href="#flight-dynamics">FWX Helicopter Flight Dynamics</a></td><td><span class="pk-yes">&#10003;</span></td><td>–</td><td>–</td><td>–</td><td><span class="pk-yes">&#10003;</span></td></tr>
+      <tr><td><a href="#bundle-sound-haptic">FWX EC135 Sound &amp; Haptic Bundle</a></td><td>–</td><td>–</td><td><span class="pk-yes">&#10003;</span></td><td><span class="pk-yes">&#10003;</span></td><td>–</td></tr>
+      <tr><td><a href="#rotor-shadow">FWX Helicopter Rotor Shadow Mod</a></td><td>–</td><td><span class="pk-yes">&#10003;</span></td><td>–</td><td>–</td><td>–</td></tr>
+      <tr><td><a href="#rotor-blade-haptic">FWX Helicopter Rotor Haptic Mod</a></td><td>–</td><td>–</td><td><span class="pk-yes">&#10003;</span></td><td>–</td><td>–</td></tr>
+      <tr><td><a href="#turbine-sound">FWX EC135 Turbine Sound Enhancement Mod</a></td><td>–</td><td>–</td><td>–</td><td><span class="pk-yes">&#10003;</span></td><td>–</td></tr>
+    </table>
+  </div>
+  <p class="pk-fit"><strong>Welches Paket passt zu dir?</strong><br>
+    Du willst alles? → <a href="#bundle-all-in-one">FWX Helicopter All-in-One Bundle</a><br>
+    Du fliegst verschiedene Hubschrauber? → <a href="#bundle-dynamics-shadow-haptic">FWX Heli Flight Dynamics &amp; Rotor Effects</a><br>
+    Du hast schon das EC135 Sound &amp; Haptic Bundle? → <a href="#bundle-dynamics-shadow">FWX Heli Flight Dynamics &amp; Rotor Shadow</a><br>
+    Du fliegst vor allem die EC135? → <a href="#bundle-sound-haptic">FWX EC135 Sound &amp; Haptic Bundle</a></p>
+  <p class="pk-common">Für alle Pakete gilt: ein Installer für den Microsoft Flight Simulator 2024 aus dem Microsoft Store oder von Steam. Bedient wird alles im FWX Control Center im Simulator – jedes Produkt mit eigenem Reiter, dazu ein Hilfe-Reiter mit Doktorhut, mit Anleitung und Handbuch. Rotor Haptic braucht einen Körperschallwandler.</p>
+</section>
+
+<section class="t-section p-bundles" id="bundles">
+  <div class="t-section-head"><h2>Pakete</h2>
+    <p>Mehrere Produkte in einem Paket, mit einem Installer. Ein Klick führt zur Beschreibung.</p></div>
+  <div class="p-grid">
+  <a class="p-card p-link" href="#bundle-all-in-one">
+    <h3>FWX Helicopter All-in-One Bundle</h3>
+    <div class="p-desc">Enthält: Flight Dynamics, Rotor Shadow, Rotor Haptic und EC135 Turbine Sound.</div>
+    <div class="p-price">39,48 &euro;<small>in der EU inkl. MwSt.</small></div>
+    <div class="p-jump">Beschreibung ansehen &#8595;</div>
+  </a>
+  <a class="p-card p-link" href="#bundle-dynamics-shadow-haptic">
+    <h3>FWX Heli Flight Dynamics &amp; Rotor Effects</h3>
+    <div class="p-desc">Enthält: Flight Dynamics, Rotor Shadow und Rotor Haptic.</div>
+    <div class="p-price">32,49 &euro;<small>in der EU inkl. MwSt.</small></div>
+    <div class="p-jump">Beschreibung ansehen &#8595;</div>
+  </a>
+  <a class="p-card p-link" href="#bundle-dynamics-shadow">
+    <h3>FWX Heli Flight Dynamics &amp; Rotor Shadow</h3>
+    <div class="p-desc">Enthält: Flight Dynamics und Rotor Shadow.</div>
+    <div class="p-price">24,49 &euro;<small>in der EU inkl. MwSt.</small></div>
+    <div class="p-jump">Beschreibung ansehen &#8595;</div>
+  </a>
+  <a class="p-card p-link" href="#bundle-sound-haptic">
+    <h3>FWX EC135 Sound &amp; Haptic Bundle</h3>
+    <div class="p-desc">Enthält: EC135 Turbine Sound und Rotor Haptic.</div>
+    <div class="p-price">17,99 &euro;<small>in der EU inkl. MwSt.</small></div>
+    <div class="p-jump">Beschreibung ansehen &#8595;</div>
+  </a>
 </div>
-</main>
-<footer>
-<a href="/de/impressum.html">Impressum</a>
-<a href="/de/datenschutz.html">Datenschutz</a>
+</section>
+<section class="t-section" id="all-helicopters">
+  <div class="t-section-head"><h2>Für alle Hubschrauber</h2>
+    <p>Flight Dynamics und Rotor Haptic wirken auf jeden Hubschrauber, Rotor Shadow auf sieben unterstützte Typen. Ein Klick führt zur Beschreibung.</p></div>
+  <div class="p-grid">
+  <a class="p-card p-link" href="#flight-dynamics">
+    <h3>FWX Helicopter Flight Dynamics</h3>
+    <div class="p-desc">Zusätzliche Bewegungen im Schwebe- und Vorwärtsflug, getrennt einstellbar, für jeden Hubschrauber. Werksprofile für zehn Typen.</div>
+    <div class="p-price">19,99 &euro;<small>in der EU inkl. MwSt.</small></div>
+    <div class="p-jump">Beschreibung ansehen &#8595;</div>
+  </a>
+  <a class="p-card p-link" href="#rotor-shadow">
+    <h3>FWX Helicopter Rotor Shadow Mod</h3>
+    <div class="p-desc">Der drehende Rotorschatten auf sieben Typen, bei denen der Simulator ihn ab einer bestimmten Rotordrehzahl nicht mehr darstellt.</div>
+    <div class="p-price">10,99 &euro;<small>in der EU inkl. MwSt.</small></div>
+    <div class="p-jump">Beschreibung ansehen &#8595;</div>
+  </a>
+  <a class="p-card p-link" href="#rotor-blade-haptic">
+    <h3>FWX Helicopter Rotor Haptic Mod</h3>
+    <div class="p-desc">Jeder einzelne Blattdurchgang als Vibration, für jeden Hubschrauber. Braucht einen Körperschallwandler.</div>
+    <div class="p-price">10,49 &euro;<small>in der EU inkl. MwSt.</small></div>
+    <div class="p-jump">Beschreibung ansehen &#8595;</div>
+  </a>
+</div>
+</section>
+<section class="t-section" id="for-the-ec135">
+  <div class="t-section-head"><h2>Nur für die EC135</h2>
+    <p>Für die EC135 im Microsoft Flight Simulator 2024 gemacht. Ein Klick führt zur Beschreibung.</p></div>
+  <div class="p-grid">
+  <a class="p-card p-link" href="#turbine-sound">
+    <h3>FWX EC135 Turbine Sound Enhancement Mod</h3>
+    <div class="p-desc">Aufgenommener Turbinenklang für die EC135, im Cockpit und von außen.</div>
+    <div class="p-price">11,99 &euro;<small>in der EU inkl. MwSt.</small></div>
+    <div class="p-jump">Beschreibung ansehen &#8595;</div>
+  </a>
+</div>
+</section>
+<section class="t-section" id="bundle-all-in-one">
+  <div class="prod-inner">
+    <div class="prod-kind">Paket</div>
+    <h2>FWX Helicopter All-in-One Bundle</h2>
+    <p class="prod-contains">Enthält: Flight Dynamics, Rotor Shadow, Rotor Haptic, EC135 Turbine Sound · PDF-Handbuch</p>
+    <p class="prod-text">Alles in einem Paket: Das FWX Helicopter All-in-One Bundle vereint Heli Flight Dynamics, Rotor Shadow, Rotor Haptic und den EC135 Turbine Sound Enhancement Mod. Ein einziger Installer richtet alles ein, alle Mods starten automatisch mit dem Simulator. Bedient wird alles zentral im FWX Control Center im Simulator: jedes Produkt mit eigenem Reiter, dazu ein gemeinsamer Hilfe-Reiter mit Anleitung und Handbuch.</p>
+    <p class="prod-text">Flight Dynamics und Rotor Haptic wirken auf jeden Hubschrauber, Rotor Shadow auf die sieben unterstützten Typen, der Turbine Sound auf die EC135. Das Handbuch liegt zusätzlich als PDF auf Englisch und Deutsch bei.</p>
+    <p class="prod-note">Wichtig beim Update: Eigene Profile ab Version 2.2.0 bleiben erhalten. Nur Profile aus Versionen vor 2.2.0 werden entfernt; lege sie mit SAVE PROFILE neu an.</p>
+    <div class="icon-box" style="display:none"></div>
+    <p class="prod-meta">Version 2.2.4 (01.01.2027)</p>
+    <div class="prod-buy">
+      <span class="prod-price">39,48 &euro;</span>
+      <p class="p-vat">Voraussetzung: Windows-PC mit Microsoft Flight Simulator 2024, nicht für Xbox. Rotor Haptic braucht einen Körperschallwandler. EC135 Turbine Sound wirkt nur auf die kostenlose EC135 des Simulators (Local Legend 21). Rotor Shadow wirkt auf sieben Hubschraubertypen. Es gelten die gesetzlichen Mängelrechte für digitale Produkte. Notwendige Aktualisierungen stellen wir kostenlos bereit.</p>
+      <p class="p-vat">Endpreis. Für Käufer in der EU inkl. MwSt.; außerhalb der EU fällt keine deutsche Umsatzsteuer an, der Preis bleibt gleich. Digitaler Download, keine Versandkosten. Verkäufer: Elmar Lahnstein, FWX SimAviation. Es gelten unsere <a href="/de/agb.html">AGB</a> und die <a href="/de/widerruf.html">Widerrufsbelehrung</a> auf fwx-simaviation.com. Lieferländer im eigenen Shop: Deutschland, EU, Schweiz, Norwegen, Island, USA, Kanada, Japan, Australien, Neuseeland, Singapur, Hongkong, Südafrika, Jersey und Guernsey, ausgenommen einige Gebiete wie Kanaren, Grönland oder Puerto Rico (<a href="/de/agb.html">Liste in den AGB, § 2</a>). In allen anderen Ländern kaufst du bei SimMarket. Zahlung per Karte, Apple Pay, Google Pay, PayPal, Link, Amazon Pay, Klarna, EPS und Bancontact, je nach Land und Gerät. <a href="/de/widerruf-formular.html">Vertrag widerrufen</a></p>
+      <a href="#kauf-hinweis-all-in-one" role="button" data-kauf="all-in-one" class="p-buy">Zur Bestellung</a>
+      <noscript><p class="p-vat" id="kauf-hinweis-all-in-one">Für den Kauf wird JavaScript benötigt. Bitte schalte es ein oder schreib an <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</p></noscript>
+    </div>
+    <a class="backlink" href="#bundles">Zurück zur Übersicht</a>
+  </div>
+</section>
+<section class="t-section" id="bundle-dynamics-shadow-haptic">
+  <div class="prod-inner">
+    <div class="prod-kind">Paket</div>
+    <h2>FWX Heli Flight Dynamics &amp; Rotor Effects</h2>
+    <p class="prod-contains">Enthält: Flight Dynamics, Rotor Shadow, Rotor Haptic · PDF-Handbuch</p>
+    <p class="prod-text">Flight Dynamics, Rotor Shadow und Rotor Haptic in einem Paket, mit einem Installer. Bedient wird alles im FWX Control Center im Simulator, jedes Produkt mit eigenem Reiter.</p>
+    <p class="prod-text">Flight Dynamics und Rotor Haptic wirken auf jeden Hubschrauber, Rotor Shadow auf die sieben unterstützten Typen. Das Handbuch liegt zusätzlich als PDF auf Englisch und Deutsch bei.</p>
+    <p class="prod-note">Wichtig beim Update: Eigene Profile ab Version 2.2.0 bleiben erhalten. Nur Profile aus Versionen vor 2.2.0 werden entfernt; lege sie mit SAVE PROFILE neu an.</p>
+    <div class="icon-box" style="display:none"></div>
+    <p class="prod-meta">Version 2.2.4 (01.01.2027)</p>
+    <div class="prod-buy">
+      <span class="prod-price">32,49 &euro;</span>
+      <p class="p-vat">Voraussetzung: Windows-PC mit Microsoft Flight Simulator 2024, nicht für Xbox. Rotor Haptic braucht einen Körperschallwandler. Rotor Shadow wirkt auf sieben Hubschraubertypen. Es gelten die gesetzlichen Mängelrechte für digitale Produkte. Notwendige Aktualisierungen stellen wir kostenlos bereit.</p>
+      <p class="p-vat">Endpreis. Für Käufer in der EU inkl. MwSt.; außerhalb der EU fällt keine deutsche Umsatzsteuer an, der Preis bleibt gleich. Digitaler Download, keine Versandkosten. Verkäufer: Elmar Lahnstein, FWX SimAviation. Es gelten unsere <a href="/de/agb.html">AGB</a> und die <a href="/de/widerruf.html">Widerrufsbelehrung</a> auf fwx-simaviation.com. Lieferländer im eigenen Shop: Deutschland, EU, Schweiz, Norwegen, Island, USA, Kanada, Japan, Australien, Neuseeland, Singapur, Hongkong, Südafrika, Jersey und Guernsey, ausgenommen einige Gebiete wie Kanaren, Grönland oder Puerto Rico (<a href="/de/agb.html">Liste in den AGB, § 2</a>). In allen anderen Ländern kaufst du bei SimMarket. Zahlung per Karte, Apple Pay, Google Pay, PayPal, Link, Amazon Pay, Klarna, EPS und Bancontact, je nach Land und Gerät. <a href="/de/widerruf-formular.html">Vertrag widerrufen</a></p>
+      <a href="#kauf-hinweis-fd-rotor-effects" role="button" data-kauf="fd-rotor-effects" class="p-buy">Zur Bestellung</a>
+      <noscript><p class="p-vat" id="kauf-hinweis-fd-rotor-effects">Für den Kauf wird JavaScript benötigt. Bitte schalte es ein oder schreib an <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</p></noscript>
+    </div>
+    <a class="backlink" href="#bundles">Zurück zur Übersicht</a>
+  </div>
+</section>
+<section class="t-section" id="bundle-dynamics-shadow">
+  <div class="prod-inner">
+    <div class="prod-kind">Paket</div>
+    <h2>FWX Heli Flight Dynamics &amp; Rotor Shadow</h2>
+    <p class="prod-contains">Enthält: Flight Dynamics, Rotor Shadow · PDF-Handbuch</p>
+    <p class="prod-text">Flight Dynamics und Rotor Shadow in einem Paket, mit einem Installer. Bedient wird alles im FWX Control Center im Simulator, jedes Produkt mit eigenem Reiter.</p>
+    <p class="prod-text">Flight Dynamics wirkt auf jeden Hubschrauber, Rotor Shadow auf die sieben unterstützten Typen. Das Handbuch liegt zusätzlich als PDF auf Englisch und Deutsch bei.</p>
+    <p class="prod-text"><strong>Upgrade:</strong> Du hast schon das EC135 Sound &amp; Haptic Bundle? Mit diesem Paket ergänzt du Flight Dynamics und Rotor Shadow.</p>
+    <p class="prod-note">Wichtig beim Update: Eigene Profile ab Version 2.2.0 bleiben erhalten. Nur Profile aus Versionen vor 2.2.0 werden entfernt; lege sie mit SAVE PROFILE neu an.</p>
+    <div class="icon-box" style="display:none"></div>
+    <p class="prod-meta">Version 2.2.4 (01.01.2027)</p>
+    <div class="prod-buy">
+      <span class="prod-price">24,49 &euro;</span>
+      <p class="p-vat">Voraussetzung: Windows-PC mit Microsoft Flight Simulator 2024, nicht für Xbox. Rotor Shadow wirkt auf sieben Hubschraubertypen. Es gelten die gesetzlichen Mängelrechte für digitale Produkte. Notwendige Aktualisierungen stellen wir kostenlos bereit.</p>
+      <p class="p-vat">Endpreis. Für Käufer in der EU inkl. MwSt.; außerhalb der EU fällt keine deutsche Umsatzsteuer an, der Preis bleibt gleich. Digitaler Download, keine Versandkosten. Verkäufer: Elmar Lahnstein, FWX SimAviation. Es gelten unsere <a href="/de/agb.html">AGB</a> und die <a href="/de/widerruf.html">Widerrufsbelehrung</a> auf fwx-simaviation.com. Lieferländer im eigenen Shop: Deutschland, EU, Schweiz, Norwegen, Island, USA, Kanada, Japan, Australien, Neuseeland, Singapur, Hongkong, Südafrika, Jersey und Guernsey, ausgenommen einige Gebiete wie Kanaren, Grönland oder Puerto Rico (<a href="/de/agb.html">Liste in den AGB, § 2</a>). In allen anderen Ländern kaufst du bei SimMarket. Dieses Paket gibt es dort nicht einzeln. Zahlung per Karte, Apple Pay, Google Pay, PayPal, Link, Amazon Pay, Klarna, EPS und Bancontact, je nach Land und Gerät. <a href="/de/widerruf-formular.html">Vertrag widerrufen</a></p>
+      <a href="#kauf-hinweis-fd-shadow" role="button" data-kauf="fd-shadow" class="p-buy">Zur Bestellung</a>
+      <noscript><p class="p-vat" id="kauf-hinweis-fd-shadow">Für den Kauf wird JavaScript benötigt. Bitte schalte es ein oder schreib an <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</p></noscript>
+    </div>
+    <a class="backlink" href="#bundles">Zurück zur Übersicht</a>
+  </div>
+</section>
+<section class="t-section" id="bundle-sound-haptic">
+  <div class="prod-inner">
+    <div class="prod-kind">Paket</div>
+    <h2>FWX EC135 Sound &amp; Haptic Bundle</h2>
+    <p class="prod-contains">Enthält: EC135 Turbine Sound, Rotor Haptic</p>
+    <p class="prod-text">EC135 Turbine Sound und Rotor Haptic in einem Paket, mit einem Installer. Bedient wird alles im FWX Control Center im Simulator, jedes Produkt mit eigenem Reiter.</p>
+    <p class="prod-text">Du hörst die aufgenommene Turbine der EC135 und spürst jeden Blattdurchgang. Rotor Haptic wirkt auf jeden Hubschrauber und braucht einen Körperschallwandler, zum Beispiel am Sitz; der Turbine Sound wirkt auf die EC135.</p>
+    <div class="icon-box" style="display:none"></div>
+    <p class="prod-meta">Version 2.2.4 (01.01.2027)</p>
+    <div class="prod-buy">
+      <span class="prod-price">17,99 &euro;</span>
+      <p class="p-vat">Voraussetzung: Windows-PC mit Microsoft Flight Simulator 2024, nicht für Xbox. Rotor Haptic braucht einen Körperschallwandler. EC135 Turbine Sound wirkt nur auf die kostenlose EC135 des Simulators (Local Legend 21). Es gelten die gesetzlichen Mängelrechte für digitale Produkte. Notwendige Aktualisierungen stellen wir kostenlos bereit.</p>
+      <p class="p-vat">Endpreis. Für Käufer in der EU inkl. MwSt.; außerhalb der EU fällt keine deutsche Umsatzsteuer an, der Preis bleibt gleich. Digitaler Download, keine Versandkosten. Verkäufer: Elmar Lahnstein, FWX SimAviation. Es gelten unsere <a href="/de/agb.html">AGB</a> und die <a href="/de/widerruf.html">Widerrufsbelehrung</a> auf fwx-simaviation.com. Lieferländer im eigenen Shop: Deutschland, EU, Schweiz, Norwegen, Island, USA, Kanada, Japan, Australien, Neuseeland, Singapur, Hongkong, Südafrika, Jersey und Guernsey, ausgenommen einige Gebiete wie Kanaren, Grönland oder Puerto Rico (<a href="/de/agb.html">Liste in den AGB, § 2</a>). In allen anderen Ländern kaufst du bei SimMarket. Dieses Paket gibt es dort nicht einzeln. Zahlung per Karte, Apple Pay, Google Pay, PayPal, Link, Amazon Pay, Klarna, EPS und Bancontact, je nach Land und Gerät. <a href="/de/widerruf-formular.html">Vertrag widerrufen</a></p>
+      <a href="#kauf-hinweis-bundle" role="button" data-kauf="bundle" class="p-buy">Zur Bestellung</a>
+      <noscript><p class="p-vat" id="kauf-hinweis-bundle">Für den Kauf wird JavaScript benötigt. Bitte schalte es ein oder schreib an <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</p></noscript>
+    </div>
+    <a class="backlink" href="#bundles">Zurück zur Übersicht</a>
+  </div>
+</section>
+<section class="t-section" id="flight-dynamics">
+  <div class="prod-inner">
+    <div class="prod-kind">Für alle Hubschrauber</div>
+    <h2>FWX Helicopter Flight Dynamics</h2>
+    <p class="prod-contains">Enthält: Flight Dynamics · PDF-Handbuch</p>
+    <p class="prod-text">Heli Flight Dynamics behält das Flugmodell des Microsoft Flight Simulator 2024 und ergänzt es um zusätzliche Bewegungen im Schwebe- und Vorwärtsflug, die sich getrennt einstellen lassen. Im Schwebeflug wandert die Maschine leicht und muss aktiv gehalten werden; wie stark, stellst du im FWX Control Center ein.</p>
+    <p class="prod-text">Werksprofile für zehn Hubschraubertypen: Cabri, R66, EC135, BO105, H125, H225, Bell 407, UH-1H, CH-47D und S-64F; andere Hubschrauber starten mit einem allgemeinen Grundprofil. Die Effektstärke passt sich jedem Hubschrauber an. Mit SAVE PROFILE legst du dein eigenes Profil je Hubschraubertyp an; das Werksprofil bleibt unverändert. Das Handbuch liegt zusätzlich als PDF auf Englisch und Deutsch bei.</p>
+    <p class="prod-note">Wichtig beim Update: Eigene Profile ab Version 2.2.0 bleiben erhalten. Nur Profile aus Versionen vor 2.2.0 werden entfernt; lege sie mit SAVE PROFILE neu an.</p>
+      <p class="prod-text" style="margin-bottom:0;">Jedes Video zeigt dieselbe Platzrunde zweimal: erst ohne, dann mit Flight Dynamics. Das letzte Video zeigt den Guimbal Cabri G2 auf geteiltem Bild.</p>
+      <div class="v-grid">
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=WrP_715I8ZU" data-yt="WrP_715I8ZU" data-title="Airbus H125" aria-label="Video laden: Airbus H125" aria-describedby="yt-note-1" target="_blank" rel="noopener noreferrer"><img src="/assets/video/WrP_715I8ZU.webp" alt="Vorschaubild zum Video: Airbus H125" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>Airbus H125<span class="yt-note" id="yt-note-1">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=DVwShPgwW3E" data-yt="DVwShPgwW3E" data-title="Airbus EC135" aria-label="Video laden: Airbus EC135" aria-describedby="yt-note-2" target="_blank" rel="noopener noreferrer"><img src="/assets/video/DVwShPgwW3E.webp" alt="Vorschaubild zum Video: Airbus EC135" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>Airbus EC135<span class="yt-note" id="yt-note-2">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=74lokrjXWqE" data-yt="74lokrjXWqE" data-title="Airbus H225" aria-label="Video laden: Airbus H225" aria-describedby="yt-note-3" target="_blank" rel="noopener noreferrer"><img src="/assets/video/74lokrjXWqE.webp" alt="Vorschaubild zum Video: Airbus H225" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>Airbus H225<span class="yt-note" id="yt-note-3">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=UwzaC_V4XLc" data-yt="UwzaC_V4XLc" data-title="Guimbal Cabri G2" aria-label="Video laden: Guimbal Cabri G2" aria-describedby="yt-note-4" target="_blank" rel="noopener noreferrer"><img src="/assets/video/UwzaC_V4XLc.webp" alt="Vorschaubild zum Video: Guimbal Cabri G2" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>Guimbal Cabri G2<span class="yt-note" id="yt-note-4">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=Wyff4SbHDy0" data-yt="Wyff4SbHDy0" data-title="Robinson R66" aria-label="Video laden: Robinson R66" aria-describedby="yt-note-5" target="_blank" rel="noopener noreferrer"><img src="/assets/video/Wyff4SbHDy0.webp" alt="Vorschaubild zum Video: Robinson R66" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>Robinson R66<span class="yt-note" id="yt-note-5">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=a6BGM2qqmQU" data-yt="a6BGM2qqmQU" data-title="Sikorsky S-64F Skycrane" aria-label="Video laden: Sikorsky S-64F Skycrane" aria-describedby="yt-note-6" target="_blank" rel="noopener noreferrer"><img src="/assets/video/a6BGM2qqmQU.webp" alt="Vorschaubild zum Video: Sikorsky S-64F Skycrane" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>Sikorsky S-64F Skycrane<span class="yt-note" id="yt-note-6">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=dL6QBUNJjm8" data-yt="dL6QBUNJjm8" data-title="Boeing CH-47D Chinook" aria-label="Video laden: Boeing CH-47D Chinook" aria-describedby="yt-note-7" target="_blank" rel="noopener noreferrer"><img src="/assets/video/dL6QBUNJjm8.webp" alt="Vorschaubild zum Video: Boeing CH-47D Chinook" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>Boeing CH-47D Chinook<span class="yt-note" id="yt-note-7">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=97bNbxhP2kQ" data-yt="97bNbxhP2kQ" data-title="Bell UH-1H" aria-label="Video laden: Bell UH-1H" aria-describedby="yt-note-8" target="_blank" rel="noopener noreferrer"><img src="/assets/video/97bNbxhP2kQ.webp" alt="Vorschaubild zum Video: Bell UH-1H" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>Bell UH-1H<span class="yt-note" id="yt-note-8">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=izJxLWfht98" data-yt="izJxLWfht98" data-title="Guimbal Cabri G2, Ansicht nebeneinander" aria-label="Video laden: Guimbal Cabri G2, Ansicht nebeneinander" aria-describedby="yt-note-9" target="_blank" rel="noopener noreferrer"><img src="/assets/video/izJxLWfht98.webp" alt="Vorschaubild zum Video: Guimbal Cabri G2, Ansicht nebeneinander" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>Guimbal Cabri G2, Ansicht nebeneinander<span class="yt-note" id="yt-note-9">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+      </div>
+    <p class="prod-pl"><a href="https://www.youtube.com/playlist?list=PLZRmJ-cAHUkQ" target="_blank" rel="noopener noreferrer">Alle Flight-Dynamics-Videos als Playlist auf YouTube</a></p>
+    <p class="prod-meta">Version 2.2.4 (01.01.2027)</p>
+    <div class="panel-grid panel-portrait">
+      <figure><img src="/assets/panel/overview.jpg" alt="Panel im Überblick" width="683" height="972" loading="lazy"><figcaption>Panel im Überblick, Bild aus einer früheren Version</figcaption></figure>
+      <figure><img src="/assets/panel/hover.png" alt="Einstellungen Schwebeflug" width="641" height="1116" loading="lazy"><figcaption>Einstellungen Schwebeflug, Bild aus einer früheren Version</figcaption></figure>
+      <figure><img src="/assets/panel/motion.png" alt="Einstellungen Bewegung" width="640" height="1118" loading="lazy"><figcaption>Einstellungen Bewegung, Bild aus einer früheren Version</figcaption></figure>
+    </div>
+    <div class="panel-grid panel-landscape">
+      <figure><img src="/assets/panel/rotor.jpg" alt="Einstellungen Rotor" width="644" height="406" loading="lazy"><figcaption>Einstellungen Rotor, Bild aus einer früheren Version</figcaption></figure>
+      <figure><img src="/assets/panel/strength.jpg" alt="Einstellungen Stärke" width="649" height="349" loading="lazy"><figcaption>Einstellungen Stärke, Bild aus einer früheren Version</figcaption></figure>
+      <figure><img src="/assets/panel/profile.jpg" alt="Gespeicherte Profile" width="652" height="322" loading="lazy"><figcaption>Gespeicherte Profile, Bild aus einer früheren Version</figcaption></figure>
+    </div>
+    <div class="prod-buy">
+      <span class="prod-price">19,99 &euro;</span>
+      <p class="p-vat">Voraussetzung: Windows-PC mit Microsoft Flight Simulator 2024, nicht für Xbox. Es gelten die gesetzlichen Mängelrechte für digitale Produkte. Notwendige Aktualisierungen stellen wir kostenlos bereit.</p>
+      <p class="p-vat">Endpreis. Für Käufer in der EU inkl. MwSt.; außerhalb der EU fällt keine deutsche Umsatzsteuer an, der Preis bleibt gleich. Digitaler Download, keine Versandkosten. Verkäufer: Elmar Lahnstein, FWX SimAviation. Es gelten unsere <a href="/de/agb.html">AGB</a> und die <a href="/de/widerruf.html">Widerrufsbelehrung</a> auf fwx-simaviation.com. Lieferländer im eigenen Shop: Deutschland, EU, Schweiz, Norwegen, Island, USA, Kanada, Japan, Australien, Neuseeland, Singapur, Hongkong, Südafrika, Jersey und Guernsey, ausgenommen einige Gebiete wie Kanaren, Grönland oder Puerto Rico (<a href="/de/agb.html">Liste in den AGB, § 2</a>). In allen anderen Ländern kaufst du bei SimMarket. Dieses Paket gibt es dort nicht einzeln. Zahlung per Karte, Apple Pay, Google Pay, PayPal, Link, Amazon Pay, Klarna, EPS und Bancontact, je nach Land und Gerät. <a href="/de/widerruf-formular.html">Vertrag widerrufen</a></p>
+      <a href="#kauf-hinweis-flight-dynamics" role="button" data-kauf="flight-dynamics" class="p-buy">Zur Bestellung</a>
+      <noscript><p class="p-vat" id="kauf-hinweis-flight-dynamics">Für den Kauf wird JavaScript benötigt. Bitte schalte es ein oder schreib an <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</p></noscript>
+    </div>
+    <a class="backlink" href="#all-helicopters">Zurück zur Übersicht</a>
+  </div>
+</section>
+<section class="t-section" id="rotor-shadow">
+  <div class="prod-inner">
+    <div class="prod-kind">Für sieben Hubschraubertypen</div>
+    <h2>FWX Helicopter Rotor Shadow Mod</h2>
+    <p class="prod-contains">Enthält: Rotor Shadow</p>
+    <p class="prod-text">Bei sieben Mustern zeigt der Simulator den Rotorschatten ab einer bestimmten Rotordrehzahl nicht mehr. Rotor Shadow bringt ihn zurück – passend zur aktuellen Rotordrehzahl und mit der Maschine geneigt.</p>
+    <p class="prod-text">Unterstützt werden: Airbus EC135, Airbus H125, Airbus H225, Guimbal Cabri G2, Robinson R66, Sikorsky S-64 Skycrane, Boeing CH-47D Chinook.</p>
+    <p class="prod-text">Hauptrotor und Heckrotor werfen jeweils ihren eigenen Schatten; jeder der sieben Typen ist einzeln abgestimmt. Im FWX Control Center schaltest du den Schatten an und aus.</p>
+      <div class="v-grid v-grid-1">
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=P2jadJNTvOY" data-yt="P2jadJNTvOY" data-title="Rotorschatten, sieben Hubschraubertypen" aria-label="Video laden: Rotorschatten, sieben Hubschraubertypen" aria-describedby="yt-note-10" target="_blank" rel="noopener noreferrer"><img src="/assets/video/P2jadJNTvOY.webp" alt="Vorschaubild zum Video: Rotorschatten, sieben Hubschraubertypen" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>Rotorschatten, sieben Hubschraubertypen<span class="yt-note" id="yt-note-10">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+      </div>
+    <p class="prod-pl"><a href="https://www.youtube.com/playlist?list=PLaOwqUonleUQ" target="_blank" rel="noopener noreferrer">Alle Rotor-Shadow-Videos als Playlist auf YouTube</a></p>
+    <p class="prod-meta">Version 2.2.4 (01.01.2027)</p>
+    <div class="prod-buy">
+      <span class="prod-price">10,99 &euro;</span>
+      <p class="p-vat">Voraussetzung: Windows-PC mit Microsoft Flight Simulator 2024, nicht für Xbox. Rotor Shadow wirkt auf sieben Hubschraubertypen. Es gelten die gesetzlichen Mängelrechte für digitale Produkte. Notwendige Aktualisierungen stellen wir kostenlos bereit.</p>
+      <p class="p-vat">Endpreis. Für Käufer in der EU inkl. MwSt.; außerhalb der EU fällt keine deutsche Umsatzsteuer an, der Preis bleibt gleich. Digitaler Download, keine Versandkosten. Verkäufer: Elmar Lahnstein, FWX SimAviation. Es gelten unsere <a href="/de/agb.html">AGB</a> und die <a href="/de/widerruf.html">Widerrufsbelehrung</a> auf fwx-simaviation.com. Lieferländer im eigenen Shop: Deutschland, EU, Schweiz, Norwegen, Island, USA, Kanada, Japan, Australien, Neuseeland, Singapur, Hongkong, Südafrika, Jersey und Guernsey, ausgenommen einige Gebiete wie Kanaren, Grönland oder Puerto Rico (<a href="/de/agb.html">Liste in den AGB, § 2</a>). In allen anderen Ländern kaufst du bei SimMarket. Dieses Paket gibt es dort nicht einzeln. Zahlung per Karte, Apple Pay, Google Pay, PayPal, Link, Amazon Pay, Klarna, EPS und Bancontact, je nach Land und Gerät. <a href="/de/widerruf-formular.html">Vertrag widerrufen</a></p>
+      <a href="#kauf-hinweis-rotor-shadow" role="button" data-kauf="rotor-shadow" class="p-buy">Zur Bestellung</a>
+      <noscript><p class="p-vat" id="kauf-hinweis-rotor-shadow">Für den Kauf wird JavaScript benötigt. Bitte schalte es ein oder schreib an <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</p></noscript>
+    </div>
+    <a class="backlink" href="#all-helicopters">Zurück zur Übersicht</a>
+  </div>
+</section>
+<section class="t-section" id="rotor-blade-haptic">
+  <div class="prod-inner">
+    <div class="prod-kind">Für alle Hubschrauber</div>
+    <h2>FWX Helicopter Rotor Haptic Mod</h2>
+    <p class="prod-contains">Enthält: Rotor Haptic</p>
+    <p class="prod-text">Rotor Haptic gibt jeden einzelnen Blattdurchgang als Vibration weiter, und jedes Muster hat seinen eigenen Rhythmus. Beim Anlassen sind die Schläge langsam genug zum Mitzählen, bei voller Drehzahl verschmelzen sie zu einem tiefen, gleichmäßigen Bass. Hochlaufen, Schwebeflug und harte Manöver fühlen sich verschieden an, so merkst du am Körper, was der Hubschrauber gerade tut.</p>
+    <p class="prod-text">Rotor Haptic wirkt auf jeden Hubschrauber im Simulator. Die Stärke stellst du im FWX Control Center ein; der Haptic-Reiter zeigt die Blattzahl des aktuellen Hubschraubers. Damit du es spürst, brauchst du einen Körperschallwandler, zum Beispiel am Sitz.</p>
+    <p class="prod-text">Zur Haptik gibt es kein eigenes Video: Sie wird gefühlt, nicht gesehen.</p>
+    <p class="prod-meta">Version 2.2.4 (01.01.2027)</p>
+    <div class="prod-buy">
+      <span class="prod-price">10,49 &euro;</span>
+      <p class="p-vat">Voraussetzung: Windows-PC mit Microsoft Flight Simulator 2024, nicht für Xbox. Rotor Haptic braucht einen Körperschallwandler. Es gelten die gesetzlichen Mängelrechte für digitale Produkte. Notwendige Aktualisierungen stellen wir kostenlos bereit.</p>
+      <p class="p-vat">Endpreis. Für Käufer in der EU inkl. MwSt.; außerhalb der EU fällt keine deutsche Umsatzsteuer an, der Preis bleibt gleich. Digitaler Download, keine Versandkosten. Verkäufer: Elmar Lahnstein, FWX SimAviation. Es gelten unsere <a href="/de/agb.html">AGB</a> und die <a href="/de/widerruf.html">Widerrufsbelehrung</a> auf fwx-simaviation.com. Lieferländer im eigenen Shop: Deutschland, EU, Schweiz, Norwegen, Island, USA, Kanada, Japan, Australien, Neuseeland, Singapur, Hongkong, Südafrika, Jersey und Guernsey, ausgenommen einige Gebiete wie Kanaren, Grönland oder Puerto Rico (<a href="/de/agb.html">Liste in den AGB, § 2</a>). In allen anderen Ländern kaufst du bei SimMarket. Dieses Paket gibt es dort nicht einzeln. Zahlung per Karte, Apple Pay, Google Pay, PayPal, Link, Amazon Pay, Klarna, EPS und Bancontact, je nach Land und Gerät. <a href="/de/widerruf-formular.html">Vertrag widerrufen</a></p>
+      <a href="#kauf-hinweis-haptic-engine" role="button" data-kauf="haptic-engine" class="p-buy">Zur Bestellung</a>
+      <noscript><p class="p-vat" id="kauf-hinweis-haptic-engine">Für den Kauf wird JavaScript benötigt. Bitte schalte es ein oder schreib an <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</p></noscript>
+    </div>
+    <a class="backlink" href="#all-helicopters">Zurück zur Übersicht</a>
+  </div>
+</section>
+<section class="t-section" id="turbine-sound">
+  <div class="prod-inner">
+    <div class="prod-kind">Nur für die EC135</div>
+    <h2>FWX EC135 Turbine Sound Enhancement Mod</h2>
+    <p class="prod-contains">Enthält: EC135 Turbine Sound</p>
+    <p class="prod-text">Dieser Mod ersetzt die Klänge der EC135 im Microsoft Flight Simulator 2024 vollständig, innen wie außen, durch aufgenommene Turbinenklänge. Im Cockpit hat jede Flugphase ihren eigenen Klang: kalter Start, Hochlauf, Leerlauf, Flug und Abstellen. Von außen ist das Heulen der beiden Turbinen zu hören.</p>
+    <p class="prod-text">Der Mod wirkt nur auf die EC135; jedes andere Luftfahrzeug klingt wie vorher. Das Audiogerät wählst du im FWX Control Center nach Namen.</p>
+      <div class="v-grid v-grid-2">
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=ym6WTRpOIlw" data-yt="ym6WTRpOIlw" data-title="EC135, Klang von innen" aria-label="Video laden: EC135, Klang von innen" aria-describedby="yt-note-11" target="_blank" rel="noopener noreferrer"><img src="/assets/video/klang-innen.webp" alt="Vorschaubild zum Video: EC135, Klang von innen" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>EC135, Klang von innen<span class="yt-note" id="yt-note-11">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+        <figure><div class="v-box"><a class="yt-load" href="https://www.youtube.com/watch?v=1_a5MbU3o-Q" data-yt="1_a5MbU3o-Q" data-title="EC135, Klang von außen" aria-label="Video laden: EC135, Klang von außen" aria-describedby="yt-note-12" target="_blank" rel="noopener noreferrer"><img src="/assets/video/1_a5MbU3o-Q.webp" alt="Vorschaubild zum Video: EC135, Klang von außen" width="960" height="540" loading="lazy"><span class="yt-play" aria-hidden="true"></span></a></div><figcaption>EC135, Klang von außen<span class="yt-note" id="yt-note-12">Video laden. Dabei werden Daten an YouTube (Google) übertragen und Cookies gesetzt. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.</span></figcaption></figure>
+      </div>
+    <p class="prod-pl"><a href="https://www.youtube.com/playlist?list=PLfoW4pDR8Y6k" target="_blank" rel="noopener noreferrer">Alle Turbine-Sound-Videos als Playlist auf YouTube</a></p>
+    <p class="prod-meta">Version 2.2.4 (01.01.2027)</p>
+    <div class="prod-buy">
+      <span class="prod-price">11,99 &euro;</span>
+      <p class="p-vat">Voraussetzung: Windows-PC mit Microsoft Flight Simulator 2024, nicht für Xbox. EC135 Turbine Sound wirkt nur auf die kostenlose EC135 des Simulators (Local Legend 21). Es gelten die gesetzlichen Mängelrechte für digitale Produkte. Notwendige Aktualisierungen stellen wir kostenlos bereit.</p>
+      <p class="p-vat">Endpreis. Für Käufer in der EU inkl. MwSt.; außerhalb der EU fällt keine deutsche Umsatzsteuer an, der Preis bleibt gleich. Digitaler Download, keine Versandkosten. Verkäufer: Elmar Lahnstein, FWX SimAviation. Es gelten unsere <a href="/de/agb.html">AGB</a> und die <a href="/de/widerruf.html">Widerrufsbelehrung</a> auf fwx-simaviation.com. Lieferländer im eigenen Shop: Deutschland, EU, Schweiz, Norwegen, Island, USA, Kanada, Japan, Australien, Neuseeland, Singapur, Hongkong, Südafrika, Jersey und Guernsey, ausgenommen einige Gebiete wie Kanaren, Grönland oder Puerto Rico (<a href="/de/agb.html">Liste in den AGB, § 2</a>). In allen anderen Ländern kaufst du bei SimMarket. Zahlung per Karte, Apple Pay, Google Pay, PayPal, Link, Amazon Pay, Klarna, EPS und Bancontact, je nach Land und Gerät. <a href="/de/widerruf-formular.html">Vertrag widerrufen</a></p>
+      <a href="#kauf-hinweis-sound-pack" role="button" data-kauf="sound-pack" class="p-buy">Zur Bestellung</a>
+      <noscript><p class="p-vat" id="kauf-hinweis-sound-pack">Für den Kauf wird JavaScript benötigt. Bitte schalte es ein oder schreib an <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</p></noscript>
+    </div>
+    <a class="backlink" href="#for-the-ec135">Zurück zur Übersicht</a>
+  </div>
+</section>
+
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Produktinfo</div>
+      <a href="/de/faq.html">FAQ</a>
+      <a href="/de/install.html">Installationsanleitung</a>
+      <a href="/de/guide.html">Anleitung</a>
+      <a href="/de/flight-dynamics-explained.html">Flight Dynamics erklärt</a>
+      <a href="/de/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/de/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/de/mod-turbine-sound.html">EC135 Turbine Sound</a>
+      <a href="/de/changelog.html">Changelog</a>
+      <a href="/de/download.html">Download und erneuter Download</a>
+      <a href="/de/contact.html">Kontakt und Support</a>
+      <a href="/de/promo/">Promo</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket Shop</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Presse und Videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: Video über unsere Mods</a>
+      <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: die drei neuen Mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: drei Hubschrauber-Mods</a>
+      <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: die drei neuen Mods</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang, Update 1.49</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135-Klang</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135-Klang</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Rechtliches</div>
+      <a href="/de/">Startseite</a>
+      <a href="/de/impressum.html">Impressum</a>
+      <a href="/de/datenschutz.html">Datenschutz</a>
+      <a href="/de/agb.html">AGB</a>
+      <a href="/de/widerruf.html">Widerruf</a>
+      <a href="/de/widerruf-formular.html" class="k-widerruf">Vertrag widerrufen</a>
+      <a href="/de/support.html">Unterstütze uns &#9749;</a>
+    </div>
+  </div>
+  <p class="k-klein">Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows und Xbox sowie alle auf dieser Webseite genannten Namen von Hubschraubern, Herstellern, Entwicklern, Shops und Diensten sind Marken oder Namen ihrer jeweiligen Inhaber. Wir nennen sie nur, um zu beschreiben, womit unsere Produkte funktionieren und welche Dienste wir nutzen. FWX SimAviation ist ein unabhängiger Drittanbieter und ist mit Microsoft, Asobo Studio, Airbus Helicopters und den anderen genannten Hubschrauberherstellern nicht verbunden und wird von ihnen weder unterstützt noch empfohlen noch gesponsert.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
 </footer>
+<!-- FUSS ENDE -->
+<script src="/video.js"></script>
+<script src="/kaufen.js" defer onerror="document.querySelectorAll('.prod-buy noscript').forEach(function(n){n.outerHTML=n.textContent})"></script>
 </body>
 </html>

@@ -6,9 +6,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
 <link rel="apple-touch-icon" href="/fwx-logo-256.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AGB / Terms of Service - FWX SimAviation</title>
-<style>
-:root {
+    <title>Allgemeine Geschäftsbedingungen (AGB) - FWX SimAviation</title>
+<meta name="description" content="Allgemeine Geschäftsbedingungen von FWX SimAviation: Vertragsschluss, Preise, Bereitstellung, Widerrufsrecht, Nutzungsrechte und Haftung.">
+<style>:root {
   --bg: #05050a;
   --bg-alt: #0a0f1f;
   --card: rgba(255,255,255,0.03);
@@ -33,33 +33,6 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-
-.t-nav {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(5,5,10,0.88);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-  padding: 14px 20px;
-}
-.t-nav-inner {
-  max-width: 1100px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.t-nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #fff; font-size: 15px; }
-.t-nav-logo {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: #05050a;
-  border: 2px solid var(--brand);
-  padding: 4px;
-  box-shadow: 0 0 0 1px rgba(14,165,233,0.5), 0 8px 24px -6px rgba(14,165,233,0.55);
-}
-.t-nav-cta {
-  padding: 10px 18px; border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand-2), var(--brand));
-  color: #fff; font-weight: 700; font-size: 13px;
-  border: 1px solid rgba(255,255,255,0.18);
-  box-shadow: 0 8px 24px -6px rgba(14,165,233,0.5);
-}
 
 main {
   max-width: 720px; margin: 0 auto;
@@ -221,187 +194,139 @@ h1 .accent {
   text-align: center;
 }
 
-.t-footer {
-  padding: 40px 20px 30px;
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-  text-align: center;
-  font-size: 13px; color: var(--text-muted);
-}
-.t-footer a { color: var(--text-dim); margin: 0 10px; }
-
 @media (max-width: 620px) {
   .contact-form .row { grid-template-columns: 1fr; }
   .contact-card { padding: 32px 22px; }
 }
 
-/* ===== FOOTER, einheitlich 01.10.2026. Feste Farben, damit die Fussleiste
-   in beiden Design-Systemen der Seite identisch aussieht. ===== */
-.t-footer {
-  padding: 60px 20px 40px;
-  background: #05050a;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  font-size: 13px; color: #64748b;
-  text-align: left;
+@media (max-width: 620px) {
+  h1 { font-size: 27px; hyphens: manual; overflow-wrap: break-word; }
+  main p, main h2, main a, main code { overflow-wrap: anywhere; }
 }
-.t-footer-grid {
-  max-width: 1080px; margin: 0 auto;
-  display: grid; gap: 40px;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
-.t-footer-col { display: flex; flex-direction: column; gap: 6px; }
-.t-footer-head {
-  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
-  color: #7dd3fc; font-weight: 700;
-  margin-bottom: 10px;
-}
-.t-footer-col a {
-  color: #94a3b8; font-size: 14px;
-  padding: 3px 0; margin: 0;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-.t-footer-col a:hover { color: #fff; }
-.t-footer-bottom {
-  max-width: 1080px; margin: 40px auto 0;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  text-align: center;
-  color: #64748b;
-}
-.t-footer > div[style] a { color: #64748b; }
-
-/* ===== MARKENBLOCK KOPFZEILE, einheitlich 01.10.2026. Werte 1:1 aus der
-   Vorschauseite uebernommen, Farbe fest, damit es in beiden Design-Systemen
-   identisch aussieht. ===== */
-.nav-word { display: flex; flex-direction: column; line-height: 1; }
-.nav-fwx { font-size: 28px; font-weight: 900; letter-spacing: 3px; color: #fff; }
-.nav-sim { font-size: 13px; font-weight: 600; letter-spacing: 4px; color: #0ea5e9; margin-top: 4px; }
-.t-nav-logo, .fwx-brand-logo {
-  width: 60px; height: 60px; padding: 0; border: 0;
-  background: transparent; flex: 0 0 auto;
-  box-shadow: 0 0 18px -2px rgba(14,165,233,0.55);
-}
-.fwx-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-@media (max-width: 600px) {
-  .nav-fwx { font-size: 20px; letter-spacing: 2px; }
-  .nav-sim { font-size: 10px; letter-spacing: 2.4px; margin-top: 3px; }
-  .t-nav-logo, .fwx-brand-logo { width: 42px; height: 42px; }
-}
-/* ===== Sprach-Umschaltung zeichengleich aus agb.html (dort Zeile 17-19).
-   Nur die class="de"-Teile wurden uebernommen; html lang ist "de". ===== */
-        .de { display: none; }
-        html[lang="de"] .en { display: none; }
-        html[lang="de"] .de { display: block; }
 </style>
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/de/agb.html">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/agb.html">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/agb.html">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/agb.html">
+<meta property="og:url" content="https://fwx-simaviation.com/de/agb.html">
+<meta property="og:locale" content="de_DE">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer></script>
+<!-- DATEN ENDE -->
 </head>
 <body>
-
-<nav class="t-nav">
-  <div class="t-nav-inner">
-    <a href="./" class="t-nav-brand">
-      <img src="/fwx-logo.svg" alt="FWX SimAviation" class="t-nav-logo">
-      <span class="nav-word"><span class="nav-fwx">FWX</span><span class="nav-sim">SimAviation</span></span>
-    </a>
-    <div style="display:flex;align-items:center;gap:14px;">
-      <a href="/agb.html" style="color:var(--text-dim);font-size:13px;font-weight:600;">EN</a>
-      <a href="./#pricing" class="t-nav-cta">Preise</a>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/de/" aria-label="FWX SimAviation, Startseite"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/de/#uebersicht">Preise</a>
+      <nav class="k-sprachen" aria-label="Sprache"><a href="/agb.html" hreflang="en" aria-label="Englisch">EN</a><a href="/de/agb.html" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a></nav>
     </div>
   </div>
-</nav>
+</header>
+<!-- KOPF ENDE -->
 
-<main>
+<main class="rechtstext">
 
-            <h1 class="de">Allgemeine Gesch&auml;ftsbedingungen (AGB)</h1>
+            <h1>Allgemeine Gesch&auml;fts&shy;bedingungen (AGB)</h1>
 
             <h2>&sect; 1 Geltungsbereich</h2>
-            <p class="de">Diese Allgemeinen Gesch&auml;ftsbedingungen gelten f&uuml;r alle Vertr&auml;ge zwischen <strong>Elmar Lahnstein</strong> (Gesch&auml;ftsbezeichnung: Finn West, Hittorfstr. 13, 84489 Burghausen, Deutschland, E-Mail: support@fwx-simaviation.com) - nachfolgend &bdquo;Anbieter&ldquo; - und dem Kunden - nachfolgend &bdquo;Kunde&ldquo; - &uuml;ber den Kauf der digitalen Produkte <strong>&bdquo;FWX EC135 Turbine Sound Enhancement Mod&ldquo;</strong>, <strong>&bdquo;FWX EC135 Haptic - Bass Shaker Mod&ldquo;</strong> und des <strong>&bdquo;FWX EC135 Sound + Haptic Bundle&ldquo;</strong>.</p>
+            <p>Diese AGB gelten f&uuml;r alle Vertr&auml;ge &uuml;ber die auf dieser Webseite angebotenen digitalen Produkte. Anbieter ist <strong>Elmar Lahnstein</strong> (Gesch&auml;ftsbezeichnung: FWX SimAviation, Hittorfstr. 13, 84489 Burghausen, Deutschland, Telefon: <a href="tel:+4986776687318">+49 8677 6687318</a>, E-Mail: support@fwx-simaviation.com), nachfolgend &bdquo;Anbieter&ldquo;. Der K&auml;ufer wird nachfolgend &bdquo;Kunde&ldquo; genannt.</p>
 
             <h2>&sect; 2 Vertragsschluss</h2>
-            <p class="de">Die Darstellung des Produkts auf der Website stellt kein rechtsverbindliches Angebot dar. Durch Anklicken des Kauf-Buttons gibt der Kunde ein verbindliches Kaufangebot ab. Der Vertrag kommt mit der Best&auml;tigung der Bestellung per E-Mail zustande.</p>
+            <p>Die Darstellung der Produkte ist noch kein bindendes Angebot. Über „Zur Bestellung“ öffnen Sie die Bestellübersicht, wählen Ihr Land und sehen Produkt und Gesamtpreis. Sie können Ihre Auswahl dort ändern oder das Fenster schließen. Mit dem Klick auf „Zahlungspflichtig bestellen“ geben Sie ein verbindliches Angebot ab. Danach geben Sie auf der Bezahlseite von Stripe Rechnungsadresse und Zahlungsmittel ein. Schließen Sie die Zahlung nicht ab, erlischt Ihr Angebot. Wir pr&uuml;fen dann automatisch, ob wir in Ihr Land verkaufen k&ouml;nnen. Wir nehmen Ihr Angebot an, sobald diese Pr&uuml;fung bestanden und Ihre Zahlung abgebucht ist und wir Ihnen dies auf der Erfolgsseite anzeigen, sp&auml;testens mit Zugang unserer Vertragsbest&auml;tigung per E-Mail; damit ist der Vertrag geschlossen und der Download steht bereit. Lässt sich das Land nicht automatisch klären, prüfen wir den Kauf von Hand. Spätestens am dritten Tag nach Ihrer Zahlung nehmen wir sie per E-Mail an oder lehnen sie ab. Sonst kommt kein Vertrag zustande und wir erstatten den Betrag unverzüglich vollständig. Bis zur Annahme ist der Download gesperrt. K&ouml;nnen wir nicht in Ihr Land verkaufen, kommt kein Vertrag zustande; einen eingezogenen Betrag erstatten wir unverz&uuml;glich vollst&auml;ndig. Nach Vertragsschluss erhalten Sie unverz&uuml;glich eine E-Mail mit Vertragsbest&auml;tigung, AGB und Widerrufsbelehrung. Ihr Widerrufsrecht bleibt unber&uuml;hrt. Wir speichern Ihre Bestelldaten. Den Vertragsinhalt erhalten Sie mit dieser E-Mail; die AGB k&ouml;nnen Sie jederzeit auf dieser Seite abrufen und speichern. Vertragssprachen sind Deutsch und Englisch.</p>
+            <p>In unserem eigenen Shop verkaufen wir nach Deutschland, in die &uuml;brigen EU-L&auml;nder, in die Schweiz, nach Norwegen, Island, in die USA, nach Kanada, Japan, Australien, Neuseeland, Singapur, Hongkong, S&uuml;dafrika, Jersey und Guernsey. Ausgenommen sind diese Gebiete: Kanarische Inseln, Ceuta und Melilla; R&eacute;union und die &uuml;brigen franz&ouml;sischen &Uuml;berseegebiete; &Aring;land; Gr&ouml;nland und F&auml;r&ouml;er; Saskatchewan und Manitoba; Puerto Rico, Amerikanische Jungferninseln, Guam, N&ouml;rdliche Marianen und Amerikanisch-Samoa. Auch Liechtenstein, Monaco, San Marino und die Vatikanstadt geh&ouml;ren nicht dazu. Dort und in allen anderen L&auml;ndern, auch in Gro&szlig;britannien und Nordirland, kaufen Sie bei unserem Partner SimMarket, der drei unserer acht Pakete f&uuml;hrt. Es z&auml;hlt das Land Ihrer Rechnungsadresse.</p>
 
             <h2>&sect; 3 Preise und Zahlung</h2>
-            <p class="de">Preise: Die jeweils g&uuml;ltigen Preise werden bei jedem Produkt vor dem Kauf angezeigt; es gilt der dort zum Zeitpunkt des Kaufs angezeigte Preis. Alle Preise sind Endpreise in Euro und enthalten die gesetzliche Umsatzsteuer, soweit sie anf&auml;llt. Es handelt sich um digitale Produkte zum Download, es fallen keine Versandkosten an. Die Zahlung erfolgt &uuml;ber Stripe.</p>
+            <p>Die jeweils g&uuml;ltigen Preise werden bei jedem Produkt vor dem Kauf angezeigt; es gilt der dort zum Zeitpunkt des Kaufs angezeigte Preis. Endpreis. F&uuml;r K&auml;ufer in der EU inkl. MwSt.; au&szlig;erhalb der EU f&auml;llt keine deutsche Umsatzsteuer an, der Preis bleibt gleich. Versandkosten fallen nicht an. Die Zahlung erfolgt über Stripe. Unternehmen aus anderen EU-Ländern schreiben uns bitte vor dem Kauf.</p>
 
             <h2>&sect; 4 Bereitstellung digitaler Inhalte</h2>
-            <p class="de">Nach Zahlungseingang steht das Produkt auf unserer <a href="https://fwx-download.fwx-aviation.workers.dev">Download-Seite</a> zum Herunterladen bereit. Der Kunde verifiziert sich mit der beim Kauf verwendeten E-Mail-Adresse und der Bestell-/Rechnungsnummer. Pro Kauf sind bis zu 6 Downloads m&ouml;glich. Es fallen keine Versandkosten an. Voraussetzung: Ein Windows-PC mit Microsoft Flight Simulator 2024; die Installation erfolgt &uuml;ber das mitgelieferte Installationsprogramm.</p>
+            <p>Nach Vertragsschluss (&sect; 2) steht das Produkt auf unserer <a href="https://fwx-download.fwx-aviation.workers.dev/?lang=de">Download-Seite</a> zum Herunterladen bereit. Der Kunde verifiziert sich mit der beim Kauf verwendeten E-Mail-Adresse und der Bestell-/Rechnungsnummer. Pro Kauf sind 3 Downloads möglich, bei jedem Update wieder 3. Die Grenze dient nur der Sicherheit Ihres Kaufs. Aufgebraucht? Eine kurze Mail an support@fwx-simaviation.com genügt, wir schalten Sie kostenlos frei. Erstatten wir einen Kauf vollst&auml;ndig, ist der Download danach gesperrt. Es fallen keine Versandkosten an. Voraussetzung: Ein Windows-PC mit Microsoft Flight Simulator 2024; die Installation erfolgt &uuml;ber das mitgelieferte Installationsprogramm. Nicht f&uuml;r Xbox.</p>
 
             <h2>&sect; 5 Widerrufsrecht</h2>
-            <p class="de">Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Siehe: <a href="/widerruf.html">Widerrufsbelehrung</a>. Bei digitalen Inhalten erlischt das Widerrufsrecht vorzeitig gem&auml;&szlig; &sect; 356 Abs. 5 BGB, wenn der Verbraucher der vorzeitigen Ausf&uuml;hrung ausdr&uuml;cklich zustimmt und die Kenntnis vom Verlust des Widerrufsrechts best&auml;tigt.</p>
+            <p>Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Siehe: <a href="/de/widerruf.html">Widerrufsbelehrung</a>. Online widerrufen: <a href="/de/widerruf-formular.html">Vertrag widerrufen</a>. Die Widerrufsfrist betr&auml;gt 14 Tage. Das Widerrufsrecht gilt auch nach dem Download und erlischt dadurch nicht vorzeitig.</p>
 
             <h2>&sect; 6 Nutzungsrechte</h2>
-            <p class="de"><strong>Erlaubt:</strong> Pers&ouml;nliche Nutzung, Anpassung f&uuml;r eigenen Gebrauch, Installation auf eigenen Ger&auml;ten. <strong>Verboten:</strong> Weiterverkauf, Weitergabe an Dritte, &ouml;ffentliche Verbreitung, kommerzielle Nutzung ohne schriftliche Genehmigung.</p>
+            <p>Ihr Kauf gilt für die private Nutzung auf Ihren eigenen Geräten. Jede andere Nutzung braucht unsere schriftliche Zustimmung. Gesetzliche Rechte bleiben unberührt.</p>
 
             <h2>&sect; 7 Gew&auml;hrleistung</h2>
-            <p class="de">(1) F&uuml;r digitale Produkte gelten die gesetzlichen Gew&auml;hrleistungsrechte gem&auml;&szlig; &sect;&sect;&nbsp;327 ff., 475a ff. BGB. F&uuml;r einmalig bereitgestellte Produkte (einmaliger Download ohne Update-Zusage) betr&auml;gt die Verj&auml;hrungsfrist zwei Jahre ab Bereitstellung (&sect;&nbsp;438 Abs.&nbsp;1 Nr.&nbsp;3 BGB / &sect;&nbsp;475a BGB).</p>
-            <p class="de">(2) Bei digitalen Produkten mit fortlaufender Bereitstellung (z.&nbsp;B. bei kostenlosen Updates innerhalb eines definierten Zeitraums) haftet der Anbieter f&uuml;r die Mangelfreiheit w&auml;hrend des gesamten Bereitstellungszeitraums gem&auml;&szlig; &sect;&nbsp;475e Abs.&nbsp;2 BGB. In diesen F&auml;llen k&ouml;nnen Gew&auml;hrleistungsanspr&uuml;che innerhalb des Bereitstellungszeitraums und bis zu zw&ouml;lf Monate nach dessen Ende geltend gemacht werden.</p>
-            <p class="de">(3) Keine Ergebnisgarantie - der Erfolg h&auml;ngt von Faktoren ab, die au&szlig;erhalb des Einflussbereichs des Anbieters liegen (Simulator-Version, Hardware, Drittanbieter-Add-ons, Treiberzustand).</p>
+            <p>Für digitale Produkte gelten die gesetzlichen M&auml;ngelrechte nach &sect;&sect; 327 ff. BGB einschlie&szlig;lich der gesetzlichen Pflicht zur Aktualisierung. Die Verj&auml;hrung richtet sich nach &sect; 327j BGB.</p>
+            
 
             <h2>&sect; 8 Haftung</h2>
-            <p class="de">Der Anbieter haftet unbeschr&auml;nkt bei Vorsatz und grober Fahrl&auml;ssigkeit, f&uuml;r Sch&auml;den aus Verletzung des Lebens, des K&ouml;rpers oder der Gesundheit sowie nach dem Produkthaftungsgesetz. Bei leichter Fahrl&auml;ssigkeit ist die Haftung auf den vorhersehbaren, vertragstypischen Schaden bei Verletzung wesentlicher Vertragspflichten begrenzt.</p>
+            <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, bei arglistig verschwiegenen Mängeln, aus übernommenen Garantien und nach dem Produkthaftungsgesetz. Bei einfacher Fahrlässigkeit haften wir nur für die Verletzung wesentlicher Vertragspflichten. Das sind Pflichten, deren Erfüllung den Vertrag erst möglich macht und auf die Sie vertrauen dürfen. Die Haftung ist dann auf den vorhersehbaren, vertragstypischen Schaden begrenzt.</p>
 
             <h2>&sect; 9 Streitbeilegung</h2>
-            <p class="de">Gem&auml;&szlig; &sect;36 VSBG weisen wir darauf hin, dass wir nicht bereit oder verpflichtet sind, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+            <p>Gem&auml;&szlig; § 36 VSBG weisen wir darauf hin, dass wir nicht bereit und nicht verpflichtet sind, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 
             <h2>&sect; 10 Anwendbares Recht</h2>
-            <p class="de">Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts (CISG). Zwingende Verbraucherschutzbestimmungen des Aufenthaltsstaates des Kunden bleiben unber&uuml;hrt.</p>
+            <p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts (CISG). Zwingende Verbraucherschutzbestimmungen des Aufenthaltsstaates des Kunden bleiben unber&uuml;hrt.</p>
 
             <h2 id="freiwillige-zahlungen">&sect; 11 Freiwillige Zahlungen</h2>
-            <p class="de">(1) &Uuml;ber die Schaltfl&auml;che &bdquo;Support us&ldquo; / &bdquo;Unterst&uuml;tze uns&ldquo; k&ouml;nnen Nutzer dem Anbieter freiwillig einen Betrag eigener Wahl zuwenden.</p>
-            <p class="de">(2) Diese Zahlung erfolgt ohne Gegenleistung. Sie begr&uuml;ndet keinen Anspruch auf Waren, Updates, Support, Nennung oder sonstige Leistungen.</p>
-            <p class="de">(3) Die Zahlung ist keine steuerlich abzugsf&auml;hige Spende - weder nach &sect;&nbsp;10b EStG (Deutschland) noch nach IRC &sect;&nbsp;170 (USA) noch nach anderen Rechtsordnungen. FWX SimAviation ist ein Einzelunternehmen, keine gemeinn&uuml;tzige Organisation und kein eingetragener Verein. Eine Spendenquittung wird nicht ausgestellt.</p>
-            <p class="de">(4) Ein Widerrufsrecht besteht nicht (einseitige Zuwendung gem&auml;&szlig; &sect; 516 BGB, kein Verbrauchervertrag nach &sect; 312g BGB).</p>
-            <p class="de">(5) R&uuml;ckforderungen sind ausgeschlossen, soweit gesetzlich zul&auml;ssig. Chargeback-Rechte beim Zahlungsdienstleister (Stripe, Kreditkarte, PayPal) bleiben unber&uuml;hrt.</p>
-            <p class="de">(6) Der maximale Beitrag pro Transaktion ist &uuml;ber den Stripe-Payment-Link auf 100 EUR begrenzt. Wiederkehrende Zahlungen oder Abonnements werden nicht angeboten.</p>
-            <p class="de">(7) Der Klick auf einen Betragsbutton f&uuml;hrt zun&auml;chst zu einer Zwischenseite (<a href="/tip-redirect.html">tip-redirect.html</a>), auf der die Weiterleitung zu Stripe durch einen zweiten Klick ausdr&uuml;cklich best&auml;tigt werden muss.</p>
+            <p>(1) &Uuml;ber die Schaltfl&auml;che „Unterstütze uns“ k&ouml;nnen Nutzer dem Anbieter freiwillig einen Betrag eigener Wahl zuwenden.</p>
+            <p>(2) Diese Zahlung erfolgt ohne Gegenleistung. Sie begr&uuml;ndet keinen Anspruch auf Waren, Updates, Support, Nennung oder sonstige Leistungen.</p>
+            <p>(3) Die Zahlung ist keine steuerlich abzugsf&auml;hige Spende - weder nach &sect;&nbsp;10b EStG (Deutschland) noch nach IRC &sect;&nbsp;170 (USA) noch nach anderen Rechtsordnungen. FWX SimAviation ist ein Einzelunternehmen, keine gemeinn&uuml;tzige Organisation. Eine Spendenquittung wird nicht ausgestellt.</p>
+            <p>(4) Die Zahlung ist eine Schenkung (§ 516 BGB). Ein gesetzliches Widerrufsrecht besteht nach unserer Auffassung nicht.</p>
+            <p>(5) Gesetzliche Ansprüche auf Rückzahlung bleiben unberührt.</p>
+            <p>(6) Der maximale Beitrag pro Transaktion ist &uuml;ber den Stripe-Payment-Link auf 100 EUR begrenzt. Wiederkehrende Zahlungen oder Abonnements werden nicht angeboten.</p>
+            <p>(7) Der Klick auf einen Betragsbutton f&uuml;hrt zun&auml;chst zu einer <a href="/de/tip-redirect.html">Zwischenseite</a>, auf der die Weiterleitung zu Stripe durch einen zweiten Klick ausdr&uuml;cklich best&auml;tigt werden muss.</p>
 
-            <p style="margin-top: 48px; color: var(--text-muted); font-size: 0.8rem;">Stand: Dezember 2026</p>
+            <p style="margin-top: 48px; color: var(--text-muted); font-size: 0.8rem;">Stand: Januar 2027</p>
 
 </main>
 
-<footer class="t-footer">
-  <div class="t-footer-grid">
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Produktinfo</div>
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Produktinfo</div>
       <a href="/de/faq.html">FAQ</a>
       <a href="/de/install.html">Installationsanleitung</a>
+      <a href="/de/guide.html">Anleitung</a>
+      <a href="/de/flight-dynamics-explained.html">Flight Dynamics erklärt</a>
+      <a href="/de/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/de/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/de/mod-turbine-sound.html">EC135 Turbine Sound</a>
       <a href="/de/changelog.html">Changelog</a>
-      <a href="/download.html">Download und erneuter Download</a>
+      <a href="/de/download.html">Download und erneuter Download</a>
       <a href="/de/contact.html">Kontakt und Support</a>
-      <a href="/promo/de/">Promo</a>
+      <a href="/de/promo/">Promo</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Community</div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
       <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket Shop</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Presse</div>
+    <div class="k-spalte">
+      <div class="k-titel">Presse und Videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: Video über unsere Mods</a>
       <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: die drei neuen Mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: drei Hubschrauber-Mods</a>
       <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: die drei neuen Mods</a>
-      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135 Klang</a>
-      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135 Klang</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang, Update 1.49</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135-Klang</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135-Klang</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Rechtliches</div>
-      <a href="/">Startseite</a>
-      <a href="/impressum.html">Impressum</a>
-      <a href="/datenschutz.html">Datenschutz</a>
-      <a href="/agb.html">AGB</a>
-      <a href="/widerruf.html">Widerruf</a>
-      <a href="/support.html" style="color:#cbd5e1;">Unterst&uuml;tze uns &#9749;</a>
+    <div class="k-spalte">
+      <div class="k-titel">Rechtliches</div>
+      <a href="/de/">Startseite</a>
+      <a href="/de/impressum.html">Impressum</a>
+      <a href="/de/datenschutz.html">Datenschutz</a>
+      <a href="/de/agb.html">AGB</a>
+      <a href="/de/widerruf.html">Widerruf</a>
+      <a href="/de/widerruf-formular.html" class="k-widerruf">Vertrag widerrufen</a>
+      <a href="/de/support.html">Unterstütze uns &#9749;</a>
     </div>
-
   </div>
-  <div style="text-align:center;color:#64748b;font-size:12px;margin:20px 0 10px;">EU-Streitbeilegung: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" style="color:#64748b;">ec.europa.eu/consumers/odr</a>. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</div>
-  <div style="text-align:center;color:#64748b;font-size:11px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto;">EC135 ist eine Marke von Airbus Helicopters. Microsoft Flight Simulator 2024 ist eine Marke der Microsoft Corporation. Asobo Studio ist eine Marke des jeweiligen Inhabers. Alle weiteren Produkt- und Firmennamen sind Marken ihrer jeweiligen Inhaber. FWX SimAviation ist ein unabh&auml;ngiger Drittanbieter und steht in keiner Verbindung zu diesen Unternehmen.</div>
-  <div class="t-footer-bottom">&copy; 2026 FWX SimAviation</div>
+  <p class="k-klein">Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows und Xbox sowie alle auf dieser Webseite genannten Namen von Hubschraubern, Herstellern, Entwicklern, Shops und Diensten sind Marken oder Namen ihrer jeweiligen Inhaber. Wir nennen sie nur, um zu beschreiben, womit unsere Produkte funktionieren und welche Dienste wir nutzen. FWX SimAviation ist ein unabhängiger Drittanbieter und ist mit Microsoft, Asobo Studio, Airbus Helicopters und den anderen genannten Hubschrauberherstellern nicht verbunden und wird von ihnen weder unterstützt noch empfohlen noch gesponsert.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
 </footer>
+<!-- FUSS ENDE -->
 
-<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");document.head.appendChild(s);}</script>
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");s.setAttribute("data-exclude-search","true");s.setAttribute("data-exclude-hash","true");document.head.appendChild(s);}</script>
 </body>
 </html>

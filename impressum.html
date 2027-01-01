@@ -1,175 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
-    <link rel="apple-touch-icon" href="/fwx-logo-256.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impressum / Legal Notice - FWX SimAviation</title>
-        <script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");document.head.appendChild(s);}</script>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        :root { --accent: #0ea5e9; --accent-light: #38bdf8; --accent-glow: rgba(14, 165, 233, 0.3); }
-        .lang-toggle { display: flex; gap: 4px; background: var(--bg-card); padding: 4px; border-radius: 8px; border: 1px solid var(--border); align-items: center; margin-left: 14px; }
-        .lang-toggle button { background: none; border: none; color: var(--text-secondary); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
-        .lang-toggle button.active { background: var(--accent); color: #fff; }
-        .de { display: none; }
-        html[lang="de"] .en { display: none; }
-        html[lang="de"] .de { display: block; }
-    
-/* ===== FOOTER, einheitlich 01.10.2026. Feste Farben, damit die Fussleiste
-   in beiden Design-Systemen der Seite identisch aussieht. ===== */
-.t-footer {
-  padding: 60px 20px 40px;
-  background: #05050a;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  font-size: 13px; color: #64748b;
-  text-align: left;
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+<link rel="apple-touch-icon" href="/fwx-logo-256.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Notice - FWX SimAviation</title>
+<meta name="description" content="Legal notice of FWX SimAviation: information pursuant to § 5 DDG, contact and consumer dispute resolution.">
+<style>:root {
+  --bg: #05050a;
+  --bg-alt: #0a0f1f;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.1);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #0ea5e9;
+  --brand-2: #0284c7;
+  --accent: #7dd3fc;
+  --ok: #22c55e;
 }
-.t-footer-grid {
-  max-width: 1080px; margin: 0 auto;
-  display: grid; gap: 40px;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
-.t-footer-col { display: flex; flex-direction: column; gap: 6px; }
-.t-footer-head {
-  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
-  color: #7dd3fc; font-weight: 700;
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+main {
+  max-width: 720px; margin: 0 auto;
+  padding: 60px 20px 80px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 900; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.1;
+  margin-bottom: 14px;
+  text-align: center;
+}
+h1 .accent {
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede {
+  font-size: 17px; color: var(--text-dim);
+  margin: 0 auto 44px; max-width: 560px;
+  text-align: center;
+}
+
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px 38px;
+  text-align: center;
+  box-shadow: 0 30px 80px -30px rgba(14,165,233,0.35);
+}
+.contact-icon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-2), var(--brand));
+  display: grid; place-items: center; margin: 0 auto 22px;
+  box-shadow: 0 20px 50px -15px rgba(14,165,233,0.7);
+}
+.contact-icon svg { width: 34px; height: 34px; color: #fff; }
+.contact-card h2 {
+  color: #fff; font-size: 24px; font-weight: 800;
   margin-bottom: 10px;
 }
-.t-footer-col a {
-  color: #94a3b8; font-size: 14px;
-  padding: 3px 0; margin: 0;
-  text-decoration: none;
-  transition: color 0.15s ease;
+.contact-card p.intro {
+  color: var(--text-dim); font-size: 16px;
+  margin-bottom: 26px;
 }
-.t-footer-col a:hover { color: #fff; }
-.t-footer-bottom {
-  max-width: 1080px; margin: 40px auto 0;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  text-align: center;
-  color: #64748b;
+.contact-card .email-line {
+  display: inline-block;
+  padding: 12px 22px;
+  background: rgba(14,165,233,0.08);
+  border: 1px solid rgba(14,165,233,0.3);
+  border-radius: 10px;
+  color: var(--accent);
+  font-size: 15px; font-weight: 600;
+  margin-bottom: 26px;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.3px;
 }
-.t-footer > div[style] a { color: #64748b; }
 
-/* ===== MARKENBLOCK KOPFZEILE, einheitlich 01.10.2026. Werte 1:1 aus der
-   Vorschauseite uebernommen, Farbe fest, damit es in beiden Design-Systemen
-   identisch aussieht. ===== */
-.nav-word { display: flex; flex-direction: column; line-height: 1; }
-.nav-fwx { font-size: 28px; font-weight: 900; letter-spacing: 3px; color: #fff; }
-.nav-sim { font-size: 13px; font-weight: 600; letter-spacing: 4px; color: #0ea5e9; margin-top: 4px; }
-.t-nav-logo, .fwx-brand-logo {
-  width: 60px; height: 60px; padding: 0; border: 0;
-  background: transparent; flex: 0 0 auto;
-  box-shadow: 0 0 18px -2px rgba(14,165,233,0.55);
+.contact-form {
+  text-align: left;
+  margin-bottom: 20px;
 }
-.fwx-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-@media (max-width: 600px) {
-  .nav-fwx { font-size: 20px; letter-spacing: 2px; }
-  .nav-sim { font-size: 10px; letter-spacing: 2.4px; margin-top: 3px; }
-  .t-nav-logo, .fwx-brand-logo { width: 42px; height: 42px; }
+.contact-form .row {
+  display: grid; gap: 14px;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 14px;
+}
+.contact-form .row.full { grid-template-columns: 1fr; }
+.contact-form label {
+  display: block;
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-dim); font-weight: 700;
+  margin-bottom: 6px;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 0;
+  border-color: rgba(14,165,233,0.5);
+  background: rgba(255,255,255,0.07);
+}
+.contact-form textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.5;
+}
+.contact-form .submit-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%;
+  padding: 16px 24px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 800; font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 20px 50px -15px rgba(14,165,233,0.55);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.contact-form .submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 60px -15px rgba(14,165,233,0.8);
+}
+
+.hint {
+  font-size: 13px; color: var(--text-muted);
+  margin-top: 12px;
+  text-align: center;
+}
+.hint strong { color: #fff; }
+
+.alt-channels {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.alt-channels p {
+  color: var(--text-dim); font-size: 14px; margin-bottom: 16px;
+}
+.alt-channels .links {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+}
+.alt-channels .links a {
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 14px; font-weight: 600;
+  text-decoration: none;
+}
+.alt-channels .links a:hover {
+  color: #fff; border-color: rgba(14,165,233,0.4);
+  text-decoration: none;
+}
+
+.response-time {
+  margin-top: 30px;
+  padding: 16px 22px;
+  background: rgba(34,197,94,0.06);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 12px;
+  color: #bbf7d0;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .contact-form .row { grid-template-columns: 1fr; }
+  .contact-card { padding: 32px 22px; }
+}
+
+.legal-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px 38px;
+  box-shadow: 0 30px 80px -30px rgba(14,165,233,0.35);
+}
+.legal-card h2 {
+  color: #fff; font-size: 20px; font-weight: 800;
+  margin: 34px 0 10px;
+}
+.legal-card h2:first-of-type { margin-top: 0; }
+.legal-card p { color: var(--text-dim); font-size: 15px; }
+.legal-card p strong { color: #fff; }
+@media (max-width: 620px) {
+  .legal-card { padding: 32px 22px; }
 }
 </style>
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/impressum.html">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/impressum.html">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/impressum.html">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/impressum.html">
+<meta property="og:url" content="https://fwx-simaviation.com/impressum.html">
+<meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer data-anker-de></script>
+<!-- DATEN ENDE -->
 </head>
 <body>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/" aria-label="FWX SimAviation, home page"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/#overview">Prices</a>
+      <nav class="k-sprachen" aria-label="Language"><a href="/impressum.html" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="/de/impressum.html" hreflang="de" aria-label="German">DE</a></nav>
+    </div>
+  </div>
+</header>
+<!-- KOPF ENDE -->
 
-    <nav class="nav">
-        <div class="container nav-inner">
-            <a href="/" class="nav-logo fwx-brand">
-                <img src="/fwx-logo.svg" alt="FWX SimAviation" class="fwx-brand-logo">
-                <span class="nav-word"><span class="nav-fwx">FWX</span><span class="nav-sim">SimAviation</span></span>
-            </a>
-            <div class="nav-links">
-                <a href="index.html" class="en">Back to Home</a>
-                <a href="index.html" class="de">Zur&uuml;ck zur Hauptseite</a>
-                <span class="lang-toggle">
-                    <button class="active" onclick="setLang('en')">EN</button>
-                    <button onclick="setLang('de')">DE</button>
-                </span>
-            </div>
-        </div>
-    </nav>
+<main>
 
-    <section class="legal-page">
-        <div class="container">
-            <h1 class="en">Legal Notice (Impressum)</h1>
-            <h1 class="de">Impressum</h1>
+<h1>Legal Notice (Impressum)</h1>
 
-            <h2 class="en">Information pursuant to &sect; 5 DDG</h2>
-            <h2 class="de">Angaben gem&auml;&szlig; &sect; 5 DDG</h2>
-            <p>
-                <strong>Elmar Lahnstein</strong><br>
-                <span class="en">Trade names:</span><span class="de">Gesch&auml;ftsbezeichnungen:</span> Finn West / FWX SimAviation<br>
-                Hittorfstr. 13<br>
-                84489 Burghausen<br>
-                <span class="en">Germany</span><span class="de">Deutschland</span>
-            </p>
+<div class="legal-card">
+<h2>Information pursuant to &sect; 5 DDG</h2>
+<p>
+    <strong>Elmar Lahnstein</strong><br>
+    Trade name: FWX SimAviation<br>
+    Hittorfstr. 13<br>
+    84489 Burghausen<br>
+    Germany
+</p>
 
-            <h2 class="en">Contact</h2>
-            <h2 class="de">Kontakt</h2>
-            <p>
-                <strong>E-Mail:</strong> <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a><br>
-                <span class="en">Inquiries are answered within 24 hours.</span>
-                <span class="de">Anfragen werden innerhalb von 24 Stunden beantwortet.</span>
-            </p>
+<h2>Contact</h2>
+<p>
+    <strong>Phone:</strong> <a href="tel:+4986776687318">+49 8677 6687318</a><br>
+    <strong>Email:</strong> <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a><br>
+    We reply as soon as possible.
+</p>
 
-            <h2 class="en">Consumer Dispute Resolution</h2>
-            <h2 class="de">Verbraucherstreitbeilegung</h2>
-            <p class="en">Pursuant to &sect;36 VSBG (Consumer Dispute Resolution Act), we are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
-            <p class="de">Gem&auml;&szlig; &sect;36 VSBG (Verbraucherstreitbeilegungsgesetz) weisen wir darauf hin, dass wir nicht bereit oder verpflichtet sind, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+<h2>Consumer Dispute Resolution</h2>
+<p>Pursuant to § 36 VSBG (Consumer Dispute Resolution Act), we are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
 
-            <h2 id="tip" class="en">Voluntary Support</h2>
-            <h2 id="tip-de" class="de">Freiwillige Unterst&uuml;tzung</h2>
-            <p class="en">The "Support us" button on this site offers a voluntary, one-sided contribution without consideration. It does not constitute a purchase contract. There is no entitlement to goods, updates, support, or naming. No right of withdrawal exists (&sect;&nbsp;516 BGB). Contributions are not refundable. Not a tax-deductible donation in any jurisdiction (incl. &sect;&nbsp;10b EStG / IRC &sect;&nbsp;170). FWX SimAviation is a sole proprietorship, not a registered charity. Maximum 100 EUR per transaction. Payments are processed by Stripe Payments Europe Ltd. via a two-click confirmation flow (interstitial page).</p>
-            <p class="de">Die Schaltfl&auml;che &bdquo;Support us&ldquo; / &bdquo;Unterst&uuml;tze uns&ldquo; auf dieser Website bietet eine freiwillige, einseitige Zuwendung ohne Gegenleistung. Es kommt kein Kaufvertrag zustande. Es besteht kein Anspruch auf Waren, Updates, Support oder Nennung. Ein Widerrufsrecht besteht nicht (&sect;&nbsp;516 BGB). Zahlungen sind nicht erstattungsf&auml;hig. Keine steuerlich abzugsf&auml;hige Spende - weder nach &sect;&nbsp;10b EStG noch nach IRC &sect;&nbsp;170 oder anderen Rechtsordnungen. FWX SimAviation ist ein Einzelunternehmen, keine gemeinn&uuml;tzige Organisation. Max. 100 EUR pro Transaktion. Abwicklung &uuml;ber Stripe Payments Europe Ltd. via Zwei-Klick-Best&auml;tigungs-Flow (Zwischenseite).</p>
+<h2 id="tip">Voluntary Support</h2>
+<p>The "Support us" button on this site offers a voluntary contribution without consideration. It does not constitute a purchase contract. There is no entitlement to goods, updates, support, or naming. The payment is a gift (section 516 BGB). In our view there is no statutory right of withdrawal. Statutory claims for repayment remain unaffected. Not a tax-deductible donation in any jurisdiction (incl. &sect;&nbsp;10b EStG / IRC &sect;&nbsp;170). FWX SimAviation is a sole proprietorship, not a registered charity. Maximum 100 EUR per transaction. Payments are processed by Stripe Payments Europe, Ltd.; you first confirm the redirect on an intermediate page.</p>
 
-            <p style="margin-top: 48px; color: var(--text-muted); font-size: 0.8rem;"><span class="en">Last updated:</span><span class="de">Stand:</span> Dezember 2026</p>
-            </div>
-    </section>
-    <footer class="t-footer">
-  <div class="t-footer-grid">
+<p style="margin-top: 48px; color: var(--text-muted); font-size: 0.8rem;">Last updated: January 2027</p>
+</div>
 
-    <div class="t-footer-col">
-      <div class="t-footer-head">Product info</div>
+</main>
+
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Product info</div>
       <a href="/faq.html">FAQ</a>
       <a href="/install.html">Installation guide</a>
+      <a href="/guide.html">Guide</a>
+      <a href="/flight-dynamics-explained.html">Flight Dynamics explained</a>
+      <a href="/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/mod-turbine-sound.html">EC135 Turbine Sound</a>
       <a href="/changelog.html">Changelog</a>
       <a href="/download.html">Download / re-download</a>
       <a href="/contact.html">Contact &amp; support</a>
       <a href="/promo/">Promo</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Community</div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
       <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket store</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Press</div>
+    <div class="k-spalte">
+      <div class="k-titel">Press and videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: video about our mods (German)</a>
       <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: three new mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: three helicopter mods (German)</a>
       <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: three new mods</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135 sound, update 1.49 (German)</a>
       <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135 sound</a>
       <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135 sound</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135 sound (German)</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Legal</div>
-      <a href="/">Main site</a>
-      <a href="/impressum.html">Impressum</a>
+    <div class="k-spalte">
+      <div class="k-titel">Legal</div>
+      <a href="/">Home page</a>
+      <a href="/impressum.html">Legal notice</a>
       <a href="/datenschutz.html">Privacy</a>
       <a href="/agb.html">Terms</a>
       <a href="/widerruf.html">Cancellation</a>
-      <a href="/support.html" style="color:#cbd5e1;">Support us &#9749;</a>
+      <a href="/withdrawal-form.html" class="k-widerruf">Withdraw from contract</a>
+      <a href="/support.html">Support us &#9749;</a>
     </div>
-
   </div>
-  <div style="text-align:center;color:#64748b;font-size:12px;margin:20px 0 10px;">EU dispute resolution: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" style="color:#64748b;">ec.europa.eu/consumers/odr</a>. We are not obliged to participate in dispute resolution proceedings before a consumer arbitration board.</div>
-  <div style="text-align:center;color:#64748b;font-size:11px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto;">EC135 is a trademark of Airbus Helicopters. Microsoft Flight Simulator 2024 is a trademark of Microsoft Corporation. Asobo Studio is a trademark of its respective owner. All other product and company names are trademarks of their respective owners. FWX SimAviation is an independent third-party developer and is not affiliated with, endorsed by, or sponsored by any of these companies.</div>
-  <div class="t-footer-bottom">&copy; 2026 FWX SimAviation</div>
+  <p class="k-klein">We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows and Xbox and all names of helicopters, manufacturers, developers, shops and services mentioned on this website are trademarks or names of their respective owners. We mention them only to describe what our products work with and which services we use. FWX SimAviation is an independent third-party developer and is not affiliated with, endorsed by, or sponsored by Microsoft, Asobo Studio, Airbus Helicopters or the other helicopter manufacturers mentioned.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
 </footer>
-    <script src="main.js"></script>
+<!-- FUSS ENDE -->
+
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");s.setAttribute("data-exclude-search","true");s.setAttribute("data-exclude-hash","true");document.head.appendChild(s);}</script>
 </body>
 </html>

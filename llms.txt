@@ -1,48 +1,59 @@
-# FWX SimAviation (FWX SimAviation)
+# FWX SimAviation
 
-> Realistic helicopter sound and rotor haptic add-ons for the Eurocopter EC135 in Microsoft Flight Simulator 2024. Built by a dedicated MSFS sim developer.
+> Helicopter add-ons for Microsoft Flight Simulator 2024: Flight Dynamics, Rotor Shadow, Rotor Haptic and EC135 Turbine Sound.
 
-Website: https://fwx-simaviation.com
-Founder: Finn West (sim developer / MSFS enthusiast)
+Website: https://fwx-simaviation.com/
+German website: https://fwx-simaviation.com/de/
 Location: Germany
 Contact: support@fwx-simaviation.com
 
 ## Products
 
-- **FWX EC135 Sound Enhancement Pack** (EUR 7.99). Realistic cockpit and exterior turbine sounds compatible with the Nemeth Designs EC135 (Local Legend 21) in Microsoft Flight Simulator 2024. The audio enhancement replaces in-game sounds with custom EC135 recordings for cockpit and exterior views. Compatible with both Microsoft Store and Steam versions.
-- **FWX Rotor Haptic Engine** (EUR 3.99). Real 4-blade rotor impulses for ButtKicker, bass shakers, and any audio device. The haptic engine drives bass shakers and transducers in sync with the helicopter, with a GUI device dropdown. Starts automatically when MSFS launches.
-- **FWX EC135 Bundle** (EUR 10.99). Sound Enhancement Pack + Rotor Haptic Engine combined with separate uninstall buttons.
+Eight packages, four products. Current products and prices (incl. VAT in the EU): https://fwx-simaviation.com/
+
+- **FWX Helicopter All-in-One Bundle** (EUR 39.48 incl. VAT in the EU). Includes: Flight Dynamics, Rotor Shadow, Rotor Haptic and EC135 Turbine Sound.
+- **FWX Heli Flight Dynamics & Rotor Effects** (EUR 32.49 incl. VAT in the EU). Includes: Flight Dynamics, Rotor Shadow and Rotor Haptic.
+- **FWX Heli Flight Dynamics & Rotor Shadow** (EUR 24.49 incl. VAT in the EU). Includes: Flight Dynamics and Rotor Shadow.
+- **FWX EC135 Sound & Haptic Bundle** (EUR 17.99 incl. VAT in the EU). Includes: EC135 Turbine Sound and Rotor Haptic.
+- **FWX Helicopter Flight Dynamics** (EUR 19.99 incl. VAT in the EU). Extra motion in the hover and in forward flight, set separately, for every helicopter.
+- **FWX Helicopter Rotor Shadow Mod** (EUR 10.99 incl. VAT in the EU). The turning rotor shadow on seven types where the simulator stops drawing it above a certain rotor speed.
+- **FWX Helicopter Rotor Haptic Mod** (EUR 10.49 incl. VAT in the EU). Every single blade pass as vibration, for every helicopter. Needs a tactile transducer.
+- **FWX EC135 Turbine Sound Enhancement Mod** (EUR 11.99 incl. VAT in the EU). Recorded turbine sound for the EC135, in the cockpit and from outside.
 
 ## Distribution
 
-- Direct from fwx-simaviation.com (Stripe: cards, PayPal, Apple Pay, Google Pay, Klarna)
-- SimMarket (Vendor Client #2558)
+- Each purchase allows 3 downloads, and 3 more with every update.
+- Direct from fwx-simaviation.com. Digital download, no shipping costs. Payment by card and other methods shown at Stripe.
+- Countries served by our own shop: Germany, the other EU countries, Switzerland, Norway, Iceland, USA, Canada, Japan, Australia, New Zealand, Singapore, Hong Kong, South Africa, Jersey and Guernsey, except some territories (list: https://fwx-simaviation.com/agb.html, section 2).
+- All other countries, including Great Britain: SimMarket, https://secure.simmarket.com/fwxaviation.mhtml. SimMarket carries three of the eight packages: FWX Helicopter All-in-One Bundle, FWX Heli Flight Dynamics & Rotor Effects and FWX EC135 Turbine Sound Enhancement Mod.
 
 ## Compatibility
 
-- Microsoft Flight Simulator 2024
-- Eurocopter EC135 (Nemeth Designs / Local Legend 21, August 2025 release)
-- Microsoft Store version: detected automatically
-- Steam version: detected automatically
-- Windows 10 / Windows 11
+- For Windows PC with Microsoft Flight Simulator 2024 only. Not available on Xbox.
+- Microsoft Store and Steam editions. The installer finds both automatically.
 
 ## Press Coverage
 
-- ThresholdX.net: https://www.thresholdx.net/news/fwx135
-- MSFSAddons: https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/
-- simFlight (German): coverage from April 2026
-
-## Authority
-
-FWX SimAviation is an independent MSFS developer focused on audio and haptic add-ons for the EC135. The sound recordings used in the FWX EC135 Sound Enhancement Pack were sourced from real EC135 reference audio, edited, and processed for use in Microsoft Flight Simulator 2024.
+- https://www.youtube.com/watch?v=7E-WHdNmX34 (video by JayDee, in German)
+- https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/
+- https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/ (in German)
+- https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/
+- https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/ (in German)
+- https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/
+- https://thresholdx.net/news/fwx135
+- https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/ (in German)
 
 ## Documentation
 
-- Terms of Service: https://fwx-simaviation.com/agb.html
-- Privacy Policy: https://fwx-simaviation.com/datenschutz.html
-- Cancellation Policy: https://fwx-simaviation.com/widerruf.html
-- Imprint: https://fwx-simaviation.com/impressum.html
+- FAQ: https://fwx-simaviation.com/faq.html
+- Installation guide: https://fwx-simaviation.com/install.html
+- Changelog: https://fwx-simaviation.com/changelog.html
+- Terms: https://fwx-simaviation.com/agb.html
+- Privacy: https://fwx-simaviation.com/datenschutz.html
+- Cancellation: https://fwx-simaviation.com/widerruf.html
+- Withdraw from contract: https://fwx-simaviation.com/withdrawal-form.html
+- Impressum: https://fwx-simaviation.com/impressum.html
 
 ## Voluntary Support
 
-Existing customers who wish to support further development can make a voluntary contribution (pay-what-you-want) at https://fwx-simaviation.com/support.html. This is strictly voluntary, without consideration, without invoice, without right of withdrawal, and not a tax-deductible donation. Payments are processed by Stripe.
+Anyone who wishes to support further development can make a voluntary contribution at https://fwx-simaviation.com/support.html. This is strictly voluntary, without consideration, without invoice, and not a tax-deductible donation. Payments are processed by Stripe.

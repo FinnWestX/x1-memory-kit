@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+<link rel="apple-touch-icon" href="/fwx-logo-256.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Allgemeine Anleitung - FWX SimAviation</title>
+<meta name="description" content="Allgemeine Anleitung zu FWX Flight Dynamics im Microsoft Flight Simulator 2024: Arbeitsweise, Einstellen in der richtigen Reihenfolge, Regler, Aufschaukeln, unbekannte Modelle.">
+<style>:root {
+  --bg: #05050a;
+  --bg-alt: #0a0f1f;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.1);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #0ea5e9;
+  --brand-2: #0284c7;
+  --accent: #7dd3fc;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; display: block; border-radius: 8px; }
+
+main {
+  max-width: 820px; margin: 0 auto;
+  padding: 60px 20px 80px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 900; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.1;
+  margin-bottom: 14px;
+}
+h1 .accent {
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede {
+  font-size: 17px; color: var(--text-dim);
+  margin-bottom: 30px; max-width: 640px;
+}
+
+.nav-pills {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 48px; padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.nav-pills a {
+  padding: 8px 14px; border-radius: 999px;
+  background: rgba(14,165,233,0.08);
+  border: 1px solid rgba(14,165,233,0.3);
+  color: var(--accent);
+  font-size: 13px; font-weight: 600;
+  text-decoration: none;
+}
+.nav-pills a:hover { background: rgba(14,165,233,0.18); text-decoration: none; }
+
+h2 {
+  color: #fff; font-size: 28px; font-weight: 800;
+  margin: 48px 0 20px;
+  letter-spacing: -0.01em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+h3 {
+  color: #fff; font-size: 19px; font-weight: 700;
+  margin: 30px 0 12px;
+}
+p { color: var(--text-dim); margin-bottom: 14px; font-size: 15px; }
+p strong { color: #fff; }
+
+ol.steps {
+  counter-reset: step;
+  list-style: none; padding: 0; margin: 20px 0 30px;
+}
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding: 18px 22px 18px 60px;
+  margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-dim);
+  font-size: 15px;
+}
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 16px; left: 16px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-2), var(--brand));
+  color: #fff; font-weight: 800; font-size: 14px;
+  display: grid; place-items: center;
+  box-shadow: 0 4px 12px -3px rgba(14,165,233,0.5);
+}
+ol.steps > li strong { color: #fff; }
+ol.steps > li code {
+  background: rgba(255,255,255,0.07);
+  padding: 2px 6px; border-radius: 4px;
+  font-size: 13px;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.callout {
+  border-radius: 12px; padding: 18px 22px;
+  margin: 22px 0;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 14px; color: var(--text-dim);
+}
+.callout .head {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; color: #fff; margin-bottom: 8px;
+  font-size: 14px;
+}
+.callout.warn { background: rgba(245,158,11,0.06); border-color: rgba(245,158,11,0.35); }
+.callout.warn .head { color: var(--warn); }
+.callout.ok { background: rgba(34,197,94,0.06); border-color: rgba(34,197,94,0.35); }
+.callout.ok .head { color: var(--ok); }
+
+hr.sep {
+  border: 0; height: 1px;
+  background: var(--border);
+  margin: 60px 0 30px;
+}
+
+.back-cta {
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.back-cta h3 { color: #fff; font-size: 22px; margin-bottom: 10px; }
+.back-cta p { color: var(--text-dim); margin-bottom: 20px; }
+.back-cta .btn {
+  display: inline-block; padding: 14px 28px; border-radius: 12px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  color: #fff; font-weight: 800; font-size: 15px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+main section ul, main section ol { color: var(--text-dim); font-size: 15px; margin: 0 0 14px 22px; }
+main section li { margin-bottom: 6px; }
+main section li ul { margin: 6px 0 0 20px; }
+main section li strong, main section p strong { color: #fff; }
+main section h2 { margin-top: 24px; }
+main section h2.sprache { color: var(--accent); font-size: 15px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; border: 0; margin: 0 0 6px; padding: 0; }
+</style>
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/de/guide.html">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/guide.html">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/guide.html">
+<meta property="og:url" content="https://fwx-simaviation.com/de/guide.html">
+<meta property="og:locale" content="de_DE">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer></script>
+<!-- DATEN ENDE -->
+</head>
+<body>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/de/" aria-label="FWX SimAviation, Startseite"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/de/#uebersicht">Preise</a>
+      <nav class="k-sprachen" aria-label="Sprache"><a href="/guide.html" hreflang="en" aria-label="Englisch">EN</a><a href="/de/guide.html" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a></nav>
+    </div>
+  </div>
+</header>
+<!-- KOPF ENDE -->
+
+<main>
+
+  <h1>Allgemeine <span class="accent">Anleitung</span>.</h1>
+  <p class="lede">FWX Flight Dynamics: Bedienung und Einstellung. Dieselbe Anleitung liegt der Erweiterung als PDF bei, auf Deutsch und Englisch.</p>
+
+  <div class="callout warn">
+    <div class="head">Hinweis für Bewegungsplattformen (Motion Rigs):</div>FWX Flight Dynamics verändert die Bewegungen des Hubschraubers im Simulator. Bewegungsplattformen können dadurch möglicherweise stark oder ruckartig reagieren. Nutzen Sie FWX Flight Dynamics mit einer Bewegungsplattform nur mit großer Vorsicht, oder schalten Sie es mit dem Schalter „MASTER“ aus.
+  </div>
+
+<section id="de">
+<h2 id="fwx-flight-dynamics-allgemeine-anleitung">FWX Flight Dynamics: Allgemeine Anleitung</h2>
+<p><em>Bedienung und Einstellung · Version 2.2.4 · Stand 28.12.2026</em></p>
+
+<h3 id="so-arbeitet-fwx-flight-dynamics">1. So arbeitet FWX Flight Dynamics</h3>
+<p>FWX Flight Dynamics erfindet das Flugverhalten nicht neu. Das Flugmodell des Simulators bleibt vollständig erhalten. Das Programm verstärkt nur, was tatsächlich vorhanden ist: die echten aerodynamischen Einflüsse wie Wind und Luftströmung, Ihre eigenen Steuereingaben und die mechanischen Eigenschaften des jeweiligen Hubschraubers. Diese Einflüsse werden spürbar, und Sie stellen ihre Stärke mit den Reglern nach Ihrem Gefühl ein.</p>
+<p>Ein echter Hubschrauber ist von Natur aus ein unruhiges und sehr instabiles Fluggerät. Jede mechanische Stellschraube, zum Beispiel der Governor, also die Drehzahlregelung, bringt Unruhe hinein, ebenso die Hand des Piloten. Diese Unruhe muss ständig ausgeglichen werden. Deshalb trennt das Programm klar zwischen aerodynamischen und mechanischen Einflüssen. Beide sind einzeln einstellbar und greifen ineinander.</p>
+<p>Daher gilt wie im echten Hubschrauber: Je ruhiger die Steuereingaben, desto weniger Unruhe. Je ruhiger die Luft, desto ruhiger das Flugmodell. In ganz ruhiger Luft gibt es für die Regler „Airflow“ kaum etwas zu verstärken. Das ist kein Fehler, sondern so gewollt.</p>
+<p>Unser Schwerpunkt ist die Lebendigkeit des Flugverhaltens, denn Realismus empfindet jeder anders. Die Lebendigkeit soll das Fliegen realistischer wirken lassen, kann je nach persönlichem Geschmack aber auch als unrealistisch empfunden werden.</p>
+<p>Der Hauptschalter „MASTER“ schaltet das ganze Programm ein und aus. Er bewegt den Hubschrauber absichtlich, das ist der gewünschte Effekt und kein Fehler. Bei „MASTER OFF“ fliegt der Hubschrauber genau so, wie der Simulator ihn von sich aus fliegt.</p>
+<p>Wir testen mit ChasePlane und FSRealistic und haben FWX Flight Dynamics bewusst mit diesen beiden kompatibel gemacht, weil der Großteil der Community sie nutzt. Diese Programme setzen vor allem bei Kamera und Sound an, FWX Flight Dynamics beim Flugverhalten. Beides ergänzt sich gut. Mit anderen Programmen kann es zu Überschneidungen kommen, die Probleme verursachen können.</p>
+<h3 id="einstellen-in-der-richtigen-reihenfolge">2. Einstellen in der richtigen Reihenfolge</h3>
+<p>Für die Hubschrauber, die mit dem Microsoft Flight Simulator 2024 ausgeliefert werden, gibt es getestete Werksprofile. Zusätzlich liefern wir ein Werksprofil für die BO105 mit, das bereits fertig abgestimmt ist und deshalb höher eingestellt startet als ein Muster ohne Werksprofil. Dort ist alles bereits eingestellt, und Sie verfeinern nur nach Ihrem Geschmack. Bei jedem anderen Modell gehen Sie genau in dieser Reihenfolge vor:</p>
+<ol type="1">
+<li><strong>„Main rotor direction“</strong>: die Drehrichtung des Hauptrotors, von oben gesehen im Uhrzeigersinn („Clockwise“) oder gegen den Uhrzeigersinn („Counter-clockwise“). „Tandem“ gilt für Hubschrauber mit zwei gegenläufigen Hauptrotoren. Das Programm schlägt die Drehrichtung vor. Bei geschützten Modellen, zum Beispiel aus dem Marketplace, stellen Sie sie von Hand ein. Sie können sie im Bedienfeld jederzeit umstellen; gespeichert wird Ihre Wahl mit „SAVE PROFILE“. Kontrollieren Sie die Drehrichtung in jedem Fall, sonst wirken Hebel und Drehmomenteffekte falsch herum.</li>
+<li><strong>„Tail rotor lever arm“</strong>: Bei fast allen Hubschraubern ist in unserem Programm „Below“ die richtige Wahl.</li>
+<li><strong>„Overall Strength of Effect“</strong>: Das Werksprofil gibt den Startwert vor; bei einem Modell ohne Werksprofil sind es 40 % (siehe Abschnitt 7). Auch bei leichten Modellen niedrig beginnen. Ist es Ihnen noch zu unruhig, etwas weniger.</li>
+<li><strong>„SAVE PROFILE“</strong>: das Profil speichern.</li>
+<li>Erst danach die einzelnen Regler nach Ihrem Geschmack anpassen, einen nach dem anderen, und das Profil erneut speichern.</li>
+</ol>
+<p>Drehrichtung und Hebel kommen immer zuerst, denn alle anderen Effekte hängen davon ab. Passen Sie von unten nach oben an, also niedrig beginnen und langsam steigern. Ein zu hoher Wert kann bei den unterschiedlichsten Modellen zum Aufschaukeln führen (siehe Abschnitt 4).</p>
+<p><strong>Profile:</strong> Jedes Hubschraubermuster hat sein eigenes Profil, alle Lackierungen und Varianten desselben Musters teilen es. Gespeichert wird nur mit „SAVE PROFILE“ oder „SAVE AS...“, ein automatisches Speichern gibt es nicht. „FACTORY SETTINGS“ holt die ausgelieferten Werte des Musters zurück.</p>
+<p><strong>Profile weitergeben:</strong> Sie können Ihre Profile ausgeben und wieder einlesen, zum Beispiel für einen zweiten Rechner. Den Ordner wählen Sie dabei selbst; Netzwerkpfade werden nicht angenommen. Vor jedem Einlesen wird Ihr bisheriger Stand gesichert.</p>
+<h3 id="so-wirken-die-regler-zusammen">3. So wirken die Regler zusammen</h3>
+<ul>
+<li><strong>„Overall Strength of Effect“</strong> verstärkt oder schwächt das gesamte Flugverhalten des Hubschraubers auf einmal. Er ist immer das erste Mittel der Wahl.</li>
+<li>Die Abschnitte <strong>„Hover“</strong> (Schweben) und <strong>„Flight in motion“</strong> (Vorwärtsflug) haben je einen eigenen Gesamtregler <strong>„Block strength“</strong>. Er wirkt nur auf seinen Abschnitt, zusätzlich zu „Overall Strength of Effect“, und auf alle Achsen „Pitch“, „Yaw“ und „Roll“ im gleichen Verhältnis. So können Sie zum Beispiel ein ruhiges, präzises Schweben mit einem lebendigen Vorwärtsflug kombinieren.</li>
+<li>Die einzelnen Regler darin wirken jeweils nur auf eine Sache:
+<ul>
+<li><strong>„Airflow“</strong>: der Anteil der Bewegung, der aus der umgebenden Luft kommt, also Wind, Seitenwind und deren Änderung. Ihn gibt es auf jeder Achse.</li>
+<li><strong>„Mechanical Dynamics“</strong>: der Anteil, der aus der Maschine selbst kommt, also vom Rotor und von der Zelle. Dazu gehören auch Ihre eigenen Steuereingaben. Er ist auch in ruhiger Luft spürbar und sitzt unter „Yaw“ und „Roll“.</li>
+<li><strong>„Gusts“</strong>: kurze Stöße durch sich ändernde Luft. Bei ganz ruhigem Wetter wirkt er nicht.</li>
+<li><strong>„Ground effect“</strong> (nur in „Hover“): wie deutlich der Hubschrauber die Nähe zum Boden spürt.</li>
+</ul></li>
+<li>Drei Regler bestimmen, wie die Bewegungen ankommen:
+<ul>
+<li><strong>„Output smoothing“</strong> macht sie weicher oder direkter und dämpft einzelne Ausschläge.</li>
+<li><strong>„Effect build-up speed“</strong> bestimmt, wie schnell sie sich aufbauen.</li>
+<li><strong>„Speed gain“</strong> (nur in „Flight in motion“) legt fest, wie stark die Effekte mit zunehmender Geschwindigkeit wachsen. Im Schweben wirkt er nicht.</li>
+</ul></li>
+<li><strong>Kontrollkästchen:</strong> Nehmen Sie den Haken weg, ist dieser Teil aus, und es gilt wieder das ursprüngliche Verhalten des Simulators. Ihr Wert bleibt erhalten.</li>
+<li><strong>Rücksetzsymbol:</strong> Es holt bei einem einzelnen Regler den gespeicherten Wert des geladenen Profils zurück.</li>
+</ul>
+<h3 id="aufschaukeln-ursache-und-abhilfe">4. Aufschaukeln: Ursache und Abhilfe</h3>
+<p><strong>Ursache:</strong> Steht ein Regler zu hoch, schaukelt sich der Hubschrauber auf. Das gilt für alle Achsen und alle Regler.</p>
+<p><strong>Abhilfe:</strong></p>
+<ul>
+<li>Ist Ihnen der ganze Hubschrauber zu unruhig, senken Sie zuerst „Overall Strength of Effect“. Betrifft es nur einen Abschnitt, senken Sie dort „Block strength“.</li>
+<li>Pendelt ein Modell um eine Achse, senken Sie zuerst die Regler dieser Achse schrittweise, bis es ruhig ist, und speichern Sie das Profil.</li>
+<li>Schaukelt es trotz gesenkter Achsenregler weiter, nehmen Sie „Gusts“ im betroffenen Abschnitt deutlich zurück. „Gusts“ gibt es je einmal in „Hover“ und in „Flight in motion“. Er wirkt dort gemeinsam auf alle Achsen und lässt sich nicht je Achse einstellen.</li>
+<li>Beginnt ein Modell erst bei höherer Geschwindigkeit zu schaukeln, senken Sie „Speed gain“. Ist bei höherer Geschwindigkeit zu wenig zu spüren, erhöhen Sie ihn.</li>
+<li>Wirkt es eher nervös als zu stark, erhöhen Sie „Output smoothing“ und senken Sie „Effect build-up speed“.</li>
+<li>Stellen Sie dabei keinen Regler auf 0 %, denn dann ist der jeweilige Effekt ganz ausgeschaltet. Das ist nur sinnvoll, wenn Sie diesen Effekt bewusst nicht haben möchten.</li>
+<li>Ändern Sie immer nur eine Sache, fliegen Sie eine kurze Runde und entscheiden Sie dann.</li>
+</ul>
+<h3 id="gewicht-und-trägheit-warum-die-regler-so-viel-spielraum-haben">5. Gewicht und Trägheit: warum die Regler so viel Spielraum haben</h3>
+<p>Wie stark eine Einstellung wirkt, hängt vom Gewicht und der Trägheit des jeweiligen Modells ab, und das Programm passt sich daran an. Bei leichten Modellen ist die Grenze zum Aufschaukeln schnell erreicht, schwere Modelle vertragen deutlich höhere Werte. Deshalb haben die Regler viel Spielraum nach oben: So lässt sich jedes Modell individuell bis kurz vor diese Grenze einstellen.</p>
+<p>Bei jedem Modell ist das ein Herantasten an den richtigen Zustand. Experimentieren Sie in Ruhe, bis es sich für Sie richtig anfühlt.</p>
+<h3 id="heckrotor-und-wind-am-heck">6. Heckrotor und Wind am Heck</h3>
+<p><strong>Hebelwirkung:</strong> Der Heckrotor drückt das Heck seitlich und hält die Nase gegen das Drehmoment des Hauptrotors. Sitzt er nicht auf Höhe des Schwerpunkts, wirkt sein Schub wie ein Hebel. Liegt er darüber („Above“), rollt der Hubschrauber in Schubrichtung. Liegt er darunter („Below“), rollt er entgegengesetzt. „Middle“ hat keine Hebelwirkung. „Tail rotor lever arm“ bildet das bei jeder Änderung des Heckrotorschubs ab, also bei jedem Pedaleinsatz.</p>
+<p><strong>Drehrichtung:</strong> Ganz entscheidend ist „Main rotor direction“. Stimmt sie nicht, sind die Vorzeichen vertauscht: Alle davon abhängigen Effekte wirken in die falsche Richtung, und der Hubschrauber fühlt sich falsch an. Kontrollieren Sie sie deshalb immer, auch wenn das Programm sie automatisch erkannt hat. Bei „Tandem“ gibt es kein Drehmoment, das die Nase dreht, und keinen Heckrotor. Der Hebel steht dann auf „Middle“ und ist gesperrt.</p>
+<p><strong>Wind am Heck:</strong> Strömt die Luft seitlich auf Heckausleger und Seitenflosse, dreht sie die Nase in den Wind und lässt den Hubschrauber leicht abrollen. Legt sich der Hubschrauber im Vorwärtsflug in die Kurve, dreht die schräge Anströmung die Nase in die Kurvenrichtung, so wie bei einem echten Hubschrauber (Windfahnenwirkung). Der Regler „Airflow“ unter „Yaw“ macht diesen Effekt spürbar. Ist er Ihnen zu stark, senken Sie ihn in „Flight in motion“.</p>
+<p><strong>Zusammenspiel:</strong> Halten Sie bei Seitenwind mit dem Pedal dagegen, kommt über den Hebel eine leichte Rollbewegung dazu. Genau dieses Zusammenspiel macht das Fliegen lebendig. Deshalb ist die richtige Einstellung von Drehrichtung und Hebel so wichtig.</p>
+<p>„Tandem“ ist nur für Hubschrauber mit zwei gegenläufigen Hauptrotoren gedacht, zum Beispiel die Chinook. Sind Sie bei der Drehrichtung unsicher, prüfen Sie sie im Bedienfeld und stellen Sie sie dort um. Sind Sie beim Hebel unsicher, hält „Middle“ diese Eigenschaft neutral; dann geht allerdings ein Teil der mechanischen Lebendigkeit verloren.</p>
+<h3 id="unbekannte-modelle-von-drittanbietern">7. Unbekannte Modelle von Drittanbietern</h3>
+<p><strong>Hubschrauber ohne FWX-Werksprofil:</strong> Wir können nicht jedes Modell testen. Hubschrauber ohne eigenes Werksprofil starten deshalb mit einer bewusst niedrigen Grundeinstellung, denn zu hohe Werte können ein unbekanntes Modell stark aufschaukeln. Anfangs ist darum kaum etwas zu spüren. Stellen Sie die Regler schrittweise nach oben, oder laden Sie das Profil eines Hubschraubers, das Ihnen bereits gefällt.</p>
+<p>Ein Modell, das FWX Flight Dynamics nicht kennt, startet mit niedrigen Grundwerten. Dazu zählen auch Modelle anderer Entwickler. Die Werkseinstellung von „Block strength“ liegt in beiden Abschnitten bei 25 % und „Overall Strength of Effect“ bei 40 %. Die Einzelregler in „Hover“ und „Flight in motion“ beginnen bewusst niedrig; den Startwert gibt das Werksprofil je Regler vor. „Speed gain“, „Output smoothing“ und „Effect build-up speed“ behalten ihre eigenen Startwerte. Ihre gespeicherten Profile bleiben davon unverändert. Tasten Sie sich von dort aus nach oben heran.</p>
+<p>Ein Hubschrauber, den das Programm nicht kennt, beginnt mit Hauptrotor und Heckrotor. Der Regler „Tail rotor lever arm“ startet auf „Below“, passend zu den meisten Hubschraubern. Das Programm schlägt die Drehrichtung vor. Sie können sie im Bedienfeld umstellen; gespeichert wird Ihre Wahl mit „SAVE PROFILE“. Hat Ihr Hubschrauber zwei gegenläufige Hauptrotoren, stellen Sie bitte „Tandem“ ein. Kontrollieren Sie „Main rotor direction“ und „Tail rotor lever arm“ in jedem Fall vor dem Flug, wie in Abschnitt 2 beschrieben.</p>
+<p>Richtig eingestellt funktionieren auch Modelle von Drittanbietern gut. Vorab einstellen können wir nicht jedes Modell, weil wir nicht wissen, welche Hubschrauber Sie besitzen, und nicht jedes Modell auf dem Markt kaufen und testen können.</p>
+<p>Werte können sich mit Updates des Modells, des Simulators oder anderer Programme ändern. Passen Sie Ihr Profil dann neu an.</p>
+<p>Unterschiedliche Computersysteme und Betriebssysteme führen trotz gleicher Einstellungen immer wieder zu unterschiedlichen Flugergebnissen. Selbst Hilfen wie eine automatische Trimmung wirken je nach System unterschiedlich. Die besten Ergebnisse gibt es mit ausgeschalteten Hilfen, das ist aber keine Voraussetzung.</p>
+<h3 id="hilfe-und-support">8. Hilfe und Support</h3>
+<ul>
+<li><strong>Fragezeichen im FWX Control Center:</strong> Halten Sie die Maus darüber, erscheint eine kurze Erklärung.</li>
+<li><strong>Knopf mit Doktorhut:</strong> Er sitzt neben dem Reiter und öffnet die Kurzanleitung direkt im FWX Control Center. Dieser Knopf ersetzt das frühere Fragezeichen am Reiter.</li>
+<li>Schreiben Sie uns bei Problemen, wir helfen Ihnen weiter.</li>
+<li><strong>Kontakt:</strong> support@fwx-simaviation.com</li>
+</ul>
+</section>
+
+</main>
+
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Produktinfo</div>
+      <a href="/de/faq.html">FAQ</a>
+      <a href="/de/install.html">Installationsanleitung</a>
+      <a href="/de/guide.html">Anleitung</a>
+      <a href="/de/flight-dynamics-explained.html">Flight Dynamics erklärt</a>
+      <a href="/de/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/de/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/de/mod-turbine-sound.html">EC135 Turbine Sound</a>
+      <a href="/de/changelog.html">Changelog</a>
+      <a href="/de/download.html">Download und erneuter Download</a>
+      <a href="/de/contact.html">Kontakt und Support</a>
+      <a href="/de/promo/">Promo</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket Shop</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Presse und Videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: Video über unsere Mods</a>
+      <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: die drei neuen Mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: drei Hubschrauber-Mods</a>
+      <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: die drei neuen Mods</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang, Update 1.49</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135-Klang</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135-Klang</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Rechtliches</div>
+      <a href="/de/">Startseite</a>
+      <a href="/de/impressum.html">Impressum</a>
+      <a href="/de/datenschutz.html">Datenschutz</a>
+      <a href="/de/agb.html">AGB</a>
+      <a href="/de/widerruf.html">Widerruf</a>
+      <a href="/de/widerruf-formular.html" class="k-widerruf">Vertrag widerrufen</a>
+      <a href="/de/support.html">Unterstütze uns &#9749;</a>
+    </div>
+  </div>
+  <p class="k-klein">Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows und Xbox sowie alle auf dieser Webseite genannten Namen von Hubschraubern, Herstellern, Entwicklern, Shops und Diensten sind Marken oder Namen ihrer jeweiligen Inhaber. Wir nennen sie nur, um zu beschreiben, womit unsere Produkte funktionieren und welche Dienste wir nutzen. FWX SimAviation ist ein unabhängiger Drittanbieter und ist mit Microsoft, Asobo Studio, Airbus Helicopters und den anderen genannten Hubschrauberherstellern nicht verbunden und wird von ihnen weder unterstützt noch empfohlen noch gesponsert.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
+</footer>
+<!-- FUSS ENDE -->
+
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");s.setAttribute("data-exclude-search","true");s.setAttribute("data-exclude-hash","true");document.head.appendChild(s);}</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+    <link rel="apple-touch-icon" href="/fwx-logo-256.png">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zählung abschalten - FWX SimAviation</title>
+<meta name="description" content="Klick auf den Knopf, um die Besuchszählung auf diesem Gerät abzuschalten.">
+        <link rel="stylesheet" href="/style.css">
+    <style>
+        :root { --accent: #0ea5e9; --accent-light: #38bdf8; --accent-glow: rgba(14, 165, 233, 0.3); --success: #22c55e; }
+</style>
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/de/notrack.html">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/notrack.html">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/notrack.html">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/notrack.html">
+<meta property="og:url" content="https://fwx-simaviation.com/de/notrack.html">
+<meta property="og:locale" content="de_DE">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer></script>
+<!-- DATEN ENDE -->
+</head>
+<body>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/de/" aria-label="FWX SimAviation, Startseite"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/de/#uebersicht">Preise</a>
+      <nav class="k-sprachen" aria-label="Sprache"><a href="/notrack.html" hreflang="en" aria-label="Englisch">EN</a><a href="/de/notrack.html" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a></nav>
+    </div>
+  </div>
+</header>
+<!-- KOPF ENDE -->
+
+    <section class="legal-page" style="text-align: center; padding-top: 80px;">
+        <div class="container">
+            <h1 style="font-size: clamp(1.7rem, 7vw, 3rem);">Zählung abschalten</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 640px; margin: 24px auto;">Klick auf den Knopf, um die Besuchszählung auf diesem Gerät abzuschalten.</p>
+            <p style="margin: 24px auto;"><button type="button" class="btn btn-primary" id="aus" style="font-size: 1.1rem; padding: 16px 32px; cursor: pointer;">Zählung abschalten</button></p>
+            <p id="st" role="status" style="color: #22c55e;"></p>
+        </div>
+
+        <script>
+        (function () {
+            var st = document.getElementById("st");
+            if (localStorage.getItem("fwx-notrack")) st.textContent = "Die Zählung ist auf diesem Gerät bereits abgeschaltet.";
+            document.getElementById("aus").addEventListener("click", function () { localStorage.setItem("fwx-notrack", "1"); st.textContent = "Die Zählung ist auf diesem Gerät abgeschaltet. Du kannst diese Seite schließen."; });
+        })();
+        </script>
+    </section>
+
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Produktinfo</div>
+      <a href="/de/faq.html">FAQ</a>
+      <a href="/de/install.html">Installationsanleitung</a>
+      <a href="/de/guide.html">Anleitung</a>
+      <a href="/de/flight-dynamics-explained.html">Flight Dynamics erklärt</a>
+      <a href="/de/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/de/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/de/mod-turbine-sound.html">EC135 Turbine Sound</a>
+      <a href="/de/changelog.html">Changelog</a>
+      <a href="/de/download.html">Download und erneuter Download</a>
+      <a href="/de/contact.html">Kontakt und Support</a>
+      <a href="/de/promo/">Promo</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket Shop</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Presse und Videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: Video über unsere Mods</a>
+      <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: die drei neuen Mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: drei Hubschrauber-Mods</a>
+      <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: die drei neuen Mods</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang, Update 1.49</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135-Klang</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135-Klang</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135-Klang</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Rechtliches</div>
+      <a href="/de/">Startseite</a>
+      <a href="/de/impressum.html">Impressum</a>
+      <a href="/de/datenschutz.html">Datenschutz</a>
+      <a href="/de/agb.html">AGB</a>
+      <a href="/de/widerruf.html">Widerruf</a>
+      <a href="/de/widerruf-formular.html" class="k-widerruf">Vertrag widerrufen</a>
+      <a href="/de/support.html">Unterstütze uns &#9749;</a>
+    </div>
+  </div>
+  <p class="k-klein">Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows und Xbox sowie alle auf dieser Webseite genannten Namen von Hubschraubern, Herstellern, Entwicklern, Shops und Diensten sind Marken oder Namen ihrer jeweiligen Inhaber. Wir nennen sie nur, um zu beschreiben, womit unsere Produkte funktionieren und welche Dienste wir nutzen. FWX SimAviation ist ein unabhängiger Drittanbieter und ist mit Microsoft, Asobo Studio, Airbus Helicopters und den anderen genannten Hubschrauberherstellern nicht verbunden und wird von ihnen weder unterstützt noch empfohlen noch gesponsert.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
+</footer>
+<!-- FUSS ENDE -->
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+<link rel="apple-touch-icon" href="/fwx-logo-256.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdraw from contract - FWX SimAviation</title>
+<style>:root {
+  --bg: #05050a;
+  --bg-alt: #0a0f1f;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.1);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #0ea5e9;
+  --brand-2: #0284c7;
+  --accent: #7dd3fc;
+  --ok: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+main {
+  max-width: 720px; margin: 0 auto;
+  padding: 60px 20px 80px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 900; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.1;
+  margin-bottom: 14px;
+  text-align: center;
+}
+h1 .accent {
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede {
+  font-size: 17px; color: var(--text-dim);
+  margin: 0 auto 44px; max-width: 560px;
+  text-align: center;
+}
+
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px 38px;
+  text-align: center;
+  box-shadow: 0 30px 80px -30px rgba(14,165,233,0.35);
+}
+.contact-icon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-2), var(--brand));
+  display: grid; place-items: center; margin: 0 auto 22px;
+  box-shadow: 0 20px 50px -15px rgba(14,165,233,0.7);
+}
+.contact-icon svg { width: 34px; height: 34px; color: #fff; }
+.contact-card h2 {
+  color: #fff; font-size: 24px; font-weight: 800;
+  margin-bottom: 10px;
+}
+.contact-card p.intro {
+  color: var(--text-dim); font-size: 16px;
+  margin-bottom: 26px;
+}
+.contact-card .email-line {
+  display: inline-block;
+  padding: 12px 22px;
+  background: rgba(14,165,233,0.08);
+  border: 1px solid rgba(14,165,233,0.3);
+  border-radius: 10px;
+  color: var(--accent);
+  font-size: 15px; font-weight: 600;
+  margin-bottom: 26px;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.3px;
+}
+
+.contact-form {
+  text-align: left;
+  margin-bottom: 20px;
+}
+.contact-form .row {
+  display: grid; gap: 14px;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 14px;
+}
+.contact-form .row.full { grid-template-columns: 1fr; }
+.contact-form label {
+  display: block;
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-dim); font-weight: 700;
+  margin-bottom: 6px;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 0;
+  border-color: rgba(14,165,233,0.5);
+  background: rgba(255,255,255,0.07);
+}
+.contact-form textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.5;
+}
+.contact-form .submit-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%;
+  padding: 16px 24px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 800; font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 20px 50px -15px rgba(14,165,233,0.55);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.contact-form .submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 60px -15px rgba(14,165,233,0.8);
+}
+
+.hint {
+  font-size: 13px; color: var(--text-muted);
+  margin-top: 12px;
+  text-align: center;
+}
+.hint strong { color: #fff; }
+
+.alt-channels {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.alt-channels p {
+  color: var(--text-dim); font-size: 14px; margin-bottom: 16px;
+}
+.alt-channels .links {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+}
+.alt-channels .links a {
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 14px; font-weight: 600;
+  text-decoration: none;
+}
+.alt-channels .links a:hover {
+  color: #fff; border-color: rgba(14,165,233,0.4);
+  text-decoration: none;
+}
+
+.response-time {
+  margin-top: 30px;
+  padding: 16px 22px;
+  background: rgba(34,197,94,0.06);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 12px;
+  color: #bbf7d0;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .contact-form .row { grid-template-columns: 1fr; }
+  .contact-card { padding: 32px 22px; }
+}
+
+[hidden] { display: none !important; }
+.wf-falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-form .field-help { font-size: 13px; color: var(--text-dim); margin-top: 6px; }
+.wf-summary { text-align: left; margin: 0 0 22px; border: 1px solid var(--border); border-radius: 12px; padding: 8px 18px; }
+.wf-summary div { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.wf-summary div:last-child { border-bottom: 0; }
+.wf-summary dt { font-size: 13px; color: var(--text-dim); }
+.wf-summary dd { color: #fff; font-size: 16px; overflow-wrap: anywhere; }
+.wf-back { display: block; width: 100%; margin-top: 12px; padding: 13px 24px; background: transparent; border: 1px solid var(--border); border-radius: 12px; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+.contact-form .submit-btn:disabled, .wf-back:disabled { opacity: 0.55; cursor: default; transform: none; }
+.contact-form button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#wf-h2-1:focus, #wf-h2-2:focus, #wf-ok:focus { outline: 0; }
+.wf-msg { text-align: left; border-radius: 12px; padding: 16px 18px; margin: 0 0 18px; font-size: 15px; overflow-wrap: anywhere; }
+.wf-msg.ok { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.45); color: #bbf7d0; }
+.wf-msg.err { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.5); color: #fecaca; }
+.wf-msg a { text-decoration: underline; }
+.hint, .hint a { overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  h1 { font-size: 28px; hyphens: manual; overflow-wrap: break-word; }
+}
+</style>
+<noscript><style>#wf-step2 { display: block !important; } #wf-next, #wf-back, .wf-summary { display: none !important; }</style></noscript>
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/withdrawal-form.html">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/withdrawal-form.html">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/widerruf-formular.html">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/withdrawal-form.html">
+<meta property="og:url" content="https://fwx-simaviation.com/withdrawal-form.html">
+<meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer></script>
+<!-- DATEN ENDE -->
+</head>
+<body>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/" aria-label="FWX SimAviation, home page"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/#overview">Prices</a>
+      <nav class="k-sprachen" aria-label="Language"><a href="/withdrawal-form.html" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="/de/widerruf-formular.html" hreflang="de" aria-label="German">DE</a></nav>
+    </div>
+  </div>
+</header>
+<!-- KOPF ENDE -->
+
+<main>
+
+  <h1>Withdraw from <span class="accent">contract</span>.</h1>
+  <p class="lede">Here you can withdraw online from a contract concluded with us. You do not have to give a reason. Details are in the <a href="/widerruf.html">Cancellation Policy</a>.</p>
+
+  <div class="contact-card">
+
+    <noscript><div class="wf-msg">The form also works without JavaScript: fill in the fields and click "Confirm withdrawal".</div></noscript>
+
+    <form class="contact-form" id="wf-form"
+          action="https://fwx-download.fwx-aviation.workers.dev/widerruf"
+          method="post" accept-charset="utf-8">
+
+      <input type="hidden" name="lang" value="en">
+      <div class="wf-falle" aria-hidden="true">
+        <label for="wf-firma-url">Please leave empty</label>
+        <input type="text" id="wf-firma-url" name="firma_url" value="" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div id="wf-step1">
+        <h2 id="wf-h2-1" tabindex="-1">Step 1 of 2: Your details</h2>
+        <p class="intro">Please fill in all three fields.</p>
+
+        <div class="row full">
+          <div>
+            <label for="wf-name">Name</label>
+            <input type="text" id="wf-name" name="name" maxlength="200" autocomplete="name" required>
+          </div>
+        </div>
+        <div class="row full">
+          <div>
+            <label for="wf-order">Order number or product</label>
+            <input type="text" id="wf-order" name="order" maxlength="200" autocomplete="off" aria-describedby="wf-order-help" required>
+            <p class="field-help" id="wf-order-help">For example FWX-0123. If you do not have the number at hand, the name of the product is enough.</p>
+          </div>
+        </div>
+        <div class="row full">
+          <div>
+            <label for="wf-email">Email address</label>
+            <input type="email" id="wf-email" name="email" maxlength="200" autocomplete="email" aria-describedby="wf-email-help" required>
+            <p class="field-help" id="wf-email-help">We will send the acknowledgement of receipt to this address.</p>
+          </div>
+        </div>
+
+        <button type="button" class="submit-btn" id="wf-next" disabled>Continue</button>
+      </div>
+
+      <div id="wf-step2" hidden>
+        <h2 id="wf-h2-2" tabindex="-1">Step 2 of 2: Confirm withdrawal</h2>
+        <p class="intro">Please check your details. Your withdrawal is only sent when you click &ldquo;Confirm withdrawal&rdquo;.</p>
+
+        <dl class="wf-summary">
+          <div><dt>Statement</dt><dd>I hereby withdraw from the contract named below.</dd></div>
+          <div><dt>Name</dt><dd id="wf-s-name"></dd></div>
+          <div><dt>Order number or product</dt><dd id="wf-s-order"></dd></div>
+          <div><dt>Email address for the acknowledgement of receipt</dt><dd id="wf-s-email"></dd></div>
+        </dl>
+
+        <div class="wf-msg err" id="wf-err" role="alert" hidden></div>
+
+        <button type="submit" class="submit-btn" id="wf-send">Confirm withdrawal</button>
+        <button type="button" class="wf-back" id="wf-back">Change details</button>
+      </div>
+    </form>
+
+    <div id="wf-done" hidden>
+      <h2 id="wf-ok" tabindex="-1">Your withdrawal has been received</h2>
+      <div class="wf-msg ok" role="status">
+        <p>We have received and stored your withdrawal.</p>
+        <p id="wf-ref-line" hidden>Your reference: <strong id="wf-ref"></strong></p>
+        <p>We will send the acknowledgement of receipt with content, date and time by email to <strong id="wf-ok-mail"></strong></p>
+      </div>
+      <p class="hint">You do not need to do anything else.</p>
+    </div>
+
+    <div class="hint">You can also declare your withdrawal by email to <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>.</div>
+    <div class="hint">How we process your details is explained in the <a href="/datenschutz.html">Privacy Policy</a>.</div>
+
+  </div>
+
+</main>
+
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Product info</div>
+      <a href="/faq.html">FAQ</a>
+      <a href="/install.html">Installation guide</a>
+      <a href="/guide.html">Guide</a>
+      <a href="/flight-dynamics-explained.html">Flight Dynamics explained</a>
+      <a href="/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/mod-turbine-sound.html">EC135 Turbine Sound</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/download.html">Download / re-download</a>
+      <a href="/contact.html">Contact &amp; support</a>
+      <a href="/promo/">Promo</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
+      <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket store</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Press and videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: video about our mods (German)</a>
+      <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: three new mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: three helicopter mods (German)</a>
+      <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: three new mods</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135 sound, update 1.49 (German)</a>
+      <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135 sound</a>
+      <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135 sound</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135 sound (German)</a>
+    </div>
+    <div class="k-spalte">
+      <div class="k-titel">Legal</div>
+      <a href="/">Home page</a>
+      <a href="/impressum.html">Legal notice</a>
+      <a href="/datenschutz.html">Privacy</a>
+      <a href="/agb.html">Terms</a>
+      <a href="/widerruf.html">Cancellation</a>
+      <a href="/withdrawal-form.html" class="k-widerruf">Withdraw from contract</a>
+      <a href="/support.html">Support us &#9749;</a>
+    </div>
+  </div>
+  <p class="k-klein">We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows and Xbox and all names of helicopters, manufacturers, developers, shops and services mentioned on this website are trademarks or names of their respective owners. We mention them only to describe what our products work with and which services we use. FWX SimAviation is an independent third-party developer and is not affiliated with, endorsed by, or sponsored by Microsoft, Asobo Studio, Airbus Helicopters or the other helicopter manufacturers mentioned.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
+</footer>
+<!-- FUSS ENDE -->
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("wf-form"), step1 = $("wf-step1"), step2 = $("wf-step2");
+  var next = $("wf-next"), send = $("wf-send"), back = $("wf-back"), err = $("wf-err");
+  var fields = ["name", "order", "email"], busy = false;
+
+  function show(two) {
+    step1.hidden = two; step2.hidden = !two;
+    send.disabled = !two; err.hidden = true;
+    $(two ? "wf-h2-2" : "wf-h2-1").focus();
+  }
+  function toStep2() {
+    var i, f;
+    for (i = 0; i < fields.length; i++) {
+      f = $("wf-" + fields[i]);
+      f.value = f.value.trim();
+      f.setCustomValidity("");
+      if (!f.value) f.setCustomValidity("Please fill in this field.");
+      else if (fields[i] === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s.]+$/.test(f.value)) f.setCustomValidity("Please enter a valid email address.");
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+    }
+    for (i = 0; i < fields.length; i++) $("wf-s-" + fields[i]).textContent = $("wf-" + fields[i]).value;
+    show(true);
+  }
+  function fail(text) {
+    err.innerHTML = text; err.hidden = false;
+    busy = false; send.disabled = false; back.disabled = false; send.textContent = "Confirm withdrawal";
+  }
+
+  fields.forEach(function (n) {
+    $("wf-" + n).addEventListener("input", function () { this.setCustomValidity(""); });
+  });
+  next.disabled = false; send.disabled = true;
+  next.addEventListener("click", toStep2);
+  back.addEventListener("click", function () { show(false); });
+  step1.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); toStep2(); }
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (step2.hidden || busy) return;
+    busy = true; err.hidden = true; send.disabled = true; back.disabled = true; send.textContent = "Sending …";
+    fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+      .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, status: r.status, text: t }; }); })
+      .then(function (r) {
+        if (!r.ok) { fail(r.status === 400 ? "<strong>Your withdrawal was not sent.</strong> The details could not be processed. Please check your name and email address or send your withdrawal by email to <a href='mailto:support@fwx-simaviation.com'>support@fwx-simaviation.com</a>." : "<strong>Your withdrawal could not be stored.</strong> Please try again or send it by email to <a href='mailto:support@fwx-simaviation.com'>support@fwx-simaviation.com</a>."); return; }
+        var code = new DOMParser().parseFromString(r.text, "text/html").querySelector(".code");
+        code = code ? code.textContent.trim() : "";
+        if (!/^[0-9a-f]{8}$/.test(code)) throw new Error("kein Kennzeichen");
+        $("wf-ref").textContent = code; $("wf-ref-line").hidden = false;
+        $("wf-ok-mail").textContent = $("wf-email").value;
+        form.hidden = true; $("wf-done").hidden = false; $("wf-ok").focus();
+      })
+      .catch(function () { fail("<strong>We could not determine whether your withdrawal arrived.</strong> Please check your internet connection and try again, or send it by email to <a href='mailto:support@fwx-simaviation.com'>support@fwx-simaviation.com</a>."); });
+  });
+})();
+</script>
+
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");s.setAttribute("data-exclude-search","true");s.setAttribute("data-exclude-hash","true");document.head.appendChild(s);}</script>
+</body>
+</html>

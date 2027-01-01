@@ -1,190 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
-    <link rel="apple-touch-icon" href="/fwx-logo-256.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Widerruf / Cancellation Policy - FWX SimAviation</title>
-        <script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");document.head.appendChild(s);}</script>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        :root { --accent: #0ea5e9; --accent-light: #38bdf8; --accent-glow: rgba(14, 165, 233, 0.3); }
-        .lang-toggle { display: flex; gap: 4px; background: var(--bg-card); padding: 4px; border-radius: 8px; border: 1px solid var(--border); align-items: center; margin-left: 14px; }
-        .lang-toggle button { background: none; border: none; color: var(--text-secondary); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
-        .lang-toggle button.active { background: var(--accent); color: #fff; }
-        .de { display: none; }
-        html[lang="de"] .en { display: none; }
-        html[lang="de"] .de { display: block; }
-    
-/* ===== FOOTER, einheitlich 01.10.2026. Feste Farben, damit die Fussleiste
-   in beiden Design-Systemen der Seite identisch aussieht. ===== */
-.t-footer {
-  padding: 60px 20px 40px;
-  background: #05050a;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  font-size: 13px; color: #64748b;
-  text-align: left;
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/fwx-logo-32.png">
+<link rel="apple-touch-icon" href="/fwx-logo-256.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancellation Policy - FWX SimAviation</title>
+<meta name="description" content="Cancellation Policy of FWX SimAviation with the model withdrawal form.">
+<style>:root {
+  --bg: #05050a;
+  --bg-alt: #0a0f1f;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.1);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #0ea5e9;
+  --brand-2: #0284c7;
+  --accent: #7dd3fc;
+  --ok: #22c55e;
 }
-.t-footer-grid {
-  max-width: 1080px; margin: 0 auto;
-  display: grid; gap: 40px;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
-.t-footer-col { display: flex; flex-direction: column; gap: 6px; }
-.t-footer-head {
-  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
-  color: #7dd3fc; font-weight: 700;
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+main {
+  max-width: 720px; margin: 0 auto;
+  padding: 60px 20px 80px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 900; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.1;
+  margin-bottom: 14px;
+  text-align: center;
+}
+h1 .accent {
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede {
+  font-size: 17px; color: var(--text-dim);
+  margin: 0 auto 44px; max-width: 560px;
+  text-align: center;
+}
+
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px 38px;
+  text-align: center;
+  box-shadow: 0 30px 80px -30px rgba(14,165,233,0.35);
+}
+.contact-icon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-2), var(--brand));
+  display: grid; place-items: center; margin: 0 auto 22px;
+  box-shadow: 0 20px 50px -15px rgba(14,165,233,0.7);
+}
+.contact-icon svg { width: 34px; height: 34px; color: #fff; }
+.contact-card h2 {
+  color: #fff; font-size: 24px; font-weight: 800;
   margin-bottom: 10px;
 }
-.t-footer-col a {
-  color: #94a3b8; font-size: 14px;
-  padding: 3px 0; margin: 0;
-  text-decoration: none;
-  transition: color 0.15s ease;
+.contact-card p.intro {
+  color: var(--text-dim); font-size: 16px;
+  margin-bottom: 26px;
 }
-.t-footer-col a:hover { color: #fff; }
-.t-footer-bottom {
-  max-width: 1080px; margin: 40px auto 0;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  text-align: center;
-  color: #64748b;
+.contact-card .email-line {
+  display: inline-block;
+  padding: 12px 22px;
+  background: rgba(14,165,233,0.08);
+  border: 1px solid rgba(14,165,233,0.3);
+  border-radius: 10px;
+  color: var(--accent);
+  font-size: 15px; font-weight: 600;
+  margin-bottom: 26px;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.3px;
 }
-.t-footer > div[style] a { color: #64748b; }
 
-/* ===== MARKENBLOCK KOPFZEILE, einheitlich 01.10.2026. Werte 1:1 aus der
-   Vorschauseite uebernommen, Farbe fest, damit es in beiden Design-Systemen
-   identisch aussieht. ===== */
-.nav-word { display: flex; flex-direction: column; line-height: 1; }
-.nav-fwx { font-size: 28px; font-weight: 900; letter-spacing: 3px; color: #fff; }
-.nav-sim { font-size: 13px; font-weight: 600; letter-spacing: 4px; color: #0ea5e9; margin-top: 4px; }
-.t-nav-logo, .fwx-brand-logo {
-  width: 60px; height: 60px; padding: 0; border: 0;
-  background: transparent; flex: 0 0 auto;
-  box-shadow: 0 0 18px -2px rgba(14,165,233,0.55);
+.contact-form {
+  text-align: left;
+  margin-bottom: 20px;
 }
-.fwx-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-@media (max-width: 600px) {
-  .nav-fwx { font-size: 20px; letter-spacing: 2px; }
-  .nav-sim { font-size: 10px; letter-spacing: 2.4px; margin-top: 3px; }
-  .t-nav-logo, .fwx-brand-logo { width: 42px; height: 42px; }
+.contact-form .row {
+  display: grid; gap: 14px;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 14px;
+}
+.contact-form .row.full { grid-template-columns: 1fr; }
+.contact-form label {
+  display: block;
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-dim); font-weight: 700;
+  margin-bottom: 6px;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 0;
+  border-color: rgba(14,165,233,0.5);
+  background: rgba(255,255,255,0.07);
+}
+.contact-form textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.5;
+}
+.contact-form .submit-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%;
+  padding: 16px 24px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 800; font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 20px 50px -15px rgba(14,165,233,0.55);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.contact-form .submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 60px -15px rgba(14,165,233,0.8);
+}
+
+.hint {
+  font-size: 13px; color: var(--text-muted);
+  margin-top: 12px;
+  text-align: center;
+}
+.hint strong { color: #fff; }
+
+.alt-channels {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.alt-channels p {
+  color: var(--text-dim); font-size: 14px; margin-bottom: 16px;
+}
+.alt-channels .links {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+}
+.alt-channels .links a {
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 14px; font-weight: 600;
+  text-decoration: none;
+}
+.alt-channels .links a:hover {
+  color: #fff; border-color: rgba(14,165,233,0.4);
+  text-decoration: none;
+}
+
+.response-time {
+  margin-top: 30px;
+  padding: 16px 22px;
+  background: rgba(34,197,94,0.06);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 12px;
+  color: #bbf7d0;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .contact-form .row { grid-template-columns: 1fr; }
+  .contact-card { padding: 32px 22px; }
+}
+
+@media (max-width: 620px) {
+  h1 { font-size: 27px; hyphens: manual; overflow-wrap: break-word; }
+  main p, main h2, main a, main code { overflow-wrap: anywhere; }
 }
 </style>
+<!-- DATEN ANFANG -->
+<link rel="canonical" href="https://fwx-simaviation.com/widerruf.html">
+<link rel="alternate" hreflang="en" href="https://fwx-simaviation.com/widerruf.html">
+<link rel="alternate" hreflang="de" href="https://fwx-simaviation.com/de/widerruf.html">
+<link rel="alternate" hreflang="x-default" href="https://fwx-simaviation.com/widerruf.html">
+<meta property="og:url" content="https://fwx-simaviation.com/widerruf.html">
+<meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="/gemeinsam.css">
+<script src="/sprache.js" defer></script>
+<!-- DATEN ENDE -->
 </head>
 <body>
+<!-- KOPF ANFANG -->
+<header class="k-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/" aria-label="FWX SimAviation, home page"><img src="/fwx-logo.svg" alt="" width="60" height="60"><span class="k-wort"><span class="k-fwx">FWX</span><span class="k-sim">SimAviation</span></span></a>
+    <div class="k-rechts">
+      <a class="k-preise" href="/#overview">Prices</a>
+      <nav class="k-sprachen" aria-label="Language"><a href="/widerruf.html" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="/de/widerruf.html" hreflang="de" aria-label="German">DE</a></nav>
+    </div>
+  </div>
+</header>
+<!-- KOPF ENDE -->
 
-    <nav class="nav">
-        <div class="container nav-inner">
-            <a href="/" class="nav-logo fwx-brand">
-                <img src="/fwx-logo.svg" alt="FWX SimAviation" class="fwx-brand-logo">
-                <span class="nav-word"><span class="nav-fwx">FWX</span><span class="nav-sim">SimAviation</span></span>
-            </a>
-            <div class="nav-links">
-                <a href="index.html" class="en">Back to Home</a>
-                <a href="index.html" class="de">Zur&uuml;ck zur Hauptseite</a>
-                <span class="lang-toggle">
-                    <button class="active" onclick="setLang('en')">EN</button>
-                    <button onclick="setLang('de')">DE</button>
-                </span>
-            </div>
-        </div>
-    </nav>
+<main class="rechtstext">
 
-    <section class="legal-page">
-        <div class="container">
-            <h1 class="en">Cancellation Policy</h1>
-            <h1 class="de">Widerrufsbelehrung</h1>
-            <a href="/widerruf-formular.html" class="de" style="margin:18px 0 28px;padding:16px 28px;border-radius:12px;width:fit-content;background:linear-gradient(90deg,#0284c7,#0ea5e9);color:#fff;font-weight:800;font-size:16px;text-decoration:none;border:1px solid rgba(255,255,255,0.18);box-shadow:0 20px 50px -15px rgba(14,165,233,0.55);">Vertrag widerrufen</a>
-            <a href="/widerruf-formular.html" class="en" style="margin:18px 0 28px;padding:16px 28px;border-radius:12px;width:fit-content;background:linear-gradient(90deg,#0284c7,#0ea5e9);color:#fff;font-weight:800;font-size:16px;text-decoration:none;border:1px solid rgba(255,255,255,0.18);box-shadow:0 20px 50px -15px rgba(14,165,233,0.55);">Cancel contract</a>
+<h1>Cancellation Policy</h1>
+<a href="/withdrawal-form.html" style="display:inline-block;margin:18px 0 28px;padding:16px 28px;border-radius:12px;background:linear-gradient(90deg,#0284c7,#0ea5e9);color:#fff;font-weight:800;font-size:16px;text-decoration:none;border:1px solid rgba(255,255,255,0.18);box-shadow:0 20px 50px -15px rgba(14,165,233,0.55);">Withdraw from contract</a>
 
-            <h2 class="en">Right of Withdrawal</h2>
-            <h2 class="de">Widerrufsrecht</h2>
-            <p class="en">You have the right to withdraw from this contract within <strong>fourteen days</strong> without giving any reason. The withdrawal period is fourteen days from the date of the contract. To exercise your right of withdrawal, you must inform us by a clear statement (e.g. a letter or email):</p>
-            <p class="de">Sie haben das Recht, binnen <strong>vierzehn Tagen</strong> ohne Angabe von Gr&uuml;nden diesen Vertrag zu widerrufen. Die Widerrufsfrist betr&auml;gt vierzehn Tage ab dem Tag des Vertragsschlusses. Um Ihr Widerrufsrecht auszu&uuml;ben, m&uuml;ssen Sie uns mittels einer eindeutigen Erkl&auml;rung (z.B. per Brief oder E-Mail) informieren:</p>
-            <p>
-                <strong>Elmar Lahnstein</strong><br>
-                Finn West<br>
-                Hittorfstr. 13, 84489 Burghausen<br>
-                E-Mail: <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>
-            </p>
+<h2>Right of withdrawal</h2>
+<p>You have the right to withdraw from this contract within 14 days without giving any reason.</p>
+<p>The withdrawal period will expire after 14 days from the day of the conclusion of the contract.</p>
+<p>To exercise the right of withdrawal, you must inform us (Elmar Lahnstein, FWX SimAviation, Hittorfstr. 13, 84489 Burghausen, Germany, Phone: <a href="tel:+4986776687318">+49 8677 6687318</a>, email: <a href="mailto:support@fwx-simaviation.com">support@fwx-simaviation.com</a>) of your decision to withdraw from this contract by an unequivocal statement (e.g. a letter sent by post or email). You may use the attached model withdrawal form, but it is not obligatory. You can also exercise your right of withdrawal online at <a href="/withdrawal-form.html">https://fwx-simaviation.com/withdrawal-form.html</a>. If you use this online feature, we will send you an acknowledgement of receipt of the withdrawal on a durable medium (e.g. by email), including its content and the date and time of its submission, without undue delay.</p>
+<p>To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.</p>
+<h2>Effects of withdrawal</h2>
+<p>If you withdraw from this contract, we shall reimburse to you all payments received from you, including the costs of delivery (with the exception of the supplementary costs resulting from your choice of a type of delivery other than the least expensive type of standard delivery offered by us), without undue delay and in any event not later than 14 days from the day on which we are informed about your decision to withdraw from this contract. We will carry out such reimbursement using the same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise; in any event, you will not incur any fees as a result of such reimbursement.</p>
+<h2>Model withdrawal form</h2>
+<div style="padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); margin: 16px 0;">
+    <p>(complete and return this form only if you wish to withdraw from the contract)</p>
+    <p>To Elmar Lahnstein, FWX SimAviation, Hittorfstr. 13, 84489 Burghausen, Germany, email: support@fwx-simaviation.com:</p>
+    <p>I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods (*)/for the provision of the following service (*), _______________</p>
+    <p>Ordered on (*)/received on (*), _______________</p>
+    <p>Name of consumer(s), _______________</p>
+    <p>Address of consumer(s), _______________</p>
+    <p>Signature of consumer(s) (only if this form is notified on paper), _______________</p>
+    <p>Date _______________</p>
+    <p>(*) Delete as appropriate.</p>
+</div>
 
-            <h2 class="en">Consequences of Withdrawal</h2>
-            <h2 class="de">Folgen des Widerrufs</h2>
-            <p class="en">If you withdraw, we will refund all payments received from you within fourteen days using the same payment method. No fees will be charged for this refund.</p>
-            <p class="de">Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen unverz&uuml;glich und sp&auml;testens binnen vierzehn Tagen zur&uuml;ckzuzahlen. F&uuml;r diese R&uuml;ckzahlung verwenden wir dasselbe Zahlungsmittel.</p>
+<hr style="border:0;border-top:1px solid var(--border);margin:48px 0 32px;">
+<h2>Additional information (not part of the instructions on withdrawal)</h2>
+<p>You can also find the online withdrawal function on this website via &ldquo;Withdraw from contract&rdquo; in the footer.</p>
+<p>The withdrawal period of 14 days also applies if you have already downloaded the product. Your right of withdrawal does not expire early because of the download.</p>
 
-            <h2 class="en">Early Expiration for Digital Content</h2>
-            <h2 class="de">Vorzeitiges Erl&ouml;schen bei digitalen Inhalten</h2>
-            <p class="en">Pursuant to &sect; 356(5) BGB, the right of withdrawal expires for digital content not on a physical medium when the consumer expressly consents to early performance and acknowledges the loss of the right of withdrawal, and the provider has confirmed this on a durable medium.</p>
-            <p class="de">Gem&auml;&szlig; &sect; 356 Abs. 5 BGB erlischt das Widerrufsrecht bei digitalen Inhalten, wenn der Verbraucher der vorzeitigen Ausf&uuml;hrung ausdr&uuml;cklich zugestimmt und die Kenntnis vom Verlust des Widerrufsrechts best&auml;tigt hat, und der Anbieter dies auf dauerhaftem Datentr&auml;ger best&auml;tigt hat.</p>
+<p style="margin-top: 48px; color: var(--text-muted); font-size: 0.8rem;">Last updated: January 2027</p>
 
+</main>
 
-            <h2 class="en">Model Withdrawal Form</h2>
-            <h2 class="de">Muster-Widerrufsformular</h2>
-            <div style="padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); margin: 16px 0;">
-                <p class="en"><em>(If you wish to withdraw from the contract, please fill out this form and send it back.)</em></p>
-                <p class="de"><em>(Wenn Sie den Vertrag widerrufen wollen, f&uuml;llen Sie bitte dieses Formular aus und senden Sie es zur&uuml;ck.)</em></p>
-                <p>
-                    <span class="en">To:</span><span class="de">An:</span><br>
-                    Elmar Lahnstein, Finn West<br>
-                    Hittorfstr. 13, 84489 Burghausen<br>
-                    E-Mail: support@fwx-simaviation.com
-                </p>
-                <p class="en">I/we hereby withdraw from the contract for the following digital content: _______________</p>
-                <p class="de">Hiermit widerrufe(n) ich/wir den Vertrag &uuml;ber folgende digitale Inhalte: _______________</p>
-                <p><span class="en">Ordered on / received on:</span><span class="de">Bestellt am / erhalten am:</span> _______________</p>
-                <p><span class="en">Name:</span><span class="de">Name:</span> _______________</p>
-                <p><span class="en">Address:</span><span class="de">Anschrift:</span> _______________</p>
-                <p><span class="en">Date:</span><span class="de">Datum:</span> _______________</p>
-            </div>
-
-            <p style="margin-top: 48px; color: var(--text-muted); font-size: 0.8rem;"><span class="en">Last updated:</span><span class="de">Stand:</span> March 2026</p>
-            </div>
-    </section>
-    <footer class="t-footer">
-  <div class="t-footer-grid">
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Product info</div>
+<!-- FUSS ANFANG -->
+<footer class="k-fuss">
+  <div class="k-spalten">
+    <div class="k-spalte">
+      <div class="k-titel">Product info</div>
       <a href="/faq.html">FAQ</a>
       <a href="/install.html">Installation guide</a>
+      <a href="/guide.html">Guide</a>
+      <a href="/flight-dynamics-explained.html">Flight Dynamics explained</a>
+      <a href="/mod-flight-dynamics.html">Flight Dynamics</a>
+      <a href="/mod-rotor-shadow.html">Rotor Shadow</a>
+      <a href="/mod-turbine-sound.html">EC135 Turbine Sound</a>
       <a href="/changelog.html">Changelog</a>
       <a href="/download.html">Download / re-download</a>
       <a href="/contact.html">Contact &amp; support</a>
       <a href="/promo/">Promo</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Community</div>
+    <div class="k-spalte">
+      <div class="k-titel">Community</div>
       <a href="https://www.youtube.com/@FWX-SimAviation" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://secure.simmarket.com/fwxaviation.mhtml" target="_blank" rel="noopener noreferrer">SimMarket store</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Press</div>
+    <div class="k-spalte">
+      <div class="k-titel">Press and videos</div>
+      <a href="https://www.youtube.com/watch?v=7E-WHdNmX34" target="_blank" rel="noopener noreferrer">JayDee: video about our mods (German)</a>
       <a href="https://msfsaddons.com/2026/09/10/fwx-takes-aim-at-three-msfs-2024-helicopter-shortcomings-at-once/" target="_blank" rel="noopener noreferrer">MSFS Addons: three new mods</a>
+      <a href="https://www.simflight.de/2026/09/08/helicopter-universal-bundle-msfs-2024-simflight/" target="_blank" rel="noopener noreferrer">simFlight.de: three helicopter mods (German)</a>
       <a href="https://thresholdx.net/fwx-aviation-releases-three-default-helicopter-improvements-for-msfs-2024/" target="_blank" rel="noopener noreferrer">Threshold: three new mods</a>
+      <a href="https://www.simflight.de/2026/06/08/msfs-2024-grosses-update-v1-49-fuer-das-fwx-ec135-sound-pack/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135 sound, update 1.49 (German)</a>
       <a href="https://msfsaddons.com/2026/04/05/fwx-aviation-brings-real-world-ec135-audio-and-rotor-haptics-to-msfs-2024/" target="_blank" rel="noopener noreferrer">MSFS Addons: EC135 sound</a>
       <a href="https://thresholdx.net/news/fwx135" target="_blank" rel="noopener noreferrer">Threshold: EC135 sound</a>
+      <a href="https://www.simflight.de/2026/04/04/fwx-ec135-sound-enhancement-pack-realistischer-turbinensound-fuer-den-msfs-2024/" target="_blank" rel="noopener noreferrer">simFlight.de: EC135 sound (German)</a>
     </div>
-
-    <div class="t-footer-col">
-      <div class="t-footer-head">Legal</div>
-      <a href="/">Main site</a>
-      <a href="/impressum.html">Impressum</a>
+    <div class="k-spalte">
+      <div class="k-titel">Legal</div>
+      <a href="/">Home page</a>
+      <a href="/impressum.html">Legal notice</a>
       <a href="/datenschutz.html">Privacy</a>
       <a href="/agb.html">Terms</a>
       <a href="/widerruf.html">Cancellation</a>
-      <a href="/support.html" style="color:#cbd5e1;">Support us &#9749;</a>
+      <a href="/withdrawal-form.html" class="k-widerruf">Withdraw from contract</a>
+      <a href="/support.html">Support us &#9749;</a>
     </div>
-
   </div>
-  <div style="text-align:center;color:#64748b;font-size:12px;margin:20px 0 10px;">EU dispute resolution: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" style="color:#64748b;">ec.europa.eu/consumers/odr</a>. We are not obliged to participate in dispute resolution proceedings before a consumer arbitration board.</div>
-  <div style="text-align:center;color:#64748b;font-size:11px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto;">EC135 is a trademark of Airbus Helicopters. Microsoft Flight Simulator 2024 is a trademark of Microsoft Corporation. Asobo Studio is a trademark of its respective owner. All other product and company names are trademarks of their respective owners. FWX SimAviation is an independent third-party developer and is not affiliated with, endorsed by, or sponsored by any of these companies.</div>
-  <div class="t-footer-bottom">&copy; 2026 FWX SimAviation</div>
+  <p class="k-klein">We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+  <p class="k-klein">Microsoft Flight Simulator, Windows and Xbox and all names of helicopters, manufacturers, developers, shops and services mentioned on this website are trademarks or names of their respective owners. We mention them only to describe what our products work with and which services we use. FWX SimAviation is an independent third-party developer and is not affiliated with, endorsed by, or sponsored by Microsoft, Asobo Studio, Airbus Helicopters or the other helicopter manufacturers mentioned.</p>
+  <p class="k-recht">&copy; 2027 FWX SimAviation</p>
 </footer>
-    <script src="main.js"></script>
+<!-- FUSS ENDE -->
+
+<script>if(!localStorage.getItem("fwx-notrack")&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&navigator.msDoNotTrack!=="1"&&navigator.globalPrivacyControl!==true){var s=document.createElement("script");s.defer=true;s.src="/script.js";s.setAttribute("data-website-id","80459d03-bda7-45fa-a7bc-6472be80e47a");s.setAttribute("data-host-url","https://fwx-zaehler.fwx-aviation.workers.dev");s.setAttribute("data-exclude-search","true");s.setAttribute("data-exclude-hash","true");document.head.appendChild(s);}</script>
 </body>
 </html>

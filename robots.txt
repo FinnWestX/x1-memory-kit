@@ -3,6 +3,9 @@ Allow: /
 Disallow: /notrack.html
 Disallow: /rabatt.html
 Disallow: /liveries.html
+Disallow: /de/notrack.html
+Disallow: /de/rabatt.html
+Disallow: /de/liveries.html
 
 # AI Search Engine Bots - Explicitly allowed
 User-agent: GPTBot
