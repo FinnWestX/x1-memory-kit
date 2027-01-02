@@ -32,7 +32,7 @@
       .then(function (r) { return r.json().then(function (j) { j._code = r.status; return j; }); }).finally(function () { clearTimeout(uhr); });
   }
   var CSS = ".kauf-d{position:fixed;inset:0;margin:auto;height:fit-content;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:22px;border:1px solid #334155;border-radius:14px;background:#0f172a;color:#f1f5f9;font:16px/1.5 system-ui,sans-serif}.kauf-d::backdrop{background:rgba(0,0,0,.7)}.kauf-d h2{font-size:21px;line-height:1.3;margin:0 0 8px;color:#fff}.kauf-d p{margin:0 0 14px;color:#cbd5e1}.kauf-d label{display:block;margin:0 0 4px;font-weight:600}.kauf-d select{width:100%;box-sizing:border-box;min-height:46px;margin:0 0 14px;padding:8px 10px;font-size:16px;color:#f1f5f9;background:#1e293b;border:1px solid #64748b;border-radius:8px}.kauf-d button,.kauf-d a.kauf-sm{display:block;width:100%;box-sizing:border-box;min-height:46px;margin:0 0 10px;padding:11px 14px;border:0;border-radius:8px;font:600 16px/1.35 system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:#0369a1;color:#fff}.kauf-d button.kauf-zu,.kauf-d a.kauf-sm.kauf-neben{background:transparent;border:1px solid #64748b;color:#e2e8f0}.kauf-d :focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}.kauf-d button[disabled]{opacity:.6;cursor:wait}.kauf-d .kauf-fehler{color:#fecaca}.kauf-d dl{margin:0 0 14px}.kauf-d dt{font-size:13px;color:#94a3b8}.kauf-d dd{margin:0 0 9px;color:#f1f5f9;overflow-wrap:anywhere}.kauf-d .kauf-preis{font-size:21px;font-weight:700}.kauf-d small{display:block;font-size:14px;line-height:1.45;font-weight:400;color:#cbd5e1}.kauf-d .kauf-recht a{color:#7dd3fc;text-decoration:underline}.kauf-d .kauf-sm-titel{font-weight:700;color:#fff}.kauf-d [hidden]{display:none!important}";
-  var d, f, landS, regS, regL, meldung, recht, weiter, zu, frage, smBox, nurShop, inhalt, paket, angaben, vorher, bestaetigt = false, lauf = 0, landGeladen = null;
+  var d, f, landS, regS, regL, meldung, recht, weiter, zu, frage, smBox, nurShop, inhalt, paket, angaben, vorher, bestaetigt = false, lauf = 0, landGeladen = null, gezeigt = {};
   function bauen() {
     document.head.appendChild(el("style", {}, CSS));
     d = el("dialog", { "class": "kauf-d", "aria-labelledby": "kauf-titel" }); inhalt = el("div"); d.appendChild(inhalt); document.body.appendChild(d);
@@ -79,9 +79,16 @@
     nurShop.forEach(function (z) { z.hidden = art === "simmarket"; });
   }
   function geaendert() { bestaetigt = false; zeige("bestellen"); pruefen(); }
-  function daten(nurPruefen) { var x = { paket: paket, land: landS.value, region: regS.hidden ? "" : regS.value, sprache: DE ? "de" : "en", bestaetigt: bestaetigt }; if (nurPruefen) x.pruefen = true; return x; }
+  function daten(nurPruefen) { var x = { paket: paket, land: landS.value, region: regS.hidden ? "" : regS.value, sprache: DE ? "de" : "en", bestaetigt: bestaetigt }; if (nurPruefen) x.pruefen = true; if (gezeigt[auswahl()]) x.gezeigt = true; return x; }
+  function auswahl() { return [paket, landS.value, regS.hidden ? "" : regS.value].join("|"); }
+  function melden(ziel) {
+    try {
+      var t = JSON.stringify({ ziel: ziel, paket: paket, land: landS.value, region: regS.hidden ? "" : regS.value, sprache: DE ? "de" : "en" }), u = API + "/weiterleitung";
+      if (!(navigator.sendBeacon && navigator.sendBeacon(u, t))) fetch(u, { method: "POST", body: t, keepalive: true, mode: "no-cors" }).catch(function () {});
+    } catch (e) {}
+  }
   function antwort(j) {
-    if (j.ziel === "simmarket") { zeige("simmarket"); simmarket(j); return true; }
+    if (j.ziel === "simmarket") { gezeigt[auswahl()] = true; zeige("simmarket"); simmarket(j); return true; }
     if (j.frage === "abweichung") { bestaetigt = false; zeige("frage"); sag(T.frage(name(landS.value), name(j.ip)), true); frage.scrollIntoView({ block: "nearest" }); return true; }
     return false;
   }
@@ -103,7 +110,9 @@
   }
   function simmarket(j) {
     smBox.textContent = ""; smBox.appendChild(el("p", { "class": "kauf-sm-titel" }, T.smTitel)); smBox.appendChild(el("p", {}, j.direkt ? T.smDirekt : T.smWahl));
-    (j.angebote || []).forEach(function (a, i) { if (/^https:\/\/secure\.simmarket\.com\//.test(a.url)) smBox.appendChild(el("a", { href: a.url, "class": "kauf-sm" + (i ? " kauf-neben" : ""), rel: "noopener" }, T.smKnopf + a.name)); });
+    (j.angebote || []).forEach(function (a, i) { if (!/^https:\/\/secure\.simmarket\.com\//.test(a.url)) return;
+      var n = el("a", { href: a.url, "class": "kauf-sm" + (i ? " kauf-neben" : ""), rel: "noopener" }, T.smKnopf + a.name), war = false, einmal = function (e) { if (war || e.type === "auxclick" && e.button !== 1) return; war = true; melden(a.url); };
+      n.addEventListener("click", einmal); n.addEventListener("auxclick", einmal); smBox.appendChild(n); });
   }
   function vorwahl() {
     landGeladen = landGeladen || hole("/land").catch(function () { landGeladen = null; return {}; });

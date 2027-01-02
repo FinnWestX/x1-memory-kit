@@ -141,7 +141,14 @@
     var n = box.nextElementSibling; while (n) { if (n.tagName === "P") n.style.display = "none"; n = n.nextElementSibling; }
     (j.simmarket || []).forEach(function (x) {
       if (!/^https:\/\/secure\.simmarket\.com\//.test(x.url)) return;
-      var a = document.createElement("a"); a.href = x.url; a.rel = "noopener"; a.className = "btn btn-primary"; a.style.cssText = "display:block; margin: 10px auto; padding: 14px 24px; color: #fff; opacity: 1;"; a.textContent = "View at SimMarket: " + x.name; btns.appendChild(a);
+      var a = document.createElement("a"); a.href = x.url; a.rel = "noopener"; a.className = "btn btn-primary"; a.style.cssText = "display:block; margin: 10px auto; padding: 14px 24px; color: #fff; opacity: 1;"; a.textContent = "View at SimMarket: " + x.name; var war = false, einmal = function (e) {
+        if (war || e.type === "auxclick" && e.button !== 1) return; war = true;
+        try {
+          var t = JSON.stringify({ ziel: x.url, sitzung: sid, sprache: "en" }), u = "https://fwx-kauf.fwx-aviation.workers.dev/weiterleitung";
+          if (!(navigator.sendBeacon && navigator.sendBeacon(u, t))) fetch(u, { method: "POST", body: t, keepalive: true, mode: "no-cors" }).catch(function () {});
+        } catch (f) {}
+      };
+      a.addEventListener("click", einmal); a.addEventListener("auxclick", einmal); btns.appendChild(a);
     });
   }
   function ask() {
